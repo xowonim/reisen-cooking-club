@@ -61,7 +61,8 @@ button:focus-visible{outline:3px solid #4a7dff;outline-offset:2px}
 #dex,#cast{scrollbar-width:none}
 #dex::-webkit-scrollbar,#cast::-webkit-scrollbar{display:none}
 #dex>div,#cast>div{max-width:448px;margin:0 auto}
-#dex header,#cast header{display:flex;justify-content:space-between;align-items:center;font-size:22px}
+body.run #act{padding-block:30px;font-size:26px}
+#dex header,#cast header{font-family:'PixelFull13',sans-serif;display:flex;justify-content:space-between;align-items:center;font-size:22px}
 #dex header button,#cast header button{font-size:16px;padding:5px 12px;background:var(--card);box-shadow:none}
 #dex .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0 10px}
 #dex .tabs button{font-size:14px;line-height:18px;padding:7px 2px;background:var(--card);box-shadow:none;word-break:keep-all}
@@ -237,7 +238,7 @@ function hud(){
  $('menu').textContent=menu.n;$('cookies').innerHTML=Array.from({length:LIMIT},(_,i)=>'<img src="'+A.cookie+'" alt=""'+(i<cookies?'':' class="gone"')+'>').join('');$('cookies').setAttribute('aria-label','쿠키 '+cookies+'개');$('weird').innerHTML=[...new Set(eaten)].map(k=>'<img src="'+A[k]+'" alt="'+NAME[k]+'" title="'+NAME[k]+'">').join('');
  $('slots').innerHTML=Object.entries(menu.need).map(([k,n])=>'<div class="slot'+((got[k]||0)>=n?' on':'')+'"><img src="'+A[k]+'" alt=""><div>'+NAME[k]+'</div><div>'+Math.min(got[k]||0,n)+'/'+n+'</div></div>').join('')}
 function reset(){flip=null;talkFor=0;nextTaunt=3;nextGlint=2;nextAiri=4;LIMIT=who.max||who.life||5;got={};eaten=[];extras=[];art=null;poisoned=false;cookies=who.start||LIMIT;weird=0;nextCookie=6;junkWait=0;items=[];pops=[];t=0;y=0;vy=0;jumps=0;spawn=.3;goalX=null;hud()}
-function view(){document.body.classList.toggle('home',state==='title');document.querySelector('h1').style.top=state==='title'?'80px':'';document.querySelector('.card').style.visibility=state==='title'?'hidden':'';$('intro').hidden=state!=='intro';$('snd').hidden=$('menus').hidden=state!=='title';$('home').hidden=state!=='intro'&&state!=='end';$('msg').hidden=state!=='end';music()}
+function view(){document.body.classList.toggle('home',state==='title');document.body.classList.toggle('run',state==='run');document.querySelector('h1').style.top=state==='title'?'80px':'';document.querySelector('.card').style.visibility=state==='title'?'hidden':'';$('intro').hidden=state!=='intro';$('snd').hidden=$('menus').hidden=state!=='title';$('home').hidden=state!=='intro'&&state!=='end';$('msg').hidden=state!=='end';music()}
 // main screen music; 'playback' lets it sound with the iPhone silent switch on, so only the in-game button mutes
 const TRACKS={title:'bgm-main.m4a',intro:'bgm-recipe.m4a',run:'bgm-game.m4a'},bgmBuf={};let bgmSrc=null,bgmNow='',bgmLoading=false;
 try{navigator.audioSession.type='playback'}catch(e){}
@@ -261,7 +262,7 @@ function intro(){
  audio();menu=rnd(MENUS.filter(m=>m!==menu));reset();state='intro';
  $('intro').innerHTML='<strong>오늘의 요리~!</strong><img class="dish" src="'+A[menu.d]+'" alt=""><div>'+menu.n+'</div><ul>'+Object.entries(menu.need).map(([k,n])=>'<li><img src="'+A[k]+'" alt="">'+NAME[k]+'<br>x '+n+'</li>').join('')+'</ul>';
  $('act').textContent='달리기 시작';view();beep(659);beep(880,.15,.1)}
-function start(){audio();state='run';$('act').textContent='점프';view()}
+function start(){audio();state='run';$('act').textContent='JUMP';view()}
 function next(){state==='intro'?start():intro()}
 function jump(){if(state!=='run'||jumps>=(who.jumps||2))return;vy=219;jumps++;beep(jumps>1?660:440)}
 // failed dishes: the wrong thing is cooked INTO the food, never placed on top whole
