@@ -270,7 +270,7 @@ function intro(){
  audio();menu=rnd(MENUS.filter(m=>m!==menu));reset();state='intro';
  $('intro').innerHTML='<strong>오늘의 요리~!</strong><img class="dish" src="'+A[menu.d]+'" alt=""><div>'+menu.n+'</div><ul>'+Object.entries(menu.need).map(([k,n])=>'<li><img src="'+A[k]+'" alt="">'+NAME[k]+'<br>x '+n+'</li>').join('')+'</ul>';
  $('act').textContent='달리기 시작';view();beep(659);beep(880,.15,.1)}
-function start(){audio();state='run';$('act').textContent='JUMP';view()}
+function start(){audio();state='run';$('act').textContent='JUMP!';view()}
 function next(){state==='intro'?start():intro()}
 function jump(){if(state!=='run'||jumps>=(who.jumps||2))return;vy=219;jumps++;beep(jumps>1?660:440)}
 // failed dishes: the wrong thing is cooked INTO the food, never placed on top whole
@@ -655,7 +655,7 @@ let beat=0;setInterval(()=>{beat++;document.querySelectorAll('[data-anim]').forE
 $('open').onclick=openDex;
 function openCast(){
  $('cast').innerHTML='<div><header>캐릭터<button type="button" id="castx">닫기</button></header><ul>'
-  +CHARS.map((c,i)=>'<li class="'+(c===who?'on':open_(c)?'':'shut')+'"><button type="button" data-i="'+i+'" aria-pressed="'+(c===who)+'"><img data-anim="'+c.pre+'" src="'+A[c.pre+'hula0']+'" alt=""><span>'+c.n+'</span>'+(open_(c)?'<small class="ok">'+c.tag.split(' / ').join('<br>')+'</small>':'<small>잠김</small>')+'</button></li>').join('')+'</ul></div>';
+  +CHARS.map((c,i)=>'<li class="'+(c===who?'on':open_(c)?'':'shut')+'"><button type="button" data-i="'+i+'" aria-pressed="'+(c===who)+'"><img data-anim="'+c.pre+'" src="'+A[c.pre+'hula0']+'" alt=""><span>'+c.n+'</span>'+(open_(c)?'<small class="ok">'+c.tag.split(' / ').map((v,i)=>i?'('+v+')':v).join('<br>')+'</small>':'<small>잠김</small>')+'</button></li>').join('')+'</ul></div>';
  $('cast').hidden=false;$('castx').onclick=()=>{$('cast').hidden=true};
  $('cast').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>charInfo(CHARS[b.dataset.i]))}
 $('who').onclick=openCast;
