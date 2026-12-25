@@ -230,7 +230,7 @@ function music(){if(jingleSrc&&(mute||state!=='end')){jingleSrc.stop();jingleSrc
  if(bgmSrc){bgmSrc.stop();bgmSrc=null}
  bgmNow=want;if(!want)return;
  const g=ac.createGain();g.gain.value={title:.45,intro:.22,run:.3}[want];g.connect(ac.destination);bgmSrc=ac.createBufferSource();bgmSrc.buffer=bgmBuf[want];bgmSrc.loop=true;bgmSrc.connect(g);bgmSrc.start()}
-function loadBgm(){const all={...TRACKS,success:'sfx-success.m4a',special:'sfx-special.m4a',fail:'sfx-fail.m4a'};for(const k in all)fetch(all[k]).then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(b=>new Promise((ok,no)=>ac.decodeAudioData(b,ok,no))).then(b=>{bgmBuf[k]=b;music()}).catch(()=>{})}
+function loadBgm(){const all={...TRACKS,success:'sfx-success.m4a',special:'sfx-special.m4a',fail:'sfx-fail.m4a',reisen:'sfx-reisen.m4a'};for(const k in all)fetch(all[k]).then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(b=>new Promise((ok,no)=>ac.decodeAudioData(b,ok,no))).then(b=>{bgmBuf[k]=b;music()}).catch(()=>{})}
 let hush=null;
 function unsilence(){if(navigator.audioSession||!/iP(hone|ad|od)/.test(navigator.userAgent))return;
  if(!hush){const n=800,b=new Uint8Array(44+n),v=new DataView(b.buffer),w=(o,t)=>[...t].forEach((c,i)=>b[o+i]=c.charCodeAt(0));
