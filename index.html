@@ -245,7 +245,7 @@ function music(){const want=!mute&&!document.hidden&&bgmBuf[state]?state:'';
  if(want===bgmNow)return;
  if(bgmSrc){bgmSrc.stop();bgmSrc=null}
  bgmNow=want;if(!want)return;
- const g=ac.createGain();g.gain.value=want==='title'?.45:.3;g.connect(ac.destination);bgmSrc=ac.createBufferSource();bgmSrc.buffer=bgmBuf[want];bgmSrc.loop=true;bgmSrc.connect(g);bgmSrc.start()}
+ const g=ac.createGain();g.gain.value={title:.45,intro:.22,run:.3}[want];g.connect(ac.destination);bgmSrc=ac.createBufferSource();bgmSrc.buffer=bgmBuf[want];bgmSrc.loop=true;bgmSrc.connect(g);bgmSrc.start()}
 function loadBgm(){for(const k in TRACKS)fetch(TRACKS[k]).then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(b=>new Promise((ok,no)=>ac.decodeAudioData(b,ok,no))).then(b=>{bgmBuf[k]=b;music()}).catch(()=>{})}
 let hush=null;
 function unsilence(){if(navigator.audioSession||!/iP(hone|ad|od)/.test(navigator.userAgent))return;
