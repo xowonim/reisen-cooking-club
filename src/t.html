@@ -99,7 +99,8 @@ body.run #act{padding-block:30px;font-size:26px}
 #cast li img{width:auto;height:96px;max-width:100%;object-fit:contain;margin:0}
 #cast li span{font-size:15px;line-height:18px}
 #cast li small{font-size:12px;line-height:16px;padding:0 8px;border-radius:8px;color:var(--soft);border:2px solid var(--soft)}
-#cast li small.ok{border:0;padding:0;font-size:11px;line-height:13px;color:var(--ink);word-break:keep-all}
+#cast li small.ok b{font-weight:400;white-space:nowrap}
+#cast li small.ok{letter-spacing:-.3px;border:0;padding:0;font-size:11px;line-height:13px;color:var(--ink);word-break:keep-all}
 #dex,#cast{display:flex;flex-direction:column;justify-content:center;overflow:hidden}
 #dex>div,#cast>div{width:100%;display:flex;flex-direction:column;min-height:0;max-height:72vh}
 #dex>div,#cast>div{height:72vh}
@@ -637,7 +638,7 @@ let beat=0;setInterval(()=>{beat++;document.querySelectorAll('[data-anim]').forE
 $('open').onclick=openDex;
 function openCast(){
  $('cast').innerHTML='<div><header>캐릭터<button type="button" id="castx">닫기</button></header><ul>'
-  +CHARS.map((c,i)=>'<li class="'+(c===who?'on':open_(c)?'':'shut')+'"><button type="button" data-i="'+i+'" aria-pressed="'+(c===who)+'"><img data-anim="'+c.pre+'" src="'+A[c.pre+'hula0']+'" alt=""><span>'+c.n+'</span>'+(open_(c)?'<small class="ok">'+c.tag.split(' / ').map((v,i)=>i?'('+v+')':v).join('<br>')+'</small>':'<small>잠김</small>')+'</button></li>').join('')+'</ul></div>';
+  +CHARS.map((c,i)=>'<li class="'+(c===who?'on':open_(c)?'':'shut')+'"><button type="button" data-i="'+i+'" aria-pressed="'+(c===who)+'"><img data-anim="'+c.pre+'" src="'+A[c.pre+'hula0']+'" alt=""><span>'+c.n+'</span>'+(open_(c)?'<small class="ok">'+('('+c.tag+')').split(' / ').map((v,i,p)=>'<b>'+v+(i<p.length-1?' /':'')+'</b>').join(' ')+'</small>':'<small>잠김</small>')+'</button></li>').join('')+'</ul></div>';
  $('cast').hidden=false;$('castx').onclick=()=>{$('cast').hidden=true};
  $('cast').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>charInfo(CHARS[b.dataset.i]))}
 $('who').onclick=openCast;
