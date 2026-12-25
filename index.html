@@ -33,7 +33,7 @@ h1{font-family:'PixelFull13',sans-serif;position:relative;margin:0;font-size:min
 .slot{text-align:center;border:2px dashed #d9b8b0;border-radius:6px;padding:1px 0;font-size:15px;line-height:13px;letter-spacing:-1px;white-space:nowrap;display:flex;flex-direction:column;align-items:center}
 .slot img{width:auto;height:22px;image-rendering:pixelated;opacity:.35;filter:grayscale(1)}
 .slot.on{border:2px solid var(--ink);background:var(--mint)}.slot.on img{opacity:1;filter:none}
-canvas{width:100%;display:block;image-rendering:pixelated;border:3px solid var(--ink);border-radius:8px;touch-action:none}
+canvas{box-sizing:border-box;width:100%;display:block;image-rendering:pixelated;border:3px solid var(--ink);border-radius:8px;touch-action:none}
 button{font-family:var(--font);font-weight:400;color:var(--ink);background:var(--pink);border:3px solid var(--ink);border-radius:8px;box-shadow:0 4px 0 var(--ink);cursor:pointer;touch-action:manipulation}
 button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 button:focus-visible{outline:3px solid #4a7dff;outline-offset:2px}
@@ -42,12 +42,13 @@ button:focus-visible{outline:3px solid #4a7dff;outline-offset:2px}
 #snd .off,#snd.muted .on{display:none}#snd.muted .off{display:inline}
  [hidden]{display:none!important}
 #stage{position:relative}
-#intro{position:absolute;inset:6px;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:2px;background:var(--card);border:3px solid var(--ink);border-radius:8px;text-align:center;overflow:auto}
-#intro strong{font-weight:400;font-size:18px;line-height:20px}#intro>div{font-size:14px;line-height:16px}
-#intro .dish{width:78px;image-rendering:pixelated}
-#intro ul{display:grid;grid-template-columns:repeat(5,56px);gap:2px;margin:0;padding:0;list-style:none;font-size:13px}
-#intro li{font-size:14.5px;letter-spacing:-1px;white-space:nowrap;line-height:14px;text-align:center}
-#intro li img{width:auto;height:32px;image-rendering:pixelated;display:block;margin:0 auto 2px}
+#intro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:4px;padding:4px;background:var(--card);border:3px solid var(--ink);border-radius:8px;text-align:center;overflow:auto}
+#intro strong{font-family:'PixelFull13',sans-serif;font-weight:400;font-size:20px;line-height:24px}#intro>div{font-size:19px;line-height:22px}
+#intro .dish{width:96px;image-rendering:pixelated}
+#intro ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 2px;width:100%;max-width:360px;margin:6px 0 0;padding:0;list-style:none}
+#intro li{font-size:16px;white-space:nowrap;line-height:19px;text-align:center}
+#intro li img{width:auto;height:38px;image-rendering:pixelated;display:block;margin:0 auto 3px}
+@media (max-width:360px){#intro{gap:0}#intro strong{font-size:16px;line-height:18px}#intro>div{font-size:14px;line-height:16px}#intro .dish{width:58px}#intro ul{gap:3px 1px;margin-top:2px}#intro li{font-size:13px;line-height:14px;letter-spacing:-1px}#intro li img{height:26px;margin-bottom:1px}}
 #intro small{font-size:13px}
 #open,#home{font-size:19px;padding:9px;background:var(--card)}
 #dex,#cast{position:fixed;inset:0;z-index:5;overflow-y:auto;background:var(--bg);padding-block:calc(10px + env(safe-area-inset-top,0px)) 16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -247,7 +248,7 @@ function hud(){
  $('menu').textContent=menu.n;$('cookies').innerHTML=Array.from({length:LIMIT},(_,i)=>'<img src="'+A.cookie+'" alt=""'+(i<cookies?'':' class="gone"')+'>').join('');$('cookies').setAttribute('aria-label','쿠키 '+cookies+'개');$('weird').innerHTML=[...new Set(eaten)].map(k=>'<img src="'+A[k]+'" alt="'+NAME[k]+'" title="'+NAME[k]+'">').join('');
  $('slots').innerHTML=Object.entries(menu.need).map(([k,n])=>'<div class="slot'+((got[k]||0)>=n?' on':'')+'"><img src="'+A[k]+'" alt=""><div>'+NAME[k]+'</div><div>'+Math.min(got[k]||0,n)+'/'+n+'</div></div>').join('')}
 function reset(){flip=null;talkFor=0;nextTaunt=3;nextGlint=2;nextAiri=4;LIMIT=who.max||who.life||5;got={};eaten=[];extras=[];art=null;poisoned=false;cookies=who.start||LIMIT;weird=0;nextCookie=6;junkWait=0;items=[];pops=[];t=0;y=0;vy=0;jumps=0;spawn=.3;goalX=null;hud()}
-function view(){document.body.classList.toggle('home',state==='title');document.body.classList.toggle('run',state==='run');document.querySelector('h1').style.top=state==='title'?'80px':'';document.querySelector('.card').style.visibility=state==='title'?'hidden':'';$('intro').hidden=state!=='intro';$('snd').hidden=$('menus').hidden=state!=='title';$('home').hidden=state!=='intro'&&state!=='end';$('msg').hidden=state!=='end';music()}
+function view(){document.body.classList.toggle('home',state==='title');document.body.classList.toggle('run',state==='run');const lobby=state==='title'||state==='intro';document.querySelector('h1').style.top=lobby?'80px':'';document.querySelector('h1').style.visibility=state==='title'?'':'hidden';document.querySelector('.card').style.visibility=lobby?'hidden':'';$('intro').hidden=state!=='intro';$('snd').hidden=$('menus').hidden=state!=='title';$('home').hidden=state!=='intro'&&state!=='end';$('msg').hidden=state!=='end';music()}
 // main screen music; 'playback' lets it sound with the iPhone silent switch on, so only the in-game button mutes
 const TRACKS={title:'bgm-main.m4a',intro:'bgm-recipe.m4a',run:'bgm-game.m4a'},bgmBuf={};let bgmSrc=null,bgmNow='',bgmLoading=false;
 try{navigator.audioSession.type='playback'}catch(e){}
