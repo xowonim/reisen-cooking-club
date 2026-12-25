@@ -1,0 +1,16 @@
+import base64,subprocess
+import json,io
+from PIL import Image
+A=json.load(open('a.json'))
+ims={k:Image.open(io.BytesIO(base64.b64decode(v.split(',')[1]))).convert('RGBA') for k,v in A.items()}
+W=640;x=y=row=0;box={}
+for k,m in sorted(ims.items(),key=lambda kv:-kv[1].height):
+    if x+m.width>W:x=0;y+=row+1;row=0
+    box[k]=[x,y,m.width,m.height];x+=m.width+1;row=max(row,m.height)
+sheet=Image.new('RGBA',(W,y+row))
+for k,(l,t,w,h) in box.items():sheet.paste(ims[k],(l,t))
+o=io.BytesIO();sheet.save(o,'PNG',optimize=True)
+s=open('t.html').read().replace('/*SHEET*/','data:image/png;base64,'+base64.b64encode(o.getvalue()).decode()).replace('/*BOX*/',json.dumps(box,separators=(',',':')))
+open('chars.txt','w').write(s.split('const SHEET=')[0]+s[s.index('const img='):]+''.join(map(chr,range(32,127))))
+s=s.replace('/*FONT*/',"@font-face{font-family:'DanpungSaemmul';src:url(fonts/body.woff2) format('woff2');font-weight:400;font-display:swap}\n@font-face{font-family:'PixelFull13';src:url(fonts/title.woff2) format('woff2');font-weight:400;font-display:swap}")
+open('reisen-cooking-club.html','w').write(s)

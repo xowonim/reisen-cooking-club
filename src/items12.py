@@ -1,0 +1,14 @@
+grid('coffee',{'w':'fff8ec','g':'d0c4b8','c':'5a2e14','l':'a8703c','s':'e4dce0'},[
+"....s...s.......",
+".....s...s......",
+"....s...s.......",
+"..wwwwwwwwww....",
+".wcccccccccgw...",
+".wwlllccccwwgwww",
+".wwwwwwwwwwwg..w",
+".wwwwwwwwwwwg..w",
+".wwwwwwwwwwwgwww",
+"..wwwwwwwwwgg...",
+"...wwwwwwwgg....",
+"....ggggggg.....",
+])

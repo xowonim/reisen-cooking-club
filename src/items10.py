@@ -1,0 +1,51 @@
+# perilla leaf: broad serrated leaf with a pale midrib
+def _leaf():
+    im=Image.new('RGBA',(20,20));d=ImageDraw.Draw(im)
+    d.polygon([(17,1),(13,2),(12,1),(10,3),(8,3),(7,5),(4,6),(5,8),(2,9),(3,11),(2,13),(4,14),(5,17),(8,16),(10,17),(12,15),(14,15),(14,12),(16,11),(15,9),(17,7),(16,5),(18,4)],fill=C('4c9c40'))
+    d.line([(17,2),(5,15),(2,18)],fill=C('c8ec98'))
+    for a,b in [((13,6),(9,6)),((13,6),(14,10)),((10,10),(5,10)),((10,10),(11,14))]:d.line([a,b],fill=C('96c864'))
+    I['perilla']=outline(im)
+_leaf()
+# doenjang: lumpy tan-brown bean paste heaped in a crock
+grid('doenjang',{'p':'b07828','l':'d8a048','b':'7c4c14','c':'6a3c2c','d':'4a2820','h':'9a6450'},[
+".......ll.......",
+".....llppll.....",
+"...llpplpppll...",
+"..lppbppppbppp..",
+".dddddddddddddd.",
+".hhccccccccccdd.",
+"hhccccccccccccdd",
+"hccccccccccccccd",
+"hcccccccccccccdd",
+".hcccccccccccdd.",
+"..ccccccccccdd..",
+"...dddddddddd...",
+])
+grid('ice',{'a':'a8dcf8','l':'e4f6ff','d':'64acd8','w':'ffffff'},[
+"......llllll....",
+".....lwwaaad....",
+".....lwaaaad....",
+".....laaaaad....",
+".....laaaawd....",
+".llllldddddllll.",
+"lwwaaadllwwaaad.",
+"lwaaaadlwaaaaad.",
+"laaaaadlaaaaaad.",
+"laaaawdlaaaawad.",
+".ddddd..dddddd..",
+])
+grid('blacktea',{'w':'fff8ec','g':'d8ccc0','r':'b02c28','s':'8c5c3c'},[
+"......ss........",
+".....s..rrr.....",
+"....s...rrr.....",
+"....s...........",
+"..wwwwww........",
+".wwwwwwwg.......",
+"wwwwwwwwwg......",
+"wrrrrrrrrg......",
+"wrrwwwwrrg......",
+"wrrrrrrrrg......",
+"wwwwwwwwwg......",
+"wwwwwwwwwg......",
+".ggggggggg......",
+])

@@ -1,0 +1,21 @@
+# sesame oil: tall amber glass bottle, gold cap, yellow label with a golden drop; nothing floating beside it
+grid('sesameoil',{'y':'ffd040','o':'d89810','a':'a85c14','d':'70380c','h':'e09830','w':'ffe890','g':'3c7c38','r':'c83428'},[
+"...yyyy...",
+"...yyyo...",
+"...oooo...",
+"....ha....",
+"....ha....",
+"...haad...",
+"..haaaad..",
+".haaaaaad.",
+".wwwwwwww.",
+".wggggggw.",
+".wwwowwww.",
+".wwooowww.",
+".woooooww.",
+".wwooowww.",
+".wwwwwwww.",
+".haaaaaad.",
+".haaaaadd.",
+"..dddddd..",
+])

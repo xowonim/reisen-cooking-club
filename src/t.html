@@ -1,0 +1,619 @@
+<title>레이센의 두근두근 요리부 생활</title>
+<meta name="claude:search" content="레이센이 요리실을 달리며 점프로 재료와 조리도구를 먹는 도트 그래픽 횡스크롤 게임입니다. 재료를 잘 모으면 맛있는 요리가, 아니면 괴상한 요리가 완성됩니다.">
+<style>
+/* layout: recipe card, pixel stage, action panel */
+/*FONT*/
+:root{--bg:#ffe4eb;--card:#fffaf6;--ink:#4a2e26;--pink:#ff7f9f;--mint:#a9e3cf;--font:'DanpungSaemmul',-apple-system,'Apple SD Gothic Neo',sans-serif;color-scheme:light}
+body{font-synthesis:none;background:var(--bg);color:var(--ink);font-family:var(--font)}
+main{max-width:480px;margin:0 auto;padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:8px;user-select:none;-webkit-user-select:none}
+h1{font-family:'PixelFull13',sans-serif;position:relative;margin:0;font-size:min(22px,5.6vw);font-weight:400;text-align:center;white-space:nowrap}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:8px;padding:3px 8px 5px}
+.top{white-space:nowrap;display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:400;gap:8px}
+#life{display:flex;justify-content:space-between;align-items:center;margin-top:0;font-size:13px}
+#cookies img{width:24px;height:24px;image-rendering:pixelated;margin-right:2px}
+#menu{font-size:16px;white-space:nowrap;margin-right:6px}#weird{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px;min-width:0;flex:1;margin-left:4px}#weird img{width:auto;height:20px;image-rendering:pixelated}
+#cookies img.gone{opacity:.22;filter:grayscale(1)}
+#slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin-top:2px}
+.slot{text-align:center;border:2px dashed #d9b8b0;border-radius:6px;padding:1px 0;font-size:15px;line-height:13px;letter-spacing:-1px;white-space:nowrap;display:flex;flex-direction:column;align-items:center}
+.slot img{width:auto;height:22px;image-rendering:pixelated;opacity:.35;filter:grayscale(1)}
+.slot.on{border:2px solid var(--ink);background:var(--mint)}.slot.on img{opacity:1;filter:none}
+canvas{width:100%;display:block;image-rendering:pixelated;border:3px solid var(--ink);border-radius:8px;touch-action:none}
+button{font-family:var(--font);font-weight:400;color:var(--ink);background:var(--pink);border:3px solid var(--ink);border-radius:8px;box-shadow:0 4px 0 var(--ink);cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+button:focus-visible{outline:3px solid #4a7dff;outline-offset:2px}
+#act{width:100%;font-size:23px;padding:14px;touch-action:none}
+#snd{position:absolute;top:10px;right:10px;width:40px;height:40px;display:grid;place-items:center;padding:0;background:var(--card);box-shadow:none}
+#snd .off,#snd.muted .on{display:none}#snd.muted .off{display:inline}
+ [hidden]{display:none!important}
+#stage{position:relative}
+#intro{position:absolute;inset:6px;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:2px;background:var(--card);border:3px solid var(--ink);border-radius:8px;text-align:center;overflow:auto}
+#intro strong{font-weight:400;font-size:18px;line-height:20px}#intro>div{font-size:14px;line-height:16px}
+#intro .dish{width:78px;image-rendering:pixelated}
+#intro ul{display:grid;grid-template-columns:repeat(5,56px);gap:2px;margin:0;padding:0;list-style:none;font-size:13px}
+#intro li{font-size:14.5px;letter-spacing:-1px;white-space:nowrap;line-height:14px;text-align:center}
+#intro li img{width:auto;height:32px;image-rendering:pixelated;display:block;margin:0 auto 2px}
+#intro small{font-size:13px}
+#open,#home{font-size:19px;padding:9px;background:var(--card)}
+#dex,#cast{position:fixed;inset:0;z-index:5;overflow-y:auto;background:var(--bg);padding-block:calc(10px + env(safe-area-inset-top,0px)) 16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+#toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));translate:-50% 0;z-index:20;display:flex;align-items:center;gap:8px;box-sizing:border-box;width:max-content;max-width:calc(100% - 24px);padding:5px 16px 5px 5px;background:var(--card);border:3px solid #f2b23a;outline:3px solid var(--ink);box-shadow:0 7px 0 rgba(74,46,38,.28);cursor:pointer;animation:toastin .35s steps(5) both}
+#toast img{width:52px;height:52px;object-fit:contain;background:#ffeeb0;border:3px solid var(--ink);image-rendering:pixelated}
+#toast small{display:block;font-size:12px;color:#e08a1e}
+#toast b{display:block;font-weight:400;font-size:17px;white-space:nowrap}
+#toast.out{animation:toastout .35s steps(5) both}
+@keyframes toastin{from{transform:translateY(-130%)}to{transform:translateY(0)}}
+@keyframes toastout{from{transform:translateY(0)}to{transform:translateY(-130%)}}
+#dex,#cast{scrollbar-width:none}
+#dex::-webkit-scrollbar,#cast::-webkit-scrollbar{display:none}
+#dex>div,#cast>div{max-width:448px;margin:0 auto}
+#dex header,#cast header{display:flex;justify-content:space-between;align-items:center;font-size:22px}
+#dex header button,#cast header button{font-size:16px;padding:5px 12px;background:var(--card);box-shadow:none}
+#dex .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0 10px}
+#dex .tabs button{font-size:14px;line-height:18px;padding:7px 2px;background:var(--card);box-shadow:none;word-break:keep-all}
+#dex .tabs button small{display:block;font-size:12px;opacity:.7}
+#dex .tabs button[aria-selected=true]{background:var(--ink);color:var(--card)}
+#dex ul[hidden]{display:none}
+#dex h2,#cast h2{font-weight:400;font-size:18px;margin:14px 0 6px}
+#dex ul,#cast ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0;padding:0;list-style:none}
+#dex li,#cast li{background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:4px 2px 6px;text-align:center;font-size:14px;line-height:16px;word-break:keep-all}
+#dex li img,#cast li img{display:block;width:96px;max-width:100%;margin:0 auto 2px;image-rendering:pixelated}
+#dex li.locked img,#cast li.locked img{filter:brightness(0);opacity:.25}
+#msg{text-align:center;font-size:15px;line-height:1.5;min-height:42px;margin:0}
+#msg b{font-weight:400;font-size:22px;display:block}
+#menus{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#open{width:100%}#who{font-size:19px;padding:9px;background:var(--card)}
+#cast li.on{background:var(--pink)}
+#cast li.shut img{opacity:.55}
+#cast li .q{display:grid;place-items:center;height:96px;font-size:30px;opacity:.35}
+#cast li button,#dex li button{display:block;width:100%;background:none;border:0;box-shadow:none;padding:0;font-size:14px;line-height:16px;word-break:keep-all}
+#info{position:fixed;inset:0;z-index:6;overflow-y:auto;display:flex;padding:16px;background:rgba(74,46,38,.55)}
+#info>div{margin:auto;width:100%;max-width:320px;background:var(--card);border:3px solid var(--ink);border-radius:8px;padding:14px;text-align:center}
+#info .big{display:block;width:192px;height:128px;margin:0 auto;image-rendering:pixelated}
+#info h3{font-weight:400;font-size:22px;margin:6px 0 2px}
+#info p{margin:4px 0;font-size:15px;line-height:1.5;word-break:keep-all}
+#info ul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 4px;margin:10px 0;padding:0;list-style:none}
+#info li{width:64px;font-size:13px;line-height:15px;word-break:keep-all}
+#info li img{display:block;height:32px;margin:0 auto 2px;image-rendering:pixelated}
+#info .row{display:flex;gap:8px;justify-content:center;margin-top:12px}
+#info button{font-size:17px;padding:8px 16px;background:var(--card)}
+#info button.main{background:var(--pink)}
+#info>div.wide{max-width:440px;text-align:left;padding:14px 10px}
+#info{padding:10px}
+#info .who{display:flex;align-items:center;gap:8px}
+#info .side{display:flex;flex:0 0 auto;align-items:flex-start}
+#info .chara{width:auto;height:118px;image-rendering:pixelated}
+#info .say{position:relative;margin:30px 0 0 2px;padding:4px 7px;font-size:13px;white-space:nowrap;background:var(--card);border:2px solid var(--ink);border-radius:12px}
+#info .say::before{content:"";position:absolute;left:-6px;top:50%;width:8px;height:8px;background:var(--card);border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-50%) rotate(45deg)}
+#info .bio{flex:1;min-width:0}
+#info .bio h3{margin:0 0 8px;font-size:18px;line-height:22px}
+#info .bio h3 small{display:inline-block;margin-left:4px;font-size:12px;letter-spacing:-.5px;color:var(--soft)}
+#info .bio p{margin:0;font-size:13px;line-height:19px;letter-spacing:-.5px}
+#info .bio h4{font-weight:400;font-size:15px;margin:10px 0 2px;padding-top:8px;border-top:2px solid var(--soft)}
+#info .bio h4+p{color:var(--soft)}
+#info img.shade{filter:brightness(0);opacity:.25}
+#info p.made{margin:0 0 8px;font-size:13px;color:var(--soft)}
+:root{--soft:#b59a90}
+#cast header{margin-bottom:14px}
+#cast li{display:flex;padding:8px 2px}
+#cast li button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px}
+#cast li img{width:auto;height:96px;max-width:100%;object-fit:contain;margin:0}
+#cast li span{font-size:15px;line-height:18px}
+#cast li small{font-size:12px;line-height:16px;padding:0 8px;border-radius:8px;color:var(--soft);border:2px solid var(--soft)}
+#cast li small.ok{visibility:hidden}
+#talk{position:absolute;left:4%;max-width:72%;padding:5px 10px;font-size:14px;line-height:18px;word-break:keep-all;background:var(--card);border:2px solid var(--ink);border-radius:12px;pointer-events:none}
+#talk::after{content:"";position:absolute;left:14%;bottom:-6px;width:8px;height:8px;background:var(--card);border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)}
+#talk.love{left:16%;color:#e83464;font-size:18px}
+#info .say:empty{min-width:36px;height:22px}
+</style>
+<main>
+<h1>레이센의 두근두근 요리부 생활 ♡</h1>
+<div class="card">
+<div id="life"><span id="menu"></span><span id="cookies"></span><span id="weird"></span></div>
+<div id="slots"></div>
+</div>
+<div id="stage"><canvas id="c" width="240" height="200" aria-label="게임 화면"></canvas><div id="talk" role="status" hidden></div><div id="intro" hidden></div><button id="snd" type="button" aria-label="효과음 끄기"><svg viewBox="0 0 12 12" width="24" height="24" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M1 4h2v4H1zM3 3h1v6H3zM4 2h1v8H4zM5 1h1v10H5z"/><path class="on" d="M7 4h1v4H7zM9 2h1v8H9z"/><path class="off" d="M7 4h1v1H7zM8 5h1v1H8zM9 6h1v1H9zM10 7h1v1h-1zM10 4h1v1h-1zM9 5h1v1H9zM8 6h1v1H8zM7 7h1v1H7z"/></svg></button></div>
+<p id="msg"></p>
+<button id="act" type="button">시작</button>
+<div id="menus"><button id="who" type="button">캐릭터</button><button id="open" type="button">요리 도감</button></div>
+<button id="home" type="button" hidden>메인 화면</button>
+</main>
+<div id="dex" role="dialog" aria-label="요리 도감" hidden></div>
+<div id="cast" role="dialog" aria-label="캐릭터" hidden></div>
+<div id="info" role="dialog" aria-label="상세 보기" hidden></div>
+<script>
+const SHEET='/*SHEET*/',BOX=/*BOX*/;
+const sheet=new Image();sheet.onload=()=>{const A={},c=document.createElement('canvas'),x=c.getContext('2d');
+ for(const k in BOX){const [l,t,w,h]=BOX[k];c.width=w;c.height=h;x.drawImage(sheet,l,t,w,h,0,0,w,h);A[k]=c.toDataURL()}
+ window.A=A;const run=document.createElement('script');run.textContent=document.getElementById('game').textContent;document.body.appendChild(run)};
+sheet.src=SHEET;
+</script>
+<script type="text/plain" id="game">
+const img={};for(const k in A){img[k]=new Image();img[k].src=A[k]}
+const NAME={airi:'미니 아이리',ramenmen:'라멘 면',ginger:'생강',cutter:'동물 쿠키틀',muscat:'샤인머스캣',miso:'미소',furikake:'후리가케',barley:'보리차',coffee:'커피',oolong:'우롱차',perilla:'깻잎',doenjang:'된장',ice:'얼음',blacktea:'홍차',rice:'밥',egg:'계란',onion:'양파',carrot:'당근',ham:'햄',butter:'버터',ketchup:'케첩',knife:'식칼',pan:'프라이팬',flour:'밀가루',sugar:'설탕',milk:'우유',cream:'생크림',berry:'딸기',whisk:'거품기',oven:'오븐',potato:'감자',meat:'고기',curry:'카레가루',pot:'냄비',mush:'표고버섯',toad:'독버섯',tofu:'두부',cabbage:'배추',leek:'대파',garlic:'마늘',broth:'육수',soy:'간장',salmon:'연어',tea:'녹차',nori:'김',sesame:'깨',wasabi:'와사비',kettle:'주전자',salt:'소금',pepper:'후추',oil:'올리브유',rosemary:'로즈마리',tongs:'집게',sauce:'소스',mayo:'마요네즈',bonito:'가쓰오부시',spatula:'뒤집개',crumbs:'빵가루',noodle:'파스타면',tomato:'토마토',basil:'바질',danmuji:'단무지',spinach:'시금치',sesameoil:'참기름',mat:'김발',syrup:'시럽',powder:'베이킹파우더',ricecake:'떡',fishcake:'어묵',gochujang:'고추장',chili:'고춧가루',blueberry:'블루베리',cheese:'치즈',sock:'양말',bone:'생선뼈',slipper:'슬리퍼',soap:'비누'};
+const MENUS=[
+{n:'볶음밥',d:'friedrice',need:{rice:3,egg:2,onion:1,carrot:2,leek:1,ham:2,oil:1,soy:1,pan:1}},
+{n:'오므라이스',d:'om',need:{rice:2,egg:3,onion:1,carrot:1,ham:2,butter:1,ketchup:1,pan:1}},
+{n:'딸기 케이크',d:'cake',need:{flour:2,egg:3,sugar:2,butter:1,milk:1,cream:2,berry:3,whisk:1,oven:1}},
+{n:'카레라이스',d:'currydish',need:{rice:1,potato:2,carrot:1,onion:2,meat:2,curry:1,pot:1}},
+{n:'버섯전골',d:'nabe',need:{mush:3,tofu:1,cabbage:2,meat:2,leek:1,garlic:1,broth:1,soy:1,pot:1}},
+{n:'오차즈케',d:'ocha',need:{rice:2,salmon:1,tea:1,nori:2,furikake:1,wasabi:1,kettle:1,pan:1}},
+{n:'스테이크',d:'steak',need:{meat:2,salt:1,pepper:1,oil:1,butter:1,garlic:3,rosemary:1,pan:1,tongs:1}},
+{n:'오코노미야끼',d:'okono',need:{flour:2,egg:2,cabbage:3,meat:2,sauce:1,mayo:1,bonito:1,pan:1,spatula:1}},
+{n:'햄버그',d:'hamburg',need:{meat:3,onion:2,egg:1,crumbs:1,milk:1,salt:1,pepper:1,sauce:1,pan:1}},
+{n:'토마토 파스타',d:'pasta',need:{noodle:2,tomato:3,garlic:2,onion:1,basil:1,oil:1,salt:1,pot:1,pan:1}},
+{n:'까르보나라',d:'carbo',need:{noodle:2,egg:2,ham:2,milk:2,cheese:1,garlic:1,pepper:1,pot:1,pan:1}},
+{n:'김밥',d:'gimbap',need:{nori:2,rice:3,danmuji:1,ham:2,egg:2,carrot:1,spinach:1,sesameoil:1,mat:1}},
+{n:'팬케이크',d:'pancake',need:{flour:2,egg:2,milk:2,sugar:1,butter:1,syrup:1,pan:1}},
+{n:'뇨끼',d:'gnocchi',need:{potato:3,flour:2,egg:1,salt:1,butter:1,cream:2,cheese:1,pot:1,pan:1}},
+{n:'돈코츠 라멘',d:'ramen',need:{ramenmen:2,broth:2,meat:2,egg:1,leek:2,garlic:1,nori:1,pot:1}},
+{n:'쿠키',d:'gingerbread',need:{flour:2,butter:2,sugar:1,egg:1,syrup:1,ginger:2,oven:1}},
+{n:'떡볶이',d:'tteok',need:{ricecake:3,fishcake:2,gochujang:1,chili:1,sugar:1,soy:1,leek:2,broth:1,pot:1}},
+{n:'롤케이크',d:'roll',need:{flour:2,egg:3,sugar:2,milk:1,cream:3,whisk:1,oven:1}},
+{n:'오조니',d:'ozoni',need:{ricecake:2,broth:2,fishcake:1,carrot:1,spinach:1,meat:1,soy:1,pot:1}}];
+// extras that simply make a nice variation of each dish
+const GOOD=Object.fromEntries(Object.entries({
+gingerbread:'cutter salt milk cream cheese',
+ramen:'soy miso salt mush spinach onion cabbage pepper sesameoil butter cheese fishcake carrot chili',
+gnocchi:'mush meat ham garlic basil pepper milk tomato spinach onion rosemary oil',
+friedrice:'furikake potato meat mush cheese garlic cabbage tofu salt pepper sesameoil butter sauce fishcake spinach salmon tomato gochujang chili ketchup nori danmuji mayo curry basil bonito',
+om:'furikake cheese mush meat garlic salt pepper tomato milk spinach potato leek oil cream basil curry sauce mayo chili gochujang fishcake',
+cake:'muscat blueberry syrup cheese tea',
+roll:'berry blueberry muscat syrup tea coffee',
+ozoni:'mush salt pepper onion leek tofu cabbage egg nori',
+currydish:'basil mush cheese egg tomato garlic cabbage spinach milk butter salt pepper broth fishcake ricecake chili danmuji ketchup sauce ramenmen',
+nabe:'ricecake ramenmen spinach fishcake onion carrot potato egg salt pepper gochujang chili nori rice sesameoil',
+ocha:'barley oolong egg soy danmuji spinach mush leek sesameoil salt',
+steak:'onion mush potato tomato carrot basil sauce cheese wasabi mayo spinach',
+okono:'chili cheese fishcake onion leek salt ramenmen oil mush ricecake nori spinach ham',
+hamburg:'cheese mush garlic tomato butter ketchup potato mayo rice spinach carrot',
+pasta:'mush meat ham cheese pepper butter spinach egg chili cream milk gochujang fishcake',
+carbo:'onion mush meat salt butter spinach oil basil cream leek chili tomato gochujang bonito nori',
+gimbap:'furikake cheese meat fishcake cabbage mayo salt salmon gochujang wasabi tofu mush chili',
+pancake:'whisk muscat berry blueberry cream cheese salt tea ham',
+tteok:'meat cheese egg onion cabbage garlic ham carrot ramenmen mush mayo sesameoil nori spinach potato rice curry milk cream'}).map(([d,v])=>[d,v.split(' ')]));
+const TOOLS=['knife','pan','oven','whisk','pot','kettle','tongs','spatula','mat'];
+const spare=k=>TOOLS.includes(k)&&!(k in menu.need)&&!(k==='whisk'&&menu.d==='pancake');
+const fits=k=>GOOD[menu.d].includes(k);
+const JUNK=['blueberry'];
+// failed versions drawn from the original dishes
+// signature disasters only come from what she actually ate
+const DISASTER=[
+ {d:'steak',ate:['perilla','doenjang'],art:'fail0',name:'트립 스테이크'},
+ {d:'ocha',ate:['blacktea'],pour:'#a83418',name:'홍차즈케'},
+ {d:'currydish',ate:['blueberry','berry'],art:'fail6',name:'레이센표 카레라이스'},
+ {d:'ocha',ate:['coffee'],pour:'#6a3c1c',name:'커피즈케'},
+ {ate:['soy','ice'],art:'fail7',name:'쇼유고리'},
+ {d:'tteok',ate:['wasabi'],art:'wasabitteok',name:'와사비 떡볶이'},
+ {d:'gingerbread',ate:[],art:'cookiefail',name:'레이센표 쿠키'}];
+const $=id=>document.getElementById(id),g=$('c').getContext('2d');g.imageSmoothingEnabled=false;
+let LIMIT=5;const RUN=45,GROUND=170,LV=[158,110,62],SPEED=96,EVERY=.54;
+// odd items mostly come along the floor and middle, where they actually get in the way
+const oddLane=()=>{const r=Math.random();return LV[r<.55?0:r<.85?1:2]};
+let extras,art,poisoned,fail,eaten,state='title',menu=MENUS[0],got,cookies,weird,nextCookie,junkWait=0,items,t,y,vy,jumps,spawn,goalX,scroll=0,pops,good,dishName,last,clock=0,ac,mute=false;
+// playable characters; each one has its own run0-3, jump0-1 and hula0-3 sprites under its prefix
+const CHARS=[
+ {id:'reisen',n:'레이센',pre:'',full:'이토 레이센',tag:'1-B / FIEND',about:'아이돌 그룹 FIEND의 멤버!<br>그리고.. 1학년 대표 사고뭉치인데다가<br>요리부의 감초이다.',get:'기본 지급',say:'어허이~'},
+ // Siryu cooks well: seven lives, needed items twinkle, and cookies always come out his way
+ {id:'siryu',n:'시류',pre:'s_',full:'사쿠라 시류',tag:'2-B 회장 / FIEND 리더',about:'FIEND의 리더이자, 요리부 부장!<br>레이센과 아츠시가 저지르는 일을 포함한<br>요리부의 모든 일을 책임져준다..!',get:'레이센표 요리 도감 100%',say:'하아..',life:7,hint:true,
+  sig:{gingerbread:()=>({art:'siryu',name:'시류 표 쿠키'})},need:11,have:()=>saved.bad.length},
+ // Atsushi turns okonomiyaki into a tower
+ {id:'atsushi',n:'아츠시',pre:'a_',full:'오카다 아츠시',tag:'1-A 복학 / Rute 리더',about:'Rute의 리더! 노래를 잘 하고 기타를 잘 친다.<br>모든 음식을 오코노미야끼로 만드는 재주가 있다..',get:'오코노미야끼 요리 50번 성공',say:'락앤롤!!',
+  sig:{okono:()=>({art:'tower',name:'오코노미야끼 1000층탑'})},need:50,have:()=>saved.okono},
+ {id:'mamoru',n:'마모루',pre:'m_',full:'카미하츠 마모루',tag:'1-A 회장 / Swaneagle',about:'Swaneagle의 실질적인 리더..!<br>요리부에서 몇 안 되는 정상적인 사고를 지닌 상식인이다.',get:'요리 10번 성공',say:'',need:10,have:()=>saved.plain||0,jumps:3,speed:1.18},
+ // Art heckles while she runs and picks out one needed item now and then
+ {id:'art',n:'아트',pre:'r_',full:'데오다토 아트',tag:'1-A / Rute',about:'Rute의 멤버! 그림을 잘 그린다.<br>말이 험한 데다가 행동이 매섭지만..<br>요리는 잘 한다!',get:'특별 요리 도감 50%',say:'하하!',start:5,max:6,need:10,have:()=>saved.special.length},
+ // Yuta finds little Airis, each one taking an odd item off the list
+ {id:'yuta',n:'유타',pre:'y_',full:'타카나시 유타',tag:'中-A',about:'中-B의 같은 일반과 하네다 아이리의 여자친구<br>아이리를 정말 정말 사랑한다..<br>아이리가 아닌 사람들은 인간 취급도 안 한다..!',get:'팬케이크 관련 요리 도감 전부 완성',say:'아이리쨩~♡',need:5,have:()=>saved.pan.length}];
+const SPECIALS=['떡코노미야끼','라볶이','로제 파스타','수플레 팬케이크','시류 표 쿠키','딸기 팬케이크','블루베리 팬케이크','후르츠 팬케이크','블루베리 케이크','후르츠 케이크','연어 김밥','쇼유 라멘','미소 라멘','시오 라멘','모찌치즈 오코노미야끼','보리차즈케','우롱즈케','크리스마스 롤케이크','떡국'];
+const PANCAKES=['팬케이크','수플레 팬케이크','딸기 팬케이크','블루베리 팬케이크','후르츠 팬케이크'];
+const TAUNTS=['하하~ 퍽이나 잘 만들어지겠다, 야!','이딴 걸 넣겠다고?','개한테 줘도 안 먹을 듯, 하하!','이 정도는 기본으로 해야 하는 거 아니냐?','하하, 너는 이런 음식 먹고 자랐냐?'];
+// what has been cooked so far on this device, for unlocking
+let saved={bad:[],okono:0,wins:0,special:[],pan:[],made:{}};try{saved=Object.assign(saved,JSON.parse(localStorage.getItem('record2')||'{}'))}catch(e){}
+const TESTING=false;
+const open_=c=>TESTING||!c.need||c.have()>=c.need;
+let who=CHARS[0];try{who=CHARS.find(c=>c.id===localStorage.getItem('who2')&&open_(c))||who}catch(e){}
+const left=()=>Object.keys(menu.need).filter(k=>(got[k]||0)<menu.need[k]);
+const rnd=a=>a[Math.random()*a.length|0];
+function beep(f,d=.08,when=0){if(mute||!ac)return;const o=ac.createOscillator(),v=ac.createGain(),s=ac.currentTime+when;o.type='square';o.frequency.value=f;v.gain.setValueAtTime(.05,s);v.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(v).connect(ac.destination);o.start(s);o.stop(s+d)}
+function hud(){
+ $('menu').textContent=menu.n;$('cookies').innerHTML=Array.from({length:LIMIT},(_,i)=>'<img src="'+A.cookie+'" alt=""'+(i<cookies?'':' class="gone"')+'>').join('');$('cookies').setAttribute('aria-label','쿠키 '+cookies+'개');$('weird').innerHTML=[...new Set(eaten)].map(k=>'<img src="'+A[k]+'" alt="'+NAME[k]+'" title="'+NAME[k]+'">').join('');
+ $('slots').innerHTML=Object.entries(menu.need).map(([k,n])=>'<div class="slot'+((got[k]||0)>=n?' on':'')+'"><img src="'+A[k]+'" alt=""><div>'+NAME[k]+'</div><div>'+Math.min(got[k]||0,n)+'/'+n+'</div></div>').join('')}
+function reset(){flip=null;talkFor=0;nextTaunt=3;nextGlint=2;nextAiri=4;LIMIT=who.max||who.life||5;got={};eaten=[];extras=[];art=null;poisoned=false;cookies=who.start||LIMIT;weird=0;nextCookie=6;junkWait=0;items=[];pops=[];t=0;y=0;vy=0;jumps=0;spawn=.3;goalX=null;hud()}
+function view(){document.body.classList.toggle('home',state==='title');document.querySelector('h1').style.top=state==='title'?'80px':'';document.querySelector('.card').style.visibility=state==='title'?'hidden':'';$('intro').hidden=state!=='intro';$('snd').hidden=$('menus').hidden=state!=='title';$('home').hidden=state!=='intro'&&state!=='end';$('msg').hidden=state!=='end'}
+function audio(){try{ac=ac||new AudioContext();ac.resume()}catch(e){}}
+function intro(){
+ audio();menu=rnd(MENUS.filter(m=>m!==menu));reset();state='intro';
+ $('intro').innerHTML='<strong>오늘의 요리~!</strong><img class="dish" src="'+A[menu.d]+'" alt=""><div>'+menu.n+'</div><ul>'+Object.entries(menu.need).map(([k,n])=>'<li><img src="'+A[k]+'" alt="">'+NAME[k]+'<br>x '+n+'</li>').join('')+'</ul>';
+ $('act').textContent='달리기 시작';view();beep(659);beep(880,.15,.1)}
+function start(){audio();state='run';$('act').textContent='점프';view()}
+function next(){state==='intro'?start():intro()}
+function jump(){if(state!=='run'||jumps>=(who.jumps||2))return;vy=219;jumps++;beep(jumps>1?660:440)}
+// failed dishes: the wrong thing is cooked INTO the food, never placed on top whole
+const POWDER={furikake:'#2c4c38',sugar:'#ffffff',salt:'#ffffff',pepper:'#4a3428',flour:'#fffdf4',powder:'#ffffff',crumbs:'#e2b274',chili:'#d8262c',curry:'#d99a12',sesame:'#fff0c4'};
+const LIQUID={miso:'#b8843c',barley:'#c8801c',coffee:'#6a3c1c',oolong:'#c86c28',doenjang:'#a86c20',blacktea:'#a83418',soy:'#3a1f16',ketchup:'#e0303c',mayo:'#fff1bc',sauce:'#5a2a18',syrup:'#c4701c',oil:'#e8d23c',milk:'#ffffff',cream:'#fff8ee',broth:'#d69a4a',sesameoil:'#9a5a14',gochujang:'#b01c24',tea:'#8cb43c',butter:'#ffe16a'};
+const PIECE={ginger:['#d8a860','#ffe8b0'],ramenmen:['#e8b848','#ffe488'],muscat:['#a8d848','#eefcb8'],perilla:['#4c9c40','#c8ec98'],ice:['#a8dcf8','#ffffff'],cheese:['#ffd850','#fff090'],egg:['#fff6d8','#ffc830'],rice:['#ffffff','#dcdce4'],onion:['#e6a8cc','#fbe4f2'],carrot:['#f58c32','#ffb060'],ham:['#e86e78','#ffaabe'],berry:['#e84650','#ffcd3c'],blueberry:['#48428c','#9aa4e0'],potato:['#d4a664','#f0cc8c'],meat:['#a8463c','#e88a80'],mush:['#7c4c2e','#f6e2be'],tofu:['#ffffff','#e2dcc4'],cabbage:['#a6d466','#e4f6b8'],leek:['#4c9c40','#c8ec98'],garlic:['#fff0c8','#d6a064'],salmon:['#fa825f','#ffe0c8'],nori:['#223e30','#50785a'],wasabi:['#8cc850','#d0f0a0'],rosemary:['#38762e','#96c864'],bonito:['#e09678','#fff0c8'],noodle:['#ffcd3c','#fff0a0'],tomato:['#e84650','#ffaabe'],basil:['#38762e','#5caa48'],danmuji:['#ffcd3c','#ffeb82'],spinach:['#38762e','#5aaa5a'],ricecake:['#fffaf0','#e8dcc8'],fishcake:['#e2aa64','#aa6e46']};
+function tag(k){
+ if(k in POWDER||k in LIQUID)return NAME[k]+' 범벅';
+ if(k in PIECE)return NAME[k];
+ return {sock:'양말 우린',slipper:'슬리퍼 우린',soap:'비누 거품',bone:'생선뼈'}[k]||NAME[k]+' 때문에 탄';}
+function cook(dish,k){
+ const c=document.createElement('canvas');c.width=48;c.height=32;const x=c.getContext('2d');x.drawImage(img[dish],0,0);
+ const d=x.getImageData(0,0,48,32).data,food=[];
+ const skip=['74,46,38','255,255,255','225,232,245','215,228,248','100,170,130','72,134,100','176,224,196'];
+ for(let j=4;j<26;j++)for(let i=6;i<42;i++){const p=(j*48+i)*4;if(d[p+3]&&!skip.includes(d[p]+','+d[p+1]+','+d[p+2]))food.push([i,j])}
+ let n=7;const r=()=>(n=(n*73+41)%997)/997;
+ const has=new Set(food.map(([i,j])=>i+','+j)),on=(i,j,col,w=1,h=1)=>{x.fillStyle=col;for(let a=0;a<w;a++)for(let b=0;b<h;b++)if(has.has(i+a+','+(j+b)))x.fillRect(i+a,j+b,1,1)};
+ const free=(col,i,j,w=1,h=1)=>{x.fillStyle=col;x.fillRect(i,j,w,h)};
+ const top=Math.max(3,Math.min(...food.map(f=>f[1])));
+ if(k in POWDER){for(const [i,j] of food)if(r()<.22)on(i,j,POWDER[k]);
+  for(let t=0;t<14;t++)on(19+(r()*10|0),top+2+(r()*4|0),POWDER[k],2,1)}
+ else if(k==='oil')greasy(x,has,food,free);
+ else if(k==='cream')creamy(food,free);
+ else if(k in LIQUID){const c=LIQUID[k],xs=food.map(f=>f[0]),ys=food.map(f=>f[1]),l=Math.min(...xs),r2=Math.max(...xs),b=Math.max(...ys),cx=(l+r2)/2,rx=(r2-l)/2+3;
+  // food in a bowl only takes the pour on top; nothing runs over the outside
+  if(['ocha','nabe','tteok','tteokguk','ozoni'].includes(dish)){const rim={ocha:19,nabe:18,tteok:24,tteokguk:21,ozoni:21}[dish];for(const [i,j] of food)if(j<rim){x.globalAlpha=.55;on(i,j,c)}x.globalAlpha=1;for(const [i,j] of [[18,13],[27,15]])free('#fffbe0',i,j,2,1)}
+  else{for(let j=b-5;j<=b+2;j++)for(let i=Math.round(cx-rx);i<=cx+rx;i++)if(((i-cx)/rx)**2+((j-(b-1.5))/4)**2<=1&&!has.has(i+','+j)&&x.getImageData(i,j,1,1).data[3]){x.globalAlpha=.85;free(c,i,j);x.globalAlpha=1}
+  for(const [i,j] of food){x.globalAlpha=j>b-5?.75:.35;on(i,j,c)}x.globalAlpha=1;
+  for(const [i,j,w] of [[cx-rx+3,b-1,3],[cx+rx-7,b,2],[cx-4,top+3,2],[cx+3,top+6,1]])free('#fffbe0',Math.round(i),Math.round(j),w,1)}}
+ else if(k in PIECE){const [a,b]=PIECE[k];for(let t=0;t<9;t++){const [i,j]=food[r()*food.length|0];
+   free('#4a2e26',i-1,j,4,2);free(a,i,j-1,2,3);free(b,i,j,1,1)}}
+ else if(k==='soap'){for(let t=0;t<9;t++){const [i,j]=food[r()*food.length|0];free('#9fd8e8',i-1,j-1,3,3);free('#effcff',i,j,1,1)}}
+ else if(k==='bone'){const bx=16,by=top+4;for(const [col,o] of [['#4a2e26',1],['#faecc8',0]]){
+   free(col,bx-o,by-o,14+2*o,1+2*o);for(const q of [4,7,10])free(col,bx+q-o,by-2-o,1+2*o,5+2*o);
+   free(col,bx+13-o,by-2-o,3+2*o,5+2*o);free(col,bx-1-o,by-2-o,1+2*o,5+2*o)}free('#4a2e26',bx+14,by-1,1,1)}
+ else if(k==='sock'||k==='slipper'){for(const [i,j] of food)on(i,j,k==='sock'?'rgba(90,150,90,.55)':'rgba(90,80,170,.55)');
+  for(const i of [16,24,32])for(let j=0;j<6;j++)free('#7c9a58',i+(j%4<2?0:1),j,1,1)}
+ else{for(const [i,j] of food)on(i,j,r()<.3?'rgba(20,12,10,.92)':'rgba(40,24,18,.78)');
+  for(const i of [17,25,33])for(let j=0;j<6;j++)free('#8c8490',i+(j%4<2?0:1),j,1,1)}
+ return c}
+function ruin(missing){
+ // out of cookies: the set meal only if she had gathered less than half of the recipe
+ const need=Object.entries(menu.need),have=need.reduce((s,[k,n])=>s+Math.min(got[k]||0,n),0),total=need.reduce((s,[,n])=>s+n,0);
+ if(cookies===0&&have*2<total)return{dish:'fail5',name:'레이센 정식'};
+ if(eaten.includes('toad'))return{dish:'fail4',name:'레이센표 버섯전골'};
+ const hit=DISASTER.find(r=>(!r.d||r.d===menu.d)&&r.ate.every(k=>eaten.includes(k)));
+ if(hit)return hit.pour?{dish:menu.d,art:pour(menu.d,hit.pour),name:hit.name}:{dish:hit.art,name:hit.name};
+ const count=k=>eaten.filter(x=>x===k).length,top=[...eaten].reverse().sort((a,b)=>count(b)-count(a))[0];
+ const key={pasta:'tomato',carbo:'milk'}[menu.d];
+ // pasta without tomato / milk (and nothing odd left over) turns into an oil pasta
+ if(key&&missing.includes(key)&&weird<=cookies&&cookies>0)return{dish:'fail2',name:'알룰로스 올리오'};
+ // odd food: always cooked from whatever was eaten most
+ if(top){const name=tag(top)+' '+menu.n;return menu.d==='friedrice'&&top==='blueberry'?{dish:'fail1',name}:{dish:menu.d,art:cook(menu.d,top),name}}
+ return{dish:'bad',name:NAME[missing[0]]+' 빠진 '+menu.n}}
+// a successful dish with whatever nice extra she picked up along the way
+function treat(){
+ const plain=['salt','pepper','oil','milk'],ex=extras.filter(k=>!plain.includes(k)&&!(k==='potato'&&menu.d==='friedrice'));
+ // hidden dish: mochi and cheese together
+ if(menu.d==='okono'&&extras.includes('ricecake')&&extras.includes('cheese')){try{localStorage.setItem('mochi2','1')}catch(e){}found=true;return{art:mochi(),name:'모찌치즈 오코노미야끼'}}
+ if(menu.d==='ramen'){const s=rnd([...new Set(extras.filter(x=>['soy','miso','salt'].includes(x)))]);
+  if(s){const [a,n]={soy:['ramen_shoyu','쇼유 라멘'],miso:['ramen_miso','미소 라멘'],salt:['ramen_shio','시오 라멘']}[s];return{art:img[a],name:n}}}
+ if(!ex.length)return{art:null,name:menu.n};
+ const n=k=>ex.filter(x=>x===k).length,k=[...ex].reverse().sort((a,b)=>n(b)-n(a))[0];
+ if(menu.d==='pancake'&&extras.includes('whisk'))return{art:img.souffle,name:'수플레 팬케이크'};
+ if(menu.d==='gingerbread'&&extras.includes('cutter'))return{art:img.siryu,name:'시류 표 쿠키'};
+ const fruits=['berry','blueberry','muscat'].filter(f=>extras.includes(f));
+ if(menu.d==='cake'){
+  if(fruits.includes('muscat'))return{art:topped('cake',['berry','muscat','blueberry']),name:'후르츠 케이크'};
+  if(fruits.includes('blueberry'))return{art:topped('cake',['blueberry']),name:'블루베리 케이크'}}
+ if(menu.d==='roll'&&extras.includes('berry'))return{art:img.xmasroll,name:'크리스마스 롤케이크'};
+ if(menu.d==='ozoni'&&extras.includes('egg')&&extras.includes('nori'))return{art:img.tteokguk,name:'떡국'};
+ if(menu.d==='pancake'){
+  if(fruits.length>1)return{art:topped('pancake',fruits),name:'후르츠 팬케이크'};
+  if(fruits.length||extras.includes('cream')){const f=fruits[0]||'cream';return{art:topped('pancake',[f]),name:NAME[f]+' 팬케이크'}}}
+ if(menu.d==='gimbap'&&extras.includes('salmon'))return{art:salmonRoll(),name:'연어 김밥'};
+ const d=menu.d;
+ // names the way they would read on a menu
+ const zuke={barley:'보리차즈케',oolong:'우롱즈케'}[k];
+ const name=d==='ocha'&&zuke?zuke:d==='okono'&&k==='ricecake'?'떡코노미야끼':d==='tteok'&&k==='ramenmen'?'라볶이':(d==='pasta'&&k==='cream')||(d==='carbo'&&k==='tomato')?'로제 파스타'
+  :({sauce:'데미글라스',mayo:'마요',chili:'매콤',ramenmen:'면사리',broth:'국물',rice:'밥',tea:'말차',nori:'김'}[k]||NAME[k])+' '+menu.n;
+ // sauces are poured neatly beside the food instead of soaking it
+ const col=k==='curry'?LIQUID.sauce.replace('#5a2a18','#b87a14'):k==='sauce'?LIQUID.sauce:LIQUID[k];
+ const mixed=d==='friedrice'&&['gochujang','ketchup','soy'].includes(k);
+ return{art:name==='로제 파스타'?toss(d,d==='pasta'?'#ffd4c0':'#ff6a48'):mixed?toss(d,col):col&&k!=='cream'?pour(d,col):cook(d,k),name}}
+function mochi(){
+ const c=document.createElement('canvas');c.width=48;c.height=32;const x=c.getContext('2d');x.drawImage(img.okono,0,0);
+ const R=(col,i,j,w,h=1)=>{x.fillStyle=col;x.fillRect(i,j,w,h)};
+ // melted cheese over the top, running down the sides
+ for(const [i,j,w] of [[16,12,15],[13,13,21],[12,14,24],[13,15,22],[15,16,9],[28,16,9]])R('#ffd23c',i,j,w);
+ for(const [i,j,h] of [[13,16,7],[21,17,4],[33,16,8],[36,15,5]]){R('#ffd23c',i,j,2,h);R('#ffe878',i,j,1,h-1)}
+ for(const [i,j,w] of [[16,13,5],[27,14,4]])R('#fff0a0',i,j,w);
+ // toasted mochi cubes peeking out
+ for(const [i,j] of [[15,7],[23,5],[30,8]]){R('#4a2e26',i,j-1,6,8);R('#4a2e26',i-1,j,8,6);R('#fffaf0',i,j,6,6);R('#e8a848',i+1,j,4,2);R('#a86420',i+2,j,2);R('#dcd2c4',i+5,j+2,1,4);R('#ffd23c',i,j+5,6,2)}
+ for(const [i,j] of [[20,19],[26,21],[30,19]])R('#8c5424',i,j,3,1);
+ return c}
+// smothered in whipped cream: a thick white blanket over the food, dripping down, with tall dollops on top
+function creamy(food,free){
+ const col={};for(const [i,j] of food){const c=col[i]||(col[i]=[j,j]);c[0]=Math.min(c[0],j);c[1]=Math.max(c[1],j)}
+ const xs=Object.keys(col).map(Number).sort((a,b)=>a-b),l=xs[0],r=xs[xs.length-1];
+ const W='#fffdf8',S='#ecd8d2',E='#946a62';
+ xs.forEach((i,n)=>{let [a,b]=col[i];const edge=i-l<3||r-i<3,drip=[0,1,2,1,0,0,3,6,3,0,0,1,4,2][n%14];
+  const end=Math.min(b+1,Math.round(a+(b-a)*(edge?.35:.62))+drip);
+  free(E,i,a-2,1,1);free(W,i,a-1,1,end-a+1);free(S,i,end-1,1,1);free(E,i,end+1,1,1)});
+ free(E,l-1,col[l][0]-1,1,4);free(E,r+1,col[r][0]-1,1,4);
+ const top=i=>col[i]?col[i][0]:col[xs[xs.length>>1]][0];
+ for(const [f,s] of [[.2,3],[.8,3],[.5,4]]){const cx=Math.round(l+(r-l)*f),y=Math.max(s+3,top(cx)+1);
+  const rows=s>3?[1,1,3,5,7,9,9]:[1,3,5,7,7];
+  rows.forEach((w,n)=>{const j=y-rows.length+n,h=w>>1;free(E,cx-h-1,j,w+2,1);free(W,cx-h,j,w,1);if(w>3)free(S,cx-h+1+(n&1),j,w-3,1)});
+  free(E,cx,y-rows.length-1,1,1)}}
+// drowning in oil: the food keeps its colour, a clear golden pool floods the plate and everything shines
+function greasy(x,has,food,free){
+ const xs=food.map(f=>f[0]),ys=food.map(f=>f[1]),l=Math.min(...xs),r=Math.max(...xs),top=Math.min(...ys),b=Math.max(...ys),cx=(l+r)/2;
+ const plate=(i,j)=>{const p=x.getImageData(i,j,1,1).data,s=p[0]+','+p[1]+','+p[2];return p[3]&&(s==='255,255,255'||s==='225,232,245'||s==='215,228,248'||(j>=22&&(s==='112,34,24'||s==='178,68,42')))};
+ const pool=[];for(let j=18;j<31;j++)for(let i=2;i<46;i++){const e=((i-24)/20)**2+((j-24)/5.6)**2;if(e<=1&&plate(i,j))pool.push([i,j,e])}
+ for(const [i,j,e] of pool)free(e>.72?'#d8a010':'#f8cc30',i,j);
+ for(const [i,j,w] of [[7,23,3],[9,26,2],[36,22,4],[39,24,2],[30,28,4],[14,28,2]])if(pool.some(p=>p[0]===i&&p[1]===j))free('#fff8c8',i,j,w,1);
+ // thin yellow sheen on the food with sharp wet highlights
+ x.globalAlpha=.18;for(const [i,j] of food)free('#ffd020',i,j);x.globalAlpha=1;
+ const on=(i,j)=>food.some(f=>f[0]===i&&f[1]===j);
+ for(const [fx,fy,w] of [[.2,.3,3],[.55,.12,4],[.72,.38,2],[.38,.58,2],[.85,.62,2]]){const i=Math.round(l+(r-l)*fx),j=Math.round(top+(b-top)*fy);for(let n=0;n<w;n++)if(on(i+n,j))free('#fffce8',i+n,j);if(on(i,j+1))free('#fffce8',i,j+1)}
+ // drops running down into the pool
+ for(const [fx,fy] of [[.14,.6],[.48,.7],[.8,.55]]){const i=Math.round(l+(r-l)*fx),j=Math.round(top+(b-top)*fy);for(let n=0;n<4;n++)if(on(i,j+n))free('#ffdc40',i,j+n);if(on(i,j))free('#fffce8',i,j)}}
+// fruit piled on top: halved strawberries, round blueberries, muscat slices, a swirl of cream
+function topped(dish,kinds){
+ const c=document.createElement('canvas');c.width=48;c.height=32;const x=c.getContext('2d');x.drawImage(img[dish],0,0);
+ const R=(col,i,j,w=1,h=1)=>{x.fillStyle=col;x.fillRect(i,j,w,h)},O='#4a2e26';
+ const berry=(i,j)=>{R(O,i,j-1,5,1);R(O,i-1,j,7,3);R(O,i,j+3,5,1);R(O,i+1,j+4,3,1);R('#e83448',i,j,5,3);R('#e83448',i+1,j+3,3,1);R('#ff8c96',i+1,j+1);R('#ffd870',i+3,j+1);R('#ffd870',i+2,j+2);R('#5ca848',i+1,j-1,3,1)};
+ const blue=(i,j)=>{R(O,i,j-1,3,5);R(O,i-1,j,5,3);R('#46529c',i,j,3,3);R('#a8b4ec',i,j)};
+ const muscat=(i,j)=>{R(O,i,j-1,4,7);R(O,i-1,j,6,5);R('#a8d848',i,j,4,5);R('#eefcb8',i+1,j+1,1,2);R('#7cac30',i+3,j+3,1,2)};
+ const cream=(i,j)=>{R(O,i,j-1,6,6);R(O,i-1,j+1,8,4);R('#fffaf4',i,j+1,6,3);R('#fffaf4',i+1,j,4,1);R('#fffaf4',i+2,j-2,2,2);R('#e4dcec',i+1,j+3,5,1)};
+ if(dish==='cake'){x.clearRect(0,0,48,32);x.drawImage(img[kinds.includes('muscat')?'cake_fruit':'cake_blue'],0,0);return c}
+ if(kinds.length>1){cream(21,5);const f={berry,blueberry:blue,muscat},at=[[14,8],[29,8],[21,13],[34,21],[10,23],[27,12],[17,12]];at.forEach(([i,j],n)=>f[kinds[n%kinds.length]](i,j))}
+ else if(kinds[0]==='berry'){berry(15,8);berry(29,8);berry(22,6);berry(19,12);berry(26,12)}
+ else if(kinds[0]==='blueberry')for(const [i,j] of [[17,8],[23,6],[29,8],[20,11],[26,11],[14,10],[32,10],[23,13],[35,22],[11,23]])blue(i,j);
+ else if(kinds[0]==='muscat')for(const [i,j] of [[15,8],[21,6],[28,8],[19,12],[25,12]])muscat(i,j);
+ else{cream(21,5);cream(15,9);cream(27,9)}
+ return c}
+function salmonRoll(){
+ const c=document.createElement('canvas');c.width=48;c.height=32;const x=c.getContext('2d');x.drawImage(img.gimbap,0,0);
+ for(const [i,j] of [[8,16],[18,18],[28,16],[13,9],[23,9]]){x.fillStyle='#fa7c54';x.fillRect(i+3,j+2,6,4);x.fillStyle='#ffc8ac';x.fillRect(i+4,j+2,1,2);x.fillRect(i+6,j+3,1,3)}
+ return c}
+// stir-fried in: the whole heap takes the sauce colour evenly, the plate stays clean
+function toss(dish,col){
+ const c=document.createElement('canvas');c.width=48;c.height=32;const x=c.getContext('2d');x.drawImage(img[dish],0,0);
+ const d=x.getImageData(0,0,48,32).data;x.fillStyle=col;x.globalAlpha=.42;
+ for(let q=0;q<d.length;q+=4)if(d[q+3]&&d[q]>150&&d[q+2]<235){const n=q/4;x.fillRect(n%48,n/48|0,1,1)}
+ return c}
+function pour(dish,col){
+ const c=document.createElement('canvas');c.width=48;c.height=32;const x=c.getContext('2d');x.drawImage(img[dish],0,0);
+ const white=(i,j)=>{const p=x.getImageData(i,j,1,1).data,s=p[0]+','+p[1]+','+p[2];return p[3]&&(s==='255,255,255'||s==='225,232,245'||s==='215,228,248')};
+ const bowl=['ocha','nabe','tteok'].includes(dish),spots=[];
+ if(!bowl)for(let j=20;j<30;j++)for(let i=5;i<43;i++)if(((i-24)/17)**2+((j-23)/5)**2<=1&&white(i,j))spots.push([i,j]);
+ if(dish==='om'){ // no ketchup under another sauce: a wide pool around the egg and a ladle of it on top
+  const d=x.getImageData(0,0,48,32).data;x.fillStyle='#ffd032';
+  for(let j=0;j<32;j++)for(let i=0;i<48;i++){const q=(j*48+i)*4;if(d[q+3]&&d[q]>150&&d[q+1]<80&&d[q+2]<80)x.fillRect(i,j,1,1)}
+  x.fillStyle=col;
+  for(let j=19;j<31;j++)for(let i=3;i<45;i++)if(((i-24)/20)**2+((j-24)/6)**2<=1&&(white(i,j)||j>=25))x.fillRect(i,j,1,1);
+  for(const [i,j,w] of [[21,8,8],[18,9,14],[16,10,18],[17,11,16],[18,12,4],[24,12,8],[19,13,2],[25,13,3],[30,12,3],[25,14,2],[30,13,2],[30,14,2]])x.fillRect(i,j,w,1);
+  x.fillStyle='#fff6e0';for(const [i,j,w] of [[20,10,3],[23,11,3],[26,10,3],[29,11,2],[9,25,4],[35,25,4]])x.fillRect(i,j,w,1);
+  return c}
+ if(dish==='ocha'){ // only the tea changes colour; rice and toppings stay as they are
+  const d=x.getImageData(0,0,48,32).data,tea=[];
+  for(let j=0;j<32;j++)for(let i=0;i<48;i++){const q=(j*48+i)*4,t=d[q]+','+d[q+1]+','+d[q+2];
+   if(t==='176,192,84'||t==='206,216,122'){tea.push([i,j]);x.fillStyle=col;x.fillRect(i,j,1,1);if(t==='206,216,122'){x.fillStyle='rgba(255,255,255,.3)';x.fillRect(i,j,1,1)}}}
+  const px=(f,i,j,w=1,h=1)=>{x.fillStyle=f;x.fillRect(i,j,w,h)};
+  if(col===LIQUID.coffee)tea.forEach(([i,j],n)=>{if(n%9===0)px('#b88050',i,j)}); // thin crema
+  return c}
+ x.fillStyle=col;for(const [i,j] of spots)x.fillRect(i,j,1,1);
+ if(bowl){for(const [i,j] of [[17,13],[19,14],[24,12],[28,15],[30,14]])x.fillRect(i,j,3,1)}
+ else if(spots.length){x.fillStyle='#fffbe0';x.fillRect(12,25,2,1);x.fillRect(34,24,2,1)}
+ return c}
+const BADS=['레이센 정식','트립 스테이크','쇼유고리','홍차즈케','커피즈케','레이센표 쿠키','레이센표 버섯전골','레이센표 카레라이스','알룰로스 올리오','블루베리 볶음밥','와사비 떡볶이'];
+// Atsushi fries whatever comes out: the dish is flipped with his guitar and lands as a pancake of itself
+let flip=null;
+// the dish fried as a jeon; a failed one is scorched and whatever odd things went in are cooked right into it:
+// liquids pool and soak in, powders crust over it, solid things sink into the batter
+const DUST={salt:'#ffffff',sugar:'#fff6e8',flour:'#fbf3e0',powder:'#f4ead8',pepper:'#2a201c',chili:'#d8281c',curry:'#e8a818',wasabi:'#8cc43c',sesame:'#fff0c8',furikake:'#2c3a26',crumbs:'#f0c878'};
+function buchim(odd,burnt){
+ const c=document.createElement('canvas');c.width=48;c.height=32;const x=c.getContext('2d');x.imageSmoothingEnabled=false;
+ x.drawImage(img['bc_'+($('msg').textContent==='시류 표 쿠키'?'siryu':menu.d)],0,0);
+ if(!burnt)return c;
+ let n=menu.d.length*97+odd.join('').length;const R=m=>(n=(n*73+41)%9973)%m;
+ const rect=(a,b,w,h,col)=>{x.fillStyle=col;x.fillRect(a,b,w,h)};
+ const oval=(cx,cy,rx,ry,col)=>{for(let j=-ry;j<=ry;j++){const w=Math.round(rx*Math.sqrt(1-j*j/(ry*ry+.6)));rect(cx-w,cy+j,w*2+1,1,col)}};
+ x.globalCompositeOperation='source-atop';rect(3,4,42,23,'rgba(56,24,8,.3)');
+ const count=k=>eaten.filter(e=>e===k).length,list=[...odd].sort((a,b)=>count(b)-count(a)).slice(0,4);
+ list.filter(k=>LIQUID[k]).forEach((k,i)=>{
+  for(const [cx,cy,rx,ry] of (i?[[31,19,6,3]]:[[16,13,9,4],[30,18,10,5],[24,22,7,2]])){
+   oval(cx,cy,rx+1,ry+1,'rgba(60,26,8,.45)');x.globalAlpha=.78;oval(cx,cy,rx,ry,LIQUID[k]);oval(cx-rx,cy+1,2,1,LIQUID[k]);oval(cx+rx-1,cy-2,2,1,LIQUID[k]);x.globalAlpha=1;oval(cx+1,cy+1,rx-3,ry-2>0?ry-2:1,'rgba(255,255,255,.18)');
+   rect(cx-rx+3,cy-ry+1,4,1,'rgba(255,255,255,.85)');rect(cx-rx+2,cy-ry+2,1,1,'rgba(255,255,255,.85)')}
+  for(let j=0;j<8;j++){const a=8+R(32),b=8+R(16);rect(a,b,2,1,LIQUID[k]);rect(a,b-1,1,1,'rgba(255,255,255,.7)')}});
+ list.filter(k=>DUST[k]).forEach(k=>{for(let j=0;j<60;j++){const a=7+R(34),b=8+R(17);rect(a,b,1+(j%3===0),1,DUST[k])}});
+ x.globalCompositeOperation='source-over';
+ const solid=list.filter(k=>!LIQUID[k]&&!DUST[k]&&img[k]&&img[k].width);
+ if(solid.length){
+  // the thing eaten most gets the most pieces
+  [[9,7],[24,11],[15,15],[28,5]].forEach(([a,b],i)=>{const k=solid[i%solid.length],m=img[k],s=13/Math.max(m.width,m.height),w=Math.round(m.width*s),h=Math.round(m.height*s);
+   // each one comes out as a fritter: a crisp golden coat over its own shape, the colour still showing through
+   const p=document.createElement('canvas');p.width=w+4;p.height=h+4;const q=p.getContext('2d');q.imageSmoothingEnabled=false;
+   const shape=(col,r)=>{const t=document.createElement('canvas');t.width=w+4;t.height=h+4;const u=t.getContext('2d');u.imageSmoothingEnabled=false;
+    for(let dx=-r;dx<=r;dx++)for(let dy=-r;dy<=r;dy++)if(Math.abs(dx)+Math.abs(dy)<=r)u.drawImage(m,2+dx,2+dy,w,h);
+    u.globalCompositeOperation='source-in';u.fillStyle=col;u.fillRect(0,0,w+4,h+4);return t};
+   q.drawImage(shape('#7a3a10',2),0,0);q.drawImage(shape('#e8a03a',1),0,0);q.drawImage(m,2,2,w,h);
+   q.globalCompositeOperation='source-atop';q.fillStyle='rgba(232,152,40,.42)';q.fillRect(0,0,w+4,h+4);
+   for(let j=0;j<12;j++){q.fillStyle=j%3?'#ffd878':'#b8681c';q.fillRect(1+R(w+1),1+R(h+1),1+(j%4===0),1)}
+   x.drawImage(p,a-2,b-2)})}
+ return c}
+function flipStart(){
+ flip=null;if(who.id!=='atsushi'||art==='tower')return;
+ flip={at:performance.now(),img:buchim([...new Set(eaten)],!good),name:$('msg').textContent+' 부침',step:0}}
+function flipDraw(put){
+ const s=(performance.now()-flip.at)/1000,a=good?art:fail.art,p=Math.max(0,Math.min(1,(s-1)/1.2));
+ const before=a?(typeof a==='string'?img[a]:a):img[good?menu.d:fail.dish];
+ if(flip.step===0&&s>=.6){flip.step=1;talk('락앤롤!!',9);$('talk').style.bottom='49%';[196,294,392].forEach((f,i)=>beep(f,.16,i*.05))}
+ if(flip.step===1&&s>=2.2){flip.step=2;$('msg').innerHTML='<b>'+flip.name+'</b>';$('talk').hidden=true;for(let i=0;i<9;i++)beep(1500+i*173%700,.04,i*.05)}
+ const busy=s>=1&&s<2.2;
+ put(busy?who.pre+'jump0':hk(who.pre,Math.floor(performance.now()/200)),20-((img[who.pre+'hula0'].width||40)-40),GROUND-92,2);
+ const m=p<.5?before:flip.img,w=96,h=(m.height||32)*2,turn=busy?Math.cos(p*Math.PI*4):1,lift=Math.sin(p*Math.PI)*62;
+ if(m.width){g.save();g.translate(170,156-h/2-lift);g.scale(1,Math.abs(turn)<.12?.12:turn);g.drawImage(m,-w/2,-h/2,w,h);g.restore()}
+ const gt=img.vguitar;
+ if(busy&&gt.width){g.save();g.translate(78,142);g.rotate(.5-Math.sin(Math.min(1,p*1.6)*Math.PI)*1.3);g.drawImage(gt,-10,-gt.height,gt.width*2,gt.height*2);g.restore()}
+ if(s>=2.2){g.fillStyle='#fff';for(let i=0;i<3;i++){const up=(s*22+i*11)%26;g.fillRect(146+i*22+(Math.floor(up/6)%2)*3,130-up,3,5)}}}
+// achievement banner for a newly opened character, one at a time
+const banners=[];
+function banner(){
+ const c=banners[0],el=document.createElement('div');el.id='toast';el.setAttribute('role','status');
+ el.innerHTML='<img data-anim="'+c.pre+'" src="'+A[c.pre+'hula0']+'" alt=""><div><small>★ 캐릭터 해금 ★</small><b>'+c.full+'</b></div>';
+ document.body.appendChild(el);
+ [784,988,1175,1568,1175,1568].forEach((f,i)=>beep(f,.1,i*.08));
+ let gone=false;const close=()=>{if(gone)return;gone=true;el.classList.add('out');setTimeout(()=>{el.remove();banners.shift();if(banners.length)banner()},350)};
+ el.onclick=close;setTimeout(close,3800)}
+function finish(){
+ const had=CHARS.filter(open_);
+ state='end';const miss4=left();const sig=who.sig&&who.sig[menu.d];good=!!sig||!poisoned&&!miss4.length&&cookies>0&&weird<=cookies;view();$('act').textContent='다시 요리하기';
+ if(good){const x=sig?sig():treat();art=x.art;$('msg').innerHTML='<b>'+x.name+'</b>'}
+ else{fail=ruin(miss4);
+  $('msg').innerHTML='<b>'+fail.name+'</b>'}
+  if(good){const n=$('msg').textContent;saved.wins++;
+  // Mamoru's count: successes of dishes from the book's first section, special ones left out
+  if(who.id!=='atsushi'&&MENUS.some(m=>m.n===n))saved.plain=(saved.plain||0)+1;
+  if(menu.d==='okono')saved.okono++;
+  if(SPECIALS.includes(n)&&!saved.special.includes(n))saved.special.push(n);
+  if(PANCAKES.includes(n)&&!saved.pan.includes(n))saved.pan.push(n)}
+ if(!good&&BADS.includes(fail.name)&&!saved.bad.includes(fail.name))saved.bad.push(fail.name);
+ // how many times each dish has come out; the tower still counts as okonomiyaki
+ {const n=$('msg').textContent,key=n==='오코노미야끼 1000층탑'?'오코노미야끼':n;saved.made[key]=(saved.made[key]||0)+1}
+ try{localStorage.setItem('record2',JSON.stringify(saved))}catch(e){}
+ flipStart();
+ const fresh=CHARS.filter(c=>open_(c)&&!had.includes(c));
+ if(fresh.length)setTimeout(()=>{const idle=!banners.length;banners.push(...fresh);if(idle)banner()},flip?2600:1100);
+ (good?[523,659,784,1047]:[300,240,180,120]).forEach((f,i)=>beep(f,.18,i*.14))}
+let talkFor=0,nextTaunt=0,nextGlint=0,nextAiri=0,lastTaunt='';
+function talk(text,sec,cls){const b=$('talk');b.textContent=text;b.className=cls||'';b.hidden=false;talkFor=sec}
+function abilities(dt){
+ if((talkFor-=dt)<=0)$('talk').hidden=true;
+ else $('talk').style.bottom=((200-GROUND+48+y)/2)+'%';
+ if(who.id==='art'){
+  if(t>=nextTaunt){nextTaunt=t+8;lastTaunt=rnd(TAUNTS.filter(x=>x!==lastTaunt));talk(lastTaunt,3)}
+  if(t>=nextGlint){const need=left(),c=items.filter(i=>need.includes(i.k)&&i.x>90);if(c.length){rnd(c).glint=true;nextGlint=t+6}}}
+ if(who.id==='yuta'&&t>=nextAiri&&t<RUN&&!items.some(i=>i.x>215)){nextAiri=t+7;items.push({k:'airi',x:250,y:rnd(LV)})}}
+function meetAiri(){
+ // she takes one odd item back off the list
+ const k=eaten.pop();if(k){weird=Math.max(0,weird-1);if(k==='toad'&&!eaten.includes('toad'))poisoned=false}
+ talk('♥',1.2,'love');beep(988);beep(1319,.1,.07);beep(1568,.14,.14)}
+function update(dt){
+ clock+=dt;
+ if(state!=='run'){if(!flip)$('talk').hidden=true;return}
+ const V=SPEED*(who.speed||1);t+=dt;scroll+=V*dt;abilities(dt);
+ vy-=600*dt;y+=vy*dt;if(y<=0){y=0;vy=0;jumps=0}
+ spawn-=dt;
+ if(spawn<=0&&t<RUN){
+  spawn=EVERY;
+  // needed items are released evenly over the run; a missed one comes back
+  const total=Object.values(menu.need).reduce((a,b)=>a+b,0),due=Math.ceil(total*Math.min(1,(t+1)/(RUN-7)));
+  const coming=k=>(got[k]||0)+items.filter(i=>i.k===k).length;
+  const have=Object.keys(menu.need).reduce((n,k)=>n+Math.min(coming(k),menu.need[k]),0);
+  const missing=Object.keys(menu.need).filter(k=>coming(k)<menu.need[k]);
+  const pool=[...new Set(MENUS.flatMap(m=>Object.keys(m.need)))].filter(k=>!(k in menu.need)&&!(menu.d==='ozoni'&&k==='bonito')).concat(JUNK,JUNK,'ice','ice',menu.d==='steak'?['perilla','perilla','perilla','doenjang','doenjang','doenjang']:menu.d==='ocha'?['blacktea','blacktea','blacktea','barley','oolong','coffee','coffee','coffee']:menu.d==='currydish'?['berry','blueberry','berry']:menu.d==='okono'?['ricecake','ricecake','ricecake','cheese','cheese','cheese']:menu.d==='pancake'?['whisk','whisk','whisk','berry','berry','blueberry','blueberry','muscat','muscat']:menu.d==='cake'?['blueberry','blueberry','muscat','muscat']:menu.d==='gingerbread'?['cutter','cutter','cutter']:menu.d==='ramen'?['soy','soy','miso','miso','salt','salt']:menu.d==='gimbap'?['salmon','salmon','salmon']:menu.d==='tteok'?['wasabi','wasabi','wasabi']:[]),nice=pool.filter(x=>fits(x)||TOOLS.includes(x));
+  let others=pool.filter(x=>!fits(x)&&!TOOLS.includes(x)).concat(menu.d==='nabe'?['toad','toad','toad']:[]);
+  if(nice.length&&Math.random()<(menu.d==='okono'?.25:.15))others=nice;
+  let k=have<due&&missing.length?rnd(missing):null;
+  if(!k){if(t>=nextCookie){k='cookie';nextCookie=t+7}else if(junkWait<=0)k=rnd(others)}
+  // after an odd item on the floor comes a clear slot, so it can always be jumped
+  const odd=k&&k!=='cookie'&&!(k in menu.need)&&!fits(k)&&!spare(k);const lane=odd?oddLane():rnd(LV);junkWait=odd&&lane===LV[0]?1:junkWait-1;
+  if(k)items.push({k,x:250,y:lane})}
+ const top=GROUND-42-y,bot=GROUND-y;
+ items=items.filter(i=>{
+  i.x-=V*dt;
+  if(i.x>36&&i.x<62&&i.y+6>top&&i.y-6<bot){
+   const ok=i.k==='cookie'||i.k in menu.need||fits(i.k)||spare(i.k);
+   if(i.k==='airi'){meetAiri();pops.push({x:i.x,y:i.y,ok:true,a:.6});hud();return false}
+   if(i.k==='cookie'){cookies=Math.min(LIMIT,cookies+1);beep(784);beep(1047,.1,.07)}
+   else if(spare(i.k)){beep(660,.06)}else if(fits(i.k)){extras.push(i.k);beep(880);beep(1319,.1,.07)}else if(ok){got[i.k]=(got[i.k]||0)+1;beep(880);beep(1175,.1,.07)}else{weird++;eaten.push(i.k);cookies=Math.max(0,cookies-1);beep(140,.2);if(i.k==='toad')poisoned=true}
+   pops.push({x:i.x,y:i.y,ok,a:.6});hud();return false}
+  return i.x>-20});
+ if(cookies===0){finish();return}
+ if(t>=RUN+1.5&&goalX===null)goalX=250;
+ if(goalX!==null){goalX-=V*dt;if(goalX<=48)finish()}}
+function R(c,x,y,w,h){g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)}
+function heart(x,y,c){R(c,x,y,2,2);R(c,x+3,y,2,2);R(c,x,y+1,5,2);R(c,x+1,y+3,3,1);R(c,x+2,y+4,1,1)}
+function loop(n,w,sp,f){const o=-((scroll*sp)%w);for(let x=o,i=Math.floor(scroll*sp/w);x<240;x+=w,i++)f(x,i)}
+function bg(){
+ R('#fff1ad',0,0,240,200);
+ loop(0,24,.3,x=>{R('#fff6c9',x,0,12,120);heart(x+16,8,'#ffd873')});
+ loop(0,150,.3,x=>{ // window
+  R('#4a2e26',x+18,24,56,46);R('#bfe8ff',x+21,27,50,40);R('#fff',x+28,36,14,5);R('#fff',x+32,33,7,4);R('#4a2e26',x+45,27,2,40);
+  R('#ff9db5',x+15,22,12,34);R('#ff9db5',x+65,22,12,34);R('#ff7f9f',x+15,20,62,6);
+  R('#c98f6a',x+90,58,52,4);[['#a9e3cf',94],['#ffd36b',110],['#cdb6f2',126]].forEach(([c,p])=>{R('#4a2e26',x+p-1,43,12,15);R(c,x+p,47,10,11);R('#fffaf6',x+p+2,50,6,4);R('#ff7f9f',x+p,44,10,3)})});
+ loop(0,16,.6,x=>{R('#fffaf6',x,108,15,15);R('#fffaf6',x,124,15,15)});
+ loop(0,56,.6,x=>{R('#c98f6a',x,136,56,4);R('#a9e3cf',x,140,56,30);R('#4a2e26',x,140,1,30);R('#8fd0ba',x+6,145,44,20);R('#fffaf6',x+25,147,6,3)});
+ loop(0,20,1,(x,i)=>{for(let r=0;r<3;r++)R((i+r)%2?'#fff0d9':'#ffb9c9',x,GROUND+r*10,20,10)});
+ R('#4a2e26',0,GROUND,240,2)}
+function draw(){
+ bg();
+ const put=(k,x,y,s=1)=>{const m=img[k];if(m.complete&&m.width)g.drawImage(m,Math.round(x),Math.round(y),m.width*s,m.height*s)};
+ const f=Math.floor(clock*(state==='run'?10:5));
+ if(state==='run'){
+  const want=who.hint?left():[];
+  for(const i of items){put(i.k,i.x-((img[i.k]&&img[i.k].width)||24)/2,i.y-12+Math.sin(clock*6+i.x/20)*1.5);
+   if(i.glint||want.includes(i.k))for(const [dx,dy,p] of [[-13,-12,0],[12,-9,2],[9,11,4]]){const s=1+((clock*7+p)|0)%3,x=i.x+dx,y=i.y+dy;R('#fff',x-s,y,s*2+1,1);R('#fff',x,y-s,1,s*2+1);R('#ffb400',x,y,1,1);R('#ffb400',x-s-1,y,1,1);R('#ffb400',x+s+1,y,1,1);R('#ffb400',x,y-s-1,1,1);R('#ffb400',x,y+s+1,1,1)}}
+  if(goalX!==null){R('#4a2e26',goalX,90,3,80);for(let a=0;a<4;a++)for(let b=0;b<3;b++)R((a+b)%2?'#fff':'#ff7f9f',goalX+3+a*7,90+b*7,7,7)}
+  R('rgba(74,46,38,.18)',36,GROUND-1,24,3);
+  put(who.pre+(y>0?'jump'+(jumps>1?1:0):'run'+f%4),30,GROUND-46-y);
+  for(const p of pops){const yy=p.y-(.6-p.a)*30;if(p.ok)heart(p.x,yy,'#ff4f7b');else for(let d=-3;d<=3;d++){R('#6b3fa0',p.x+d,yy+d,2,2);R('#6b3fa0',p.x+d,yy-d,2,2)}}
+  R('#4a2e26',8,6,224,7);R('#fffaf6',9,7,222,5);R('#ff7f9f',9,7,Math.min(1,t/RUN)*222|0,5)}
+ else if(state==='title'){put(hk(who.pre,f),84-((img[who.pre+'hula0'].width||40)-40),GROUND-92,2)}
+ else if(state==='end'&&flip)flipDraw(put);
+ else if(state==='end'){put(hk(who.pre,f),20-((img[who.pre+'hula0'].width||40)-40),GROUND-92,2);const a=good?art:fail.art;if(a){const m=typeof a==='string'?img[a]:a,h=(m.height||32)*2;g.drawImage(m,122,156-h,96,h)}else put(good?menu.d:fail.dish,122,92,2);
+  for(let i=0;i<6;i++){const x=130+i*15,yy=90-((clock*20+i*13)%50);good?heart(x,yy,'#ff4f7b'):R('#8056a0',x,yy,4,4)}}}
+function frame(ts){const dt=Math.min(.033,(ts-(last||ts))/1000);last=ts;update(dt);pops=pops.filter(p=>(p.a-=dt)>0);draw();requestAnimationFrame(frame)}
+function press(e){e.preventDefault();state==='run'?jump():next()}
+$('act').addEventListener('pointerdown',e=>{if(state==='run')press(e)});
+$('act').addEventListener('click',e=>{if(state!=='run')next();else if(e.detail===0)jump()});
+$('c').addEventListener('pointerdown',e=>{e.preventDefault();jump()});
+addEventListener('keydown',e=>{const open=[$('info'),$('dex'),$('cast')].find(p=>!p.hidden);if(open){if(e.code==='Escape')open.hidden=true;return}if((e.code==='Space'||e.code==='ArrowUp')&&e.target.id!=='snd'){e.preventDefault();if(!e.repeat)press(e)}});
+// recipe book: every dish drawn by the same code the end screen uses; the hidden one stays dark until she makes it
+let found=false;try{found=localStorage.getItem('mochi2')==='1'}catch(e){}
+// a dish shows in the book only once it has come out at least once
+const known=n=>saved.made[n]>0||saved.special.includes(n)||saved.bad.includes(n)||saved.pan.includes(n)||(n==='모찌치즈 오코노미야끼'&&found);
+let dexTab=0;
+function openDex(){
+ const keep=[menu,extras],url=a=>typeof a==='string'?A[a]:a.src||a.toDataURL();
+ const extra=(d,...k)=>{menu=MENUS.find(m=>m.d===d);extras=k;const r=treat();return[r.art||d,r.name]};
+ const special=[extra('okono','ricecake'),extra('tteok','ramenmen'),extra('pasta','cream'),extra('pancake','whisk'),extra('gingerbread','cutter'),extra('pancake','berry'),extra('pancake','blueberry'),extra('pancake','berry','blueberry','muscat'),extra('cake','blueberry'),extra('cake','muscat'),extra('gimbap','salmon'),extra('ramen','soy'),extra('ramen','miso'),extra('ramen','salt'),[mochi(),'모찌치즈 오코노미야끼'],extra('ocha','barley'),extra('ocha','oolong'),extra('roll','berry'),extra('ozoni','egg','nori')];
+ const bad=[['fail5','레이센 정식'],['fail0','트립 스테이크'],['fail7','쇼유고리'],[pour('ocha',LIQUID.blacktea),'홍차즈케'],[pour('ocha',LIQUID.coffee),'커피즈케'],['cookiefail','레이센표 쿠키'],['fail4','레이센표 버섯전골'],['fail6','레이센표 카레라이스'],['fail2','알룰로스 올리오'],['fail1','블루베리 볶음밥'],['wasabitteok','와사비 떡볶이']];
+ const rows=[...MENUS.map(m=>({a:m.d,n:m.n,need:m.need})),
+  ...special.map(([a,n],i)=>({a,n,add:SPECIAL[i]})),
+  ...bad.map(([a,n],i)=>({a,n,why:BAD[i]}))].map(r=>({...r,src:url(r.a)}));
+ let at=0;const cards=(count)=>rows.slice(at,at+=count).map((r,i)=>'<li'+(known(r.n)?'':' class="locked"')+'><button type="button" data-i="'+(at-count+i)+'"><img src="'+r.src+'" alt="">'+(known(r.n)?r.n:'???')+'</button></li>').join('');
+ // one page per kind, switched by the tabs; each tab shows how many of its dishes have been made
+ const pages=[['요리',MENUS.length],['특별 요리',special.length],['레이센표 요리',bad.length]];let from=0;
+ const tabs=pages.map(([t,n],i)=>{const done=rows.slice(from,from+=n).filter(r=>known(r.n)).length;return '<button type="button" role="tab" data-tab="'+i+'">'+t+'<small>'+done+'/'+n+'</small></button>'}).join('');
+ $('dex').innerHTML='<div><header>요리 도감<button type="button" id="close">닫기</button></header><div class="tabs" role="tablist">'+tabs+'</div>'
+  +pages.map(([,n],i)=>'<ul data-page="'+i+'">'+cards(n)+'</ul>').join('')+'</div>';
+ const page=i=>{dexTab=i;$('dex').querySelectorAll('[data-page]').forEach(u=>u.hidden=+u.dataset.page!==i);$('dex').querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',+b.dataset.tab===i));$('dex').scrollTop=0};
+ $('dex').querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>page(+b.dataset.tab));
+ [menu,extras]=keep;$('dex').hidden=false;page(dexTab);$('close').onclick=()=>{$('dex').hidden=true};
+ $('dex').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>dishInfo(rows[b.dataset.i]))}
+// how each special dish comes about: base recipe, then what to eat on top of it (same order as the list)
+const SPECIAL=[['okono','ricecake'],['tteok','ramenmen'],['pasta','cream'],['pancake','whisk'],['gingerbread','cutter'],['pancake','berry'],['pancake','blueberry'],['pancake','berry','blueberry','muscat'],['cake','blueberry'],['cake','muscat'],['gimbap','salmon'],['ramen','soy'],['ramen','miso'],['ramen','salt'],['okono','ricecake','cheese'],['ocha','barley'],['ocha','oolong'],['roll','berry'],['ozoni','egg','nori']];
+const BAD=[['쿠키를 다 잃었는데 레시피 재료를 절반도 못 모았을 때'],['스테이크를 망쳤을 때','perilla','doenjang'],['요리를 망쳤을 때','soy','ice'],['오차즈케를 망쳤을 때','blacktea'],['오차즈케를 망쳤을 때','coffee'],['쿠키를 망쳤을 때'],['독버섯을 먹었을 때','toad'],['카레라이스를 망쳤을 때','blueberry','berry'],['파스타에 토마토, 또는 까르보나라에 우유를 빠뜨렸을 때','tomato','milk'],['볶음밥을 망쳤고 블루베리를 가장 많이 먹었을 때','blueberry'],['떡볶이를 망쳤을 때','wasabi']];
+const icons=list=>'<ul>'+list.map(([k,label])=>'<li><img src="'+A[k]+'" alt="">'+(label||NAME[k])+'</li>').join('')+'</ul>';
+function popup(html){$('info').innerHTML='<div>'+html+'</div>';$('info').hidden=false;$('info').scrollTop=0;$('infox').onclick=()=>{$('info').hidden=true};$('infox').focus()}
+function dishInfo(r){
+ if(!known(r.n)){popup('<img class="big shade" src="'+r.src+'" alt=""><h3>???</h3><p class="made">(만든 횟수 : 0번)</p><div class="row"><button type="button" id="infox">닫기</button></div>');return}
+ let body;
+ if(r.need)body='<p>재료</p>'+icons(Object.entries(r.need).map(([k,n])=>[k,NAME[k]+'<br>x '+n]));
+ else if(r.add){const [d,...k]=r.add,base=MENUS.find(m=>m.d===d).n;
+  body='<p>'+base+' 재료를 모두 모으고<br>아래 재료를 더 먹으면 완성</p>'+icons(k.map(x=>[x]))+(r.n==='로제 파스타'?'<p>까르보나라에 토마토를 더해도 돼요</p>':r.n==='후르츠 팬케이크'?'<p>과일은 두 가지 이상이면 돼요</p>':'')}
+ else{const [why,...k]=r.why;body='<p>'+why+'</p>'+(k.length?icons(k.map(x=>[x])):'')}
+ popup('<img class="big" src="'+r.src+'" alt=""><h3>'+r.n+'</h3><p class="made">(만든 횟수 : '+(saved.made[r.n]||0)+'번)</p>'+body+'<div class="row"><button type="button" id="infox">닫기</button></div>')}
+function charInfo(c){
+ popup('<div class="who"><div class="side"><img class="chara" data-anim="'+c.pre+'" src="'+A[c.pre+'hula0']+'" alt="'+c.n+'"><div class="say">'+c.say+'</div></div><div class="bio"><h3>'+c.full+'<small>('+c.tag+')</small></h3><p>'+c.about+'</p><h4>획득 방법</h4><p>'+c.get+(c.need?' ('+Math.min(c.have(),c.need)+'/'+c.need+')':'')+'</p></div></div><div class="row"><button type="button" class="main" id="pick">'+(c===who?'선택됨':open_(c)?'선택하기':'잠김')+'</button><button type="button" id="infox">닫기</button></div>');
+ $('info').firstChild.classList.add('wide');
+ $('pick').onclick=()=>{if(!open_(c))return;who=c;try{localStorage.setItem('who2',c.id)}catch(e){}$('info').hidden=true;openCast()}}
+$('info').onclick=e=>{if(e.target===$('info'))$('info').hidden=true};
+// hula while a character is on screen
+// idle frame name; Yuta's bubble fades in, stays, fades out, then rests
+function hk(pre,f){if(pre==='r_')return'r_hulaP'+Math.min(9,Math.floor(Date.now()%7000/500))+'_'+f%4;const ph=Date.now()%3600,v=pre!=='y_'||ph>=2000?'':ph<300||ph>=1700?'F':'B';return pre+'hula'+v+f%4}
+let beat=0;setInterval(()=>{beat++;document.querySelectorAll('[data-anim]').forEach(m=>{m.src=A[hk(m.dataset.anim,beat)]})},200);
+$('open').onclick=openDex;
+function openCast(){
+ $('cast').innerHTML='<div><header>캐릭터<button type="button" id="castx">닫기</button></header><ul>'
+  +CHARS.map((c,i)=>'<li class="'+(c===who?'on':open_(c)?'':'shut')+'"><button type="button" data-i="'+i+'" aria-pressed="'+(c===who)+'"><img data-anim="'+c.pre+'" src="'+A[c.pre+'hula0']+'" alt=""><span>'+c.n+'</span><small'+(open_(c)?' class="ok" aria-hidden="true"':'')+'>잠김</small></button></li>').join('')+'</ul></div>';
+ $('cast').hidden=false;$('castx').onclick=()=>{$('cast').hidden=true};
+ $('cast').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>charInfo(CHARS[b.dataset.i]))}
+$('who').onclick=openCast;
+$('home').onclick=()=>{reset();state='title';art=null;$('act').textContent='시작';view()};
+$('snd').onclick=()=>{mute=!mute;$('snd').classList.toggle('muted',mute);$('snd').setAttribute('aria-label',mute?'효과음 켜기':'효과음 끄기');if(!mute){audio();beep(880)}};
+reset();view();
+requestAnimationFrame(frame);
+</script>

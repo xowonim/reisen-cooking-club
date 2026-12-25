@@ -1,0 +1,31 @@
+# steak cut: cream fat rim, deep red, round bone near the top
+grid('meat',{'f':'ffe0a8','l':'fff0cc','r':'a80c24','h':'c4182e','w':'eef0f4','g':'9aa4ac'},[
+".......llllllll...",
+"....llllrrrrrrlll.",
+"..lllrrrrrrwwwrrll",
+".llrrrrrrrwwgwwrrl",
+".lrrhhrrrrwgggwrrf",
+"llrhhrrrrrrwwwrrrf",
+"lrrhrrrrrrrrrrrrff",
+"lrrrrrrrrrrrrrrrff",
+"lrrrrrrrrfffrrrfff",
+"ffrrrrrrffffrrfff.",
+".ffffffffffffffff.",
+"..fffffffffffff...",
+])
+# broth: red soup bowl of clear golden stock with a spoon resting in it
+grid('broth',{'r':'d8343c','d':'a81c2c','h':'ff7078','y':'f4b428','l':'ffd860','s':'c4ccd8','w':'eef2f8','g':'8c96a8'},[
+"..................ss",
+"................ssg.",
+"...rrrrrrrrrr..sg...",
+".rryyyyyyyyyysgrr...",
+"rylllyyyywwssgyyyr..",
+"ryyllyyywwwssyyyyr..",
+"rryyyyyyyssyyyyyrr..",
+"hrrryyyyyyyyyyrrrd..",
+"hhrrrrrrrrrrrrrrdd..",
+".hrrrrrrrrrrrrrdd...",
+"..rrrrrrrrrrrrdd....",
+"...rrrrrrrrrrdd.....",
+".....dddddddd.......",
+])
