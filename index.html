@@ -121,7 +121,7 @@ button:focus-visible{outline:3px solid #4a7dff;outline-offset:2px}
 <div id="life"><span id="menu"></span><span id="cookies"></span><span id="weird"></span></div>
 <div id="slots"></div>
 </div>
-<div id="stage"><canvas id="c" width="240" height="200" aria-label="게임 화면"></canvas><div id="talk" role="status" hidden></div><div id="intro" hidden></div><button id="snd" type="button" aria-label="효과음 끄기"><svg viewBox="0 0 12 12" width="24" height="24" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M1 4h2v4H1zM3 3h1v6H3zM4 2h1v8H4zM5 1h1v10H5z"/><path class="on" d="M7 4h1v4H7zM9 2h1v8H9z"/><path class="off" d="M7 4h1v1H7zM8 5h1v1H8zM9 6h1v1H9zM10 7h1v1h-1zM10 4h1v1h-1zM9 5h1v1H9zM8 6h1v1H8zM7 7h1v1H7z"/></svg></button></div>
+<div id="stage"><canvas id="c" width="240" height="200" aria-label="게임 화면"></canvas><div id="talk" role="status" hidden></div><div id="intro" hidden></div><button id="snd" type="button" aria-label="소리 끄기"><svg viewBox="0 0 12 12" width="24" height="24" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M1 4h2v4H1zM3 3h1v6H3zM4 2h1v8H4zM5 1h1v10H5z"/><path class="on" d="M7 4h1v4H7zM9 2h1v8H9z"/><path class="off" d="M7 4h1v1H7zM8 5h1v1H8zM9 6h1v1H9zM10 7h1v1h-1zM10 4h1v1h-1zM9 5h1v1H9zM8 6h1v1H8zM7 7h1v1H7z"/></svg></button></div>
 <p id="msg"></p>
 <button id="act" type="button">시작</button>
 <div id="menus"><button id="who" type="button">캐릭터</button><button id="open" type="button">요리 도감</button></div>
@@ -230,7 +230,20 @@ function hud(){
  $('slots').innerHTML=Object.entries(menu.need).map(([k,n])=>'<div class="slot'+((got[k]||0)>=n?' on':'')+'"><img src="'+A[k]+'" alt=""><div>'+NAME[k]+'</div><div>'+Math.min(got[k]||0,n)+'/'+n+'</div></div>').join('')}
 function reset(){flip=null;talkFor=0;nextTaunt=3;nextGlint=2;nextAiri=4;LIMIT=who.max||who.life||5;got={};eaten=[];extras=[];art=null;poisoned=false;cookies=who.start||LIMIT;weird=0;nextCookie=6;junkWait=0;items=[];pops=[];t=0;y=0;vy=0;jumps=0;spawn=.3;goalX=null;hud()}
 function view(){document.body.classList.toggle('home',state==='title');document.querySelector('h1').style.top=state==='title'?'80px':'';document.querySelector('.card').style.visibility=state==='title'?'hidden':'';$('intro').hidden=state!=='intro';$('snd').hidden=$('menus').hidden=state!=='title';$('home').hidden=state!=='intro'&&state!=='end';$('msg').hidden=state!=='end'}
-function audio(){try{ac=ac||new AudioContext();ac.resume()}catch(e){}}
+// 8bit bgm: 8 bars of eighth notes, scheduled slightly ahead of the audio clock
+const MEL=[76,0,79,76,72,0,74,76, 77,0,81,77,74,0,0,0, 74,0,77,74,71,0,72,74, 76,79,84,79,76,0,0,0,
+ 76,0,79,76,72,0,74,76, 77,81,84,81,77,0,76,77, 79,0,77,76,74,0,71,74, 72,0,76,0,72,0,0,0];
+const BASS=[48,53,55,48,48,53,55,48],STEP=60/136/2;
+let bgmStep=0,bgmAt=0,bgmOn=false;
+function tone(m,type,vol,at,d){const o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.value=440*Math.pow(2,(m-69)/12);v.gain.setValueAtTime(vol,at);v.gain.setValueAtTime(vol,at+d*.6);v.gain.exponentialRampToValueAtTime(.001,at+d);o.connect(v).connect(ac.destination);o.start(at);o.stop(at+d)}
+function bgm(){if(mute||!ac||ac.state!=='running'||document.hidden){bgmAt=0;return}
+ if(bgmAt<ac.currentTime)bgmAt=ac.currentTime+.05;
+ while(bgmAt<ac.currentTime+.25){const i=bgmStep%MEL.length,r=BASS[i>>3];
+  if(MEL[i])tone(MEL[i],'square',.018,bgmAt,STEP*.9);
+  tone(r+[0,12,7,12][i%4],'triangle',.05,bgmAt,STEP*.8);
+  bgmStep++;bgmAt+=STEP}}
+function audio(){try{ac=ac||new AudioContext();ac.resume();if(!bgmOn){bgmOn=true;setInterval(bgm,60)}}catch(e){}}
+addEventListener('pointerdown',audio);addEventListener('keydown',audio);
 function intro(){
  audio();menu=rnd(MENUS.filter(m=>m!==menu));reset();state='intro';
  $('intro').innerHTML='<strong>오늘의 요리~!</strong><img class="dish" src="'+A[menu.d]+'" alt=""><div>'+menu.n+'</div><ul>'+Object.entries(menu.need).map(([k,n])=>'<li><img src="'+A[k]+'" alt="">'+NAME[k]+'<br>x '+n+'</li>').join('')+'</ul>';
@@ -624,7 +637,7 @@ function openCast(){
  $('cast').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>charInfo(CHARS[b.dataset.i]))}
 $('who').onclick=openCast;
 $('home').onclick=()=>{reset();state='title';art=null;$('act').textContent='시작';view()};
-$('snd').onclick=()=>{mute=!mute;$('snd').classList.toggle('muted',mute);$('snd').setAttribute('aria-label',mute?'효과음 켜기':'효과음 끄기');if(!mute){audio();beep(880)}};
+$('snd').onclick=()=>{mute=!mute;$('snd').classList.toggle('muted',mute);$('snd').setAttribute('aria-label',mute?'소리 켜기':'소리 끄기');if(!mute){audio();beep(880)}};
 reset();view();
 requestAnimationFrame(frame);
 </script>
