@@ -621,7 +621,7 @@ function openDex(){
  const special=[extra('okono','ricecake'),extra('tteok','ramenmen'),extra('pasta','cream'),extra('pancake','whisk'),extra('gingerbread','cutter'),extra('pancake','berry'),extra('pancake','blueberry'),extra('pancake','berry','blueberry','muscat'),extra('cake','blueberry'),extra('cake','muscat'),extra('gimbap','salmon'),extra('ramen','soy'),extra('ramen','miso'),extra('ramen','salt'),[mochi(),'모찌치즈 오코노미야끼'],extra('ocha','barley'),extra('ocha','oolong'),extra('roll','berry'),extra('ozoni','egg','nori'),extra('tteok','sauce')];
  const bad=[['fail5','레이센 정식'],['fail0','트립 스테이크'],['fail7','쇼유고리'],[pour('ocha',LIQUID.blacktea),'홍차즈케'],[pour('ocha',LIQUID.coffee),'커피즈케'],['cookiefail','레이센표 쿠키'],['fail4','레이센표 버섯전골'],['fail6','레이센표 카레라이스'],['fail2','알룰로스 올리오'],['fail1','블루베리 볶음밥'],['wasabitteok','와사비 떡볶이']];
  const rows=[...MENUS.map(m=>({a:m.d,n:m.n,need:m.need})),
-  ...special.map(([a,n],i)=>({a,n,add:SPECIAL[i]})),
+  ...special.map(([a,n],i)=>({a,n,add:SPECIAL[i]})).sort((x,y)=>MENUS.findIndex(m=>m.d===x.add[0])-MENUS.findIndex(m=>m.d===y.add[0])),
   ...bad.map(([a,n],i)=>({a,n,why:BAD[i]}))].map(r=>({...r,src:url(r.a)}));
  let at=0;const cards=(count)=>rows.slice(at,at+=count).map((r,i)=>'<li'+(known(r.n)?'':' class="locked"')+'><button type="button" data-i="'+(at-count+i)+'"><img src="'+r.src+'" alt="">'+(known(r.n)?r.n:'???')+'</button></li>').join('');
  // one page per kind, switched by the tabs; each tab shows how many of its dishes have been made
