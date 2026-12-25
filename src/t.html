@@ -110,7 +110,7 @@ button:focus-visible{outline:3px solid #4a7dff;outline-offset:2px}
 <div id="life"><span id="menu"></span><span id="cookies"></span><span id="weird"></span></div>
 <div id="slots"></div>
 </div>
-<div id="stage"><canvas id="c" width="240" height="200" aria-label="게임 화면"></canvas><div id="talk" role="status" hidden></div><div id="intro" hidden></div><button id="snd" type="button" aria-label="효과음 끄기"><svg viewBox="0 0 12 12" width="24" height="24" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M1 4h2v4H1zM3 3h1v6H3zM4 2h1v8H4zM5 1h1v10H5z"/><path class="on" d="M7 4h1v4H7zM9 2h1v8H9z"/><path class="off" d="M7 4h1v1H7zM8 5h1v1H8zM9 6h1v1H9zM10 7h1v1h-1zM10 4h1v1h-1zM9 5h1v1H9zM8 6h1v1H8zM7 7h1v1H7z"/></svg></button></div>
+<div id="stage"><canvas id="c" width="240" height="200" aria-label="게임 화면"></canvas><div id="talk" role="status" hidden></div><div id="intro" hidden></div><button id="snd" type="button" aria-label="소리 끄기"><svg viewBox="0 0 12 12" width="24" height="24" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M1 4h2v4H1zM3 3h1v6H3zM4 2h1v8H4zM5 1h1v10H5z"/><path class="on" d="M7 4h1v4H7zM9 2h1v8H9z"/><path class="off" d="M7 4h1v1H7zM8 5h1v1H8zM9 6h1v1H9zM10 7h1v1h-1zM10 4h1v1h-1zM9 5h1v1H9zM8 6h1v1H8zM7 7h1v1H7z"/></svg></button></div>
 <p id="msg"></p>
 <button id="act" type="button">시작</button>
 <div id="menus"><button id="who" type="button">캐릭터</button><button id="open" type="button">요리 도감</button></div>
@@ -218,8 +218,15 @@ function hud(){
  $('menu').textContent=menu.n;$('cookies').innerHTML=Array.from({length:LIMIT},(_,i)=>'<img src="'+A.cookie+'" alt=""'+(i<cookies?'':' class="gone"')+'>').join('');$('cookies').setAttribute('aria-label','쿠키 '+cookies+'개');$('weird').innerHTML=[...new Set(eaten)].map(k=>'<img src="'+A[k]+'" alt="'+NAME[k]+'" title="'+NAME[k]+'">').join('');
  $('slots').innerHTML=Object.entries(menu.need).map(([k,n])=>'<div class="slot'+((got[k]||0)>=n?' on':'')+'"><img src="'+A[k]+'" alt=""><div>'+NAME[k]+'</div><div>'+Math.min(got[k]||0,n)+'/'+n+'</div></div>').join('')}
 function reset(){flip=null;talkFor=0;nextTaunt=3;nextGlint=2;nextAiri=4;LIMIT=who.max||who.life||5;got={};eaten=[];extras=[];art=null;poisoned=false;cookies=who.start||LIMIT;weird=0;nextCookie=6;junkWait=0;items=[];pops=[];t=0;y=0;vy=0;jumps=0;spawn=.3;goalX=null;hud()}
-function view(){document.body.classList.toggle('home',state==='title');document.querySelector('h1').style.top=state==='title'?'80px':'';document.querySelector('.card').style.visibility=state==='title'?'hidden':'';$('intro').hidden=state!=='intro';$('snd').hidden=$('menus').hidden=state!=='title';$('home').hidden=state!=='intro'&&state!=='end';$('msg').hidden=state!=='end'}
-function audio(){try{ac=ac||new AudioContext();ac.resume()}catch(e){}}
+function view(){document.body.classList.toggle('home',state==='title');document.querySelector('h1').style.top=state==='title'?'80px':'';document.querySelector('.card').style.visibility=state==='title'?'hidden':'';$('intro').hidden=state!=='intro';$('snd').hidden=$('menus').hidden=state!=='title';$('home').hidden=state!=='intro'&&state!=='end';$('msg').hidden=state!=='end';music()}
+// main screen music; 'playback' lets it sound with the iPhone silent switch on, so only the in-game button mutes
+let bgmBuf=null,bgmSrc=null,bgmLoading=false;
+try{navigator.audioSession.type='playback'}catch(e){}
+function music(){const want=bgmBuf&&!mute&&state==='title'&&!document.hidden;
+ if(want&&!bgmSrc){const g=ac.createGain();g.gain.value=.45;g.connect(ac.destination);bgmSrc=ac.createBufferSource();bgmSrc.buffer=bgmBuf;bgmSrc.loop=true;bgmSrc.connect(g);bgmSrc.start()}
+ else if(!want&&bgmSrc){bgmSrc.stop();bgmSrc=null}}
+function audio(){try{ac=ac||new AudioContext();ac.resume();if(!bgmLoading){bgmLoading=true;fetch('bgm-main.m4a').then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(b=>new Promise((ok,no)=>ac.decodeAudioData(b,ok,no))).then(b=>{bgmBuf=b;music()}).catch(()=>{bgmLoading=false})}}catch(e){}}
+addEventListener('pointerdown',audio);addEventListener('keydown',audio);document.addEventListener('visibilitychange',()=>{if(ac&&!document.hidden)ac.resume();music()});
 function intro(){
  audio();menu=rnd(MENUS.filter(m=>m!==menu));reset();state='intro';
  $('intro').innerHTML='<strong>오늘의 요리~!</strong><img class="dish" src="'+A[menu.d]+'" alt=""><div>'+menu.n+'</div><ul>'+Object.entries(menu.need).map(([k,n])=>'<li><img src="'+A[k]+'" alt="">'+NAME[k]+'<br>x '+n+'</li>').join('')+'</ul>';
@@ -613,7 +620,9 @@ function openCast(){
  $('cast').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>charInfo(CHARS[b.dataset.i]))}
 $('who').onclick=openCast;
 $('home').onclick=()=>{reset();state='title';art=null;$('act').textContent='시작';view()};
-$('snd').onclick=()=>{mute=!mute;$('snd').classList.toggle('muted',mute);$('snd').setAttribute('aria-label',mute?'효과음 켜기':'효과음 끄기');if(!mute){audio();beep(880)}};
+$('snd').onclick=()=>{mute=!mute;$('snd').classList.toggle('muted',mute);try{localStorage.setItem('mute',mute?'1':'')}catch(e){}music();$('snd').setAttribute('aria-label',mute?'소리 켜기':'소리 끄기');if(!mute){audio();beep(880)}};
+try{mute=!!localStorage.getItem('mute')}catch(e){}
+$('snd').classList.toggle('muted',mute);$('snd').setAttribute('aria-label',mute?'소리 켜기':'소리 끄기');
 reset();view();
 requestAnimationFrame(frame);
 </script>
