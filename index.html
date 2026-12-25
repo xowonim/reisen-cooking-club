@@ -116,6 +116,12 @@ body.run #act{padding-block:30px;font-size:26px}
 #cast li span{font-size:15px;line-height:18px}
 #cast li small{font-size:12px;line-height:16px;padding:0 8px;border-radius:8px;color:var(--soft);border:2px solid var(--soft)}
 #cast li small.ok{visibility:hidden}
+#dex,#cast{display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+#dex>div,#cast>div{width:100%;display:flex;flex-direction:column;min-height:0;max-height:72vh}
+#dex>div{height:72vh}
+#dex header,#cast header,#dex .tabs{flex:none}
+#dex ul,#cast ul{overflow-y:auto;min-height:0;align-content:start;grid-auto-rows:max-content;scrollbar-width:none}
+#dex ul::-webkit-scrollbar,#cast ul::-webkit-scrollbar{display:none}
 #talk{position:absolute;left:4%;max-width:72%;padding:5px 10px;font-size:14px;line-height:18px;word-break:keep-all;background:var(--card);border:2px solid var(--ink);border-radius:12px;pointer-events:none}
 #talk::after{content:"";position:absolute;left:14%;bottom:-6px;width:8px;height:8px;background:var(--card);border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)}
 #talk.love{left:16%;color:#e83464;font-size:18px}
