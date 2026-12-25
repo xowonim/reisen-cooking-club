@@ -221,13 +221,13 @@ function hud(){
 function reset(){flip=null;talkFor=0;nextTaunt=3;nextGlint=2;nextAiri=4;LIMIT=who.max||who.life||5;got={};eaten=[];extras=[];art=null;poisoned=false;cookies=who.start||LIMIT;weird=0;nextCookie=6;junkWait=0;items=[];pops=[];t=0;y=0;vy=0;jumps=0;spawn=.3;goalX=null;hud()}
 function view(){document.body.classList.toggle('home',state==='title');document.querySelector('h1').style.top=state==='title'?'80px':'';document.querySelector('.card').style.visibility=state==='title'?'hidden':'';$('intro').hidden=state!=='intro';$('snd').hidden=$('menus').hidden=state!=='title';$('home').hidden=state!=='intro'&&state!=='end';$('msg').hidden=state!=='end';music()}
 // main screen music; 'playback' lets it sound with the iPhone silent switch on, so only the in-game button mutes
-const TRACKS={title:'bgm-main.m4a',intro:'bgm-recipe.m4a'},bgmBuf={};let bgmSrc=null,bgmNow='',bgmLoading=false;
+const TRACKS={title:'bgm-main.m4a',intro:'bgm-recipe.m4a',run:'bgm-game.m4a'},bgmBuf={};let bgmSrc=null,bgmNow='',bgmLoading=false;
 try{navigator.audioSession.type='playback'}catch(e){}
 function music(){const want=!mute&&!document.hidden&&bgmBuf[state]?state:'';
  if(want===bgmNow)return;
  if(bgmSrc){bgmSrc.stop();bgmSrc=null}
  bgmNow=want;if(!want)return;
- const g=ac.createGain();g.gain.value=want==='intro'?.3:.45;g.connect(ac.destination);bgmSrc=ac.createBufferSource();bgmSrc.buffer=bgmBuf[want];bgmSrc.loop=true;bgmSrc.connect(g);bgmSrc.start()}
+ const g=ac.createGain();g.gain.value=want==='title'?.45:.3;g.connect(ac.destination);bgmSrc=ac.createBufferSource();bgmSrc.buffer=bgmBuf[want];bgmSrc.loop=true;bgmSrc.connect(g);bgmSrc.start()}
 function loadBgm(){for(const k in TRACKS)fetch(TRACKS[k]).then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(b=>new Promise((ok,no)=>ac.decodeAudioData(b,ok,no))).then(b=>{bgmBuf[k]=b;music()}).catch(()=>{})}
 let hush=null;
 function unsilence(){if(navigator.audioSession||!/iP(hone|ad|od)/.test(navigator.userAgent))return;
