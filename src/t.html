@@ -221,18 +221,21 @@ function hud(){
 function reset(){flip=null;talkFor=0;nextTaunt=3;nextGlint=2;nextAiri=4;LIMIT=who.max||who.life||5;got={};eaten=[];extras=[];art=null;poisoned=false;cookies=who.start||LIMIT;weird=0;nextCookie=6;junkWait=0;items=[];pops=[];t=0;y=0;vy=0;jumps=0;spawn=.3;goalX=null;hud()}
 function view(){document.body.classList.toggle('home',state==='title');document.querySelector('h1').style.top=state==='title'?'80px':'';document.querySelector('.card').style.visibility=state==='title'?'hidden':'';$('intro').hidden=state!=='intro';$('snd').hidden=$('menus').hidden=state!=='title';$('home').hidden=state!=='intro'&&state!=='end';$('msg').hidden=state!=='end';music()}
 // main screen music; 'playback' lets it sound with the iPhone silent switch on, so only the in-game button mutes
-let bgmBuf=null,bgmSrc=null,bgmLoading=false;
+const TRACKS={title:'bgm-main.m4a',intro:'bgm-recipe.m4a'},bgmBuf={};let bgmSrc=null,bgmNow='',bgmLoading=false;
 try{navigator.audioSession.type='playback'}catch(e){}
-function music(){const want=bgmBuf&&!mute&&state==='title'&&!document.hidden;
- if(want&&!bgmSrc){const g=ac.createGain();g.gain.value=.45;g.connect(ac.destination);bgmSrc=ac.createBufferSource();bgmSrc.buffer=bgmBuf;bgmSrc.loop=true;bgmSrc.connect(g);bgmSrc.start()}
- else if(!want&&bgmSrc){bgmSrc.stop();bgmSrc=null}}
+function music(){const want=!mute&&!document.hidden&&bgmBuf[state]?state:'';
+ if(want===bgmNow)return;
+ if(bgmSrc){bgmSrc.stop();bgmSrc=null}
+ bgmNow=want;if(!want)return;
+ const g=ac.createGain();g.gain.value=.45;g.connect(ac.destination);bgmSrc=ac.createBufferSource();bgmSrc.buffer=bgmBuf[want];bgmSrc.loop=true;bgmSrc.connect(g);bgmSrc.start()}
+function loadBgm(){for(const k in TRACKS)fetch(TRACKS[k]).then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(b=>new Promise((ok,no)=>ac.decodeAudioData(b,ok,no))).then(b=>{bgmBuf[k]=b;music()}).catch(()=>{})}
 let hush=null;
 function unsilence(){if(navigator.audioSession||!/iP(hone|ad|od)/.test(navigator.userAgent))return;
  if(!hush){const n=800,b=new Uint8Array(44+n),v=new DataView(b.buffer),w=(o,t)=>[...t].forEach((c,i)=>b[o+i]=c.charCodeAt(0));
   w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);b.fill(128,44);
   hush=new Audio('data:audio/wav;base64,'+btoa(String.fromCharCode(...b)));hush.loop=true}
  if(mute||document.hidden)hush.pause();else if(hush.paused){const p=hush.play();if(p)p.catch(()=>{})}}
-function audio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();unsilence();if(!bgmLoading){bgmLoading=true;fetch('bgm-main.m4a').then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(b=>new Promise((ok,no)=>ac.decodeAudioData(b,ok,no))).then(b=>{bgmBuf=b;music()}).catch(()=>{bgmLoading=false})}}catch(e){}}
+function audio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();unsilence();if(!bgmLoading){bgmLoading=true;loadBgm()}}catch(e){}}
 addEventListener('pointerdown',audio);addEventListener('keydown',audio);document.addEventListener('visibilitychange',()=>{if(ac&&!document.hidden)ac.resume();if(ac)unsilence();music()});
 function intro(){
  audio();menu=rnd(MENUS.filter(m=>m!==menu));reset();state='intro';
