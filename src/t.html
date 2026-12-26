@@ -215,8 +215,8 @@ const CHARS=[
  // Atsushi turns okonomiyaki into a tower
  {id:'atsushi',n:'아츠시',pre:'a_',full:'오카다 아츠시',tag:'1-A 복학 / Rute 리더',about:'Rute의 리더! 노래를 잘 하고 기타를 잘 친다.<br>모든 음식을 오코노미야끼로 만드는 재주가 있다..',get:'오코노미야끼 요리 50번 성공',say:'락앤롤!!',
   sig:{okono:()=>({art:'tower',name:'오코노미야끼 1000층탑'})},need:50,have:()=>saved.okono},
- {id:'mamoru',n:'마모루',pre:'m_',full:'카미하츠 마모루',tag:'1-A 회장 / Swaneagle',about:'Swaneagle의 실질적인 리더..!<br>요리부에서 몇 안 되는 정상적인 사고를 지닌 상식인이다.',get:'요리 10번 성공',say:'',need:10,have:()=>saved.plain||0,jumps:3,speed:1.18},
- // Art heckles while she runs and picks out one needed item now and then
+ {id:'mamoru',n:'마모루',pre:'m_',full:'카미하츠 마모루',tag:'1-A 회장 / Swaneagle',about:'Swaneagle의 실질적인 리더..!<br>요리부에서 몇 안 되는 정상적인 사고를 지닌 상식인이다.',get:'요리 10번 성공',say:'네?',need:10,have:()=>saved.plain||0,jumps:3,speed:1.18},
+ // Art heckles while she runs, and now and then quietly clears a couple of odd items out of her way
  {id:'art',n:'아트',pre:'r_',full:'데오다토 아트',tag:'1-A / Rute',about:'Rute의 멤버! 그림을 잘 그린다.<br>말이 험한 데다가 행동이 매섭지만..<br>요리는 잘 한다!',get:'특별 요리 도감 50%',say:'하하!',start:5,max:6,get need(){return Math.ceil(SPECIALS.length/2)},have:()=>saved.special.length},
  // Yuta finds little Airis, each one taking an odd item off the list
  {id:'yuta',n:'유타',pre:'y_',full:'타카나시 유타',tag:'中-A',about:'中-B의 같은 일반과 하네다 아이리의 여자친구<br>아이리를 정말 정말 사랑한다..<br>아이리가 아닌 사람들은 인간 취급도 안 한다..!',get:'팬케이크 관련 요리 도감 전부 완성',say:'아이리쨩~♡',need:5,have:()=>saved.pan.length}];
@@ -585,7 +585,8 @@ function abilities(dt){
  else $('talk').style.bottom=((200-GROUND+48+y)/2)+'%';
  if(who.id==='art'){
   if(t>=nextTaunt){nextTaunt=t+8;lastTaunt=rnd(TAUNTS.filter(x=>x!==lastTaunt));talk(lastTaunt,3)}
-  if(t>=nextGlint){const need=left(),c=items.filter(i=>need.includes(i.k)&&i.x>90);if(c.length){rnd(c).glint=true;nextGlint=t+6}}}
+  if(t>=nextGlint){const odd=i=>i.k!=='cookie'&&i.k!=='airi'&&!(i.k in menu.need)&&!fits(i.k)&&!spare(i.k),c=items.filter(i=>i.x>90&&i.x<230&&odd(i)).sort((a,b)=>a.x-b.x).slice(0,2);
+   if(c.length){items=items.filter(i=>!c.includes(i));c.forEach(i=>pops.push({x:i.x,y:i.y,ok:true,a:.6}));beep(988,.08);beep(1319,.1,.07);nextGlint=t+6}}}
  if(who.id==='yuta'&&t>=nextAiri&&t<RUN&&!items.some(i=>i.x>215)){nextAiri=t+7;items.push({k:'airi',x:250,y:rnd(LV)})}}
 function meetAiri(){
  // she takes one odd item back off the list
