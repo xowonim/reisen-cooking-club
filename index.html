@@ -200,7 +200,7 @@ steak:'onion mush potato tomato carrot basil sauce cheese wasabi mayo spinach',
 okono:'chili cheese fishcake onion leek salt ramenmen oil mush ricecake nori spinach ham',
 hamburg:'cheese mush garlic tomato butter ketchup potato mayo rice spinach carrot',
 pasta:'shrimp salmon mush meat ham cheese pepper butter spinach egg chili cream milk gochujang fishcake',
-carbo:'shrimp salmon onion mush meat salt butter spinach oil basil cream leek chili tomato gochujang bonito nori',
+carbo:'bread shrimp salmon onion mush meat salt butter spinach oil basil cream leek chili tomato gochujang bonito nori',
 gimbap:'furikake cheese meat fishcake cabbage mayo salt salmon gochujang wasabi tofu mush chili',
 pancake:'whisk muscat berry blueberry cream cheese salt tea ham',
 tteok:'sauce meat cheese egg onion cabbage garlic ham carrot ramenmen mush mayo sesameoil nori spinach potato rice curry milk cream'}).map(([d,v])=>[d,v.split(' ')]));
@@ -357,7 +357,7 @@ function ruin(missing){
  return{dish:'bad',name:(missing[0]?NAME[missing[0]]+' 빠진 ':'탄 ')+menu.n}}
 // a successful dish with whatever nice extra she picked up along the way
 function treat(){
- const plain=['salt','pepper','oil','milk'],ex=extras.filter(k=>!plain.includes(k)&&k!=='pan'&&k!=='oven'&&!(k==='potato'&&menu.d==='friedrice')&&!(k==='rosemary'&&menu.d==='ramen')&&!(k==='bonito'&&menu.d==='ozoni'));
+ const plain=['salt','pepper','oil','milk'],ex=extras.filter(k=>!plain.includes(k)&&!(k==='bread'&&menu.d==='carbo')&&k!=='pan'&&k!=='oven'&&!(k==='potato'&&menu.d==='friedrice')&&!(k==='rosemary'&&menu.d==='ramen')&&!(k==='bonito'&&menu.d==='ozoni'));
  // hidden dish: mochi and cheese together
  if(menu.d==='okono'&&extras.includes('ricecake')&&extras.includes('cheese')){try{localStorage.setItem('mochi2','1')}catch(e){}found=true;return{art:mochi(),name:'모찌치즈 오코노미야끼'}}
  if(menu.d==='ramen'){const s=rnd([...new Set(extras.filter(x=>['soy','miso','salt'].includes(x)))]);
