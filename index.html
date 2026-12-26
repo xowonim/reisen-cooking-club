@@ -607,6 +607,10 @@ function treat0(){
  if(menu.d==='sushi'){const o=Object.keys(SUSHI).map(k=>[k,(got[k]||0)-menu.need[k]]).sort((a,b)=>b[1]-a[1]);
   if(o[0][1]>=2&&o[0][1]>o[1][1]){const [a,n]=SUSHI[o[0][0]];return{art:img[a],name:n}}
   return{art:null,name:menu.n}}
+ const fk=menu.d==='friedrice'&&extras.find(k=>img['fried_'+k]);
+ if(fk)return{art:img['fried_'+fk],name:({curry:'카레',chunjang:'춘장',miso:'미소',sauce:'데미글라스',mayo:'마요',syrup:'시럽',butter:'버터',sesameoil:'참기름',tuna:'참치',potato:'감자',broth:'국물'})[fk]+' 볶음밥'};
+ const ok=menu.d==='om'&&['mayo','berry','blueberry','muscat','soy','chunjang','miso','gochujang','wasabi','syrup','sesameoil','sugar'].find(k=>extras.includes(k));
+ if(ok)return{art:img['om_'+ok],name:(ok==='mayo'?'마요':NAME[ok]||'간장')+' 오므라이스'};
  if(!ex.length)return{art:null,name:menu.n};
  const n=k=>ex.filter(x=>x===k).length,k=[...ex].reverse().sort((a,b)=>n(b)-n(a))[0];
  const special=dressed(k);if(special)return special;
@@ -625,10 +629,6 @@ function treat0(){
  if(menu.d==='sandwich'&&extras.includes('cheese')&&!extras.includes('cream'))return{art:img.cheesesand,name:'치즈 샌드위치'};
  const fill=menu.d==='sandwich'&&['shrimp','salmon'].find(x=>extras.includes(x));
  if(fill)return{art:img[fill+'sand'],name:NAME[fill]+' 샌드위치'};
- const fk=menu.d==='friedrice'&&extras.find(k=>img['fried_'+k]);
- if(fk)return{art:img['fried_'+fk],name:({curry:'카레',chunjang:'춘장',miso:'미소',sauce:'데미글라스',mayo:'마요',syrup:'시럽',butter:'버터',sesameoil:'참기름',tuna:'참치',potato:'감자',broth:'국물'})[fk]+' 볶음밥'};
- const ok=menu.d==='om'&&['mayo','berry','blueberry','muscat','soy','chunjang','miso','gochujang','wasabi','syrup','sesameoil','sugar'].find(k=>extras.includes(k));
- if(ok)return{art:img['om_'+ok],name:(ok==='mayo'?'마요':NAME[ok]||'간장')+' 오므라이스'};
  const own=menu.d==='sandwich'&&extras.find(k=>img['sandx_'+k]);
  if(own)return{art:img['sandx_'+own],name:NAME[own]+' 샌드위치'};
  if(menu.d==='tendon'&&extras.includes('salmon'))return{art:img.sakedon,name:'사케동'};
