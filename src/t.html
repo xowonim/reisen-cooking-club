@@ -352,6 +352,7 @@ function treat(){
  const n=k=>ex.filter(x=>x===k).length,k=[...ex].reverse().sort((a,b)=>n(b)-n(a))[0];
  if(menu.d==='pancake'&&extras.includes('whisk'))return{art:img.souffle,name:'수플레 팬케이크'};
  if(menu.d==='gingerbread'&&extras.includes('cutter'))return{art:img.siryu,name:'시류 표 쿠키'};
+ if(menu.d==='gingerbread'&&extras.includes('cream'))return{art:img.icingcookie,name:'아이싱 쿠키'};
  const fruits=['berry','blueberry','muscat'].filter(f=>extras.includes(f));
  if(menu.d==='cake'){
   if(fruits.includes('muscat'))return{art:topped('cake',['berry','muscat','blueberry']),name:'후르츠 케이크'};

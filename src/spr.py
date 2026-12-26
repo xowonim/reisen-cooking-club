@@ -431,7 +431,7 @@ def f7(d):
     d.chord([11,7,36,30],0,180,fill=W);d.line([(12,20),(16,22),(20,20),(24,22),(28,20),(32,22),(35,20)],fill=(60,100,200,255),width=2)
     d.rectangle([21,23,26,28],fill=R);d.line([(23,22),(23,28)],fill=W);d.line([(21,25),(26,25)],fill=W)
 for i,(base,fn) in enumerate(((plate,f0),(plate,f1),(plate,f2),(bowl,f3),(None,lambda d:_hotpot(d,True)),(plate,f5),(plate,f6),(None,f7))):mk(f'fail{i}',base,fn)
-exec(open('dishes3.py').read());exec(open('cookies.py').read());exec(open('fails4.py').read());exec(open('pancakes.py').read());exec(open('hotpot.py').read())
+exec(open('dishes3.py').read());exec(open('cookies.py').read());exec(open('fails4.py').read());exec(open('pancakes.py').read());exec(open('hotpot.py').read());exec(open('icing.py').read())
 A={f'run{i}':frame('run',i) for i in range(4)}
 A.update({f'jump{i}':frame('jump',i) for i in range(2)});A.update({f'hula{i}':frame('hula',i) for i in range(4)})
 exec(open('chars.py').read());exec(open('chars2.py').read());exec(open('buchim.py').read());exec(open('items2.py').read());exec(open('items3.py').read());exec(open('items4.py').read());exec(open('items5.py').read());exec(open('items6.py').read());exec(open('items7.py').read());exec(open('items8.py').read());exec(open('items9.py').read());exec(open('items10.py').read());exec(open('items11.py').read());exec(open('items12.py').read());exec(open('items13.py').read());exec(open('items14.py').read());exec(open('items15.py').read());exec(open('items16.py').read());exec(open('items17.py').read());exec(open('items18.py').read());exec(open('items19.py').read())
