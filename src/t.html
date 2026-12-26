@@ -140,7 +140,7 @@ sheet.src=SHEET;
 </script>
 <script type="text/plain" id="game">
 const img={};for(const k in A){img[k]=new Image();img[k].src=A[k]}
-const NAME={holly:'호랑가시 열매',airi:'미니 아이리',shrimp:'새우',bread:'식빵',lettuce:'양상추',ramenmen:'라멘 면',ginger:'생강',cutter:'동물 쿠키틀',muscat:'샤인머스캣',miso:'미소',furikake:'후리가케',barley:'보리차',coffee:'커피',oolong:'우롱차',perilla:'깻잎',doenjang:'된장',ice:'얼음',blacktea:'홍차',rice:'밥',egg:'계란',onion:'양파',carrot:'당근',ham:'햄',butter:'버터',ketchup:'케첩',knife:'식칼',pan:'프라이팬',flour:'밀가루',sugar:'설탕',milk:'우유',cream:'생크림',berry:'딸기',whisk:'거품기',oven:'오븐',potato:'감자',meat:'고기',curry:'카레가루',pot:'냄비',mush:'표고버섯',toad:'독버섯',tofu:'두부',cabbage:'배추',leek:'대파',garlic:'마늘',broth:'육수',soy:'간장',salmon:'연어',tea:'녹차',nori:'김',sesame:'깨',wasabi:'와사비',kettle:'주전자',salt:'소금',pepper:'후추',oil:'올리브유',rosemary:'로즈마리',tongs:'집게',sauce:'소스',mayo:'마요네즈',bonito:'가쓰오부시',spatula:'뒤집개',crumbs:'빵가루',noodle:'파스타면',tomato:'토마토',basil:'바질',danmuji:'단무지',spinach:'시금치',sesameoil:'참기름',mat:'김발',syrup:'시럽',powder:'베이킹파우더',ricecake:'떡',fishcake:'어묵',gochujang:'고추장',chili:'고춧가루',blueberry:'블루베리',cheese:'치즈',sock:'양말',bone:'생선뼈',slipper:'슬리퍼',soap:'비누'};
+const NAME={holly:'호랑가시 열매',chunjang:'춘장',airi:'미니 아이리',shrimp:'새우',bread:'식빵',lettuce:'양상추',ramenmen:'라멘 면',ginger:'생강',cutter:'동물 쿠키틀',muscat:'샤인머스캣',miso:'미소',furikake:'후리가케',barley:'보리차',coffee:'커피',oolong:'우롱차',perilla:'깻잎',doenjang:'된장',ice:'얼음',blacktea:'홍차',rice:'밥',egg:'계란',onion:'양파',carrot:'당근',ham:'햄',butter:'버터',ketchup:'케첩',knife:'식칼',pan:'프라이팬',flour:'밀가루',sugar:'설탕',milk:'우유',cream:'생크림',berry:'딸기',whisk:'거품기',oven:'오븐',potato:'감자',meat:'고기',curry:'카레가루',pot:'냄비',mush:'표고버섯',toad:'독버섯',tofu:'두부',cabbage:'배추',leek:'대파',garlic:'마늘',broth:'육수',soy:'간장',salmon:'연어',tea:'녹차',nori:'김',sesame:'깨',wasabi:'와사비',kettle:'주전자',salt:'소금',pepper:'후추',oil:'올리브유',rosemary:'로즈마리',tongs:'집게',sauce:'소스',mayo:'마요네즈',bonito:'가쓰오부시',spatula:'뒤집개',crumbs:'빵가루',noodle:'파스타면',tomato:'토마토',basil:'바질',danmuji:'단무지',spinach:'시금치',sesameoil:'참기름',mat:'김발',syrup:'시럽',powder:'베이킹파우더',ricecake:'떡',fishcake:'어묵',gochujang:'고추장',chili:'고춧가루',blueberry:'블루베리',cheese:'치즈',sock:'양말',bone:'생선뼈',slipper:'슬리퍼',soap:'비누'};
 const MENUS=[
 {n:'볶음밥',d:'friedrice',need:{rice:3,egg:2,onion:1,carrot:2,leek:1,ham:2,oil:1,soy:1,pan:1}},
 {n:'오므라이스',d:'om',need:{rice:2,egg:3,onion:1,carrot:1,ham:2,butter:1,ketchup:1,pan:1}},
@@ -162,10 +162,14 @@ const MENUS=[
 {n:'롤케이크',d:'roll',need:{flour:2,egg:3,sugar:2,milk:1,cream:3,whisk:1,oven:1}},
 {n:'조니',d:'ozoni',need:{ricecake:2,broth:2,fishcake:1,carrot:1,spinach:1,meat:1,soy:1,pot:1}},
 {n:'샌드위치',d:'sandwich',need:{bread:3,ham:2,egg:1,lettuce:2,tomato:1,mayo:1}},
-{n:'텐동',d:'tendon',need:{rice:3,shrimp:3,mush:1,flour:1,egg:1,oil:1,soy:1,pot:1}}];
+{n:'텐동',d:'tendon',need:{rice:3,shrimp:3,mush:1,flour:1,egg:1,oil:1,soy:1,pot:1}},
+{n:'짜장면',d:'jjajang',need:{ramenmen:2,chunjang:2,meat:2,onion:2,cabbage:1,potato:1,sugar:1,oil:1,pan:1}},
+{n:'짬뽕',d:'jjamppong',need:{ramenmen:2,shrimp:2,meat:1,onion:1,cabbage:2,leek:1,chili:2,broth:2,pot:1}}];
 // extras that simply make a nice variation of each dish
 const GOOD=Object.fromEntries(Object.entries({
 gingerbread:'cutter salt milk cream cheese',
+jjajang:'egg carrot leek garlic shrimp mush chili pepper salt danmuji spinach cheese fishcake sesameoil',
+jjamppong:'garlic mush carrot egg fishcake spinach salt pepper gochujang soy sesameoil salmon tofu',
 tendon:'salmon meat onion potato nori leek pepper salt carrot fishcake spinach',
 sandwich:'blueberry shrimp salmon pan oven cheese cream berry muscat butter meat onion cabbage pepper salt fishcake mush',
 ramen:'soy miso salt mush spinach onion cabbage pepper sesameoil butter cheese fishcake carrot chili',
@@ -273,7 +277,7 @@ function next(){state==='intro'?start():intro()}
 function jump(){if(state!=='run'||jumps>=(who.jumps||2))return;vy=219;jumps++;beep(jumps>1?660:440)}
 // failed dishes: the wrong thing is cooked INTO the food, never placed on top whole
 const POWDER={furikake:'#2c4c38',sugar:'#ffffff',salt:'#ffffff',pepper:'#4a3428',flour:'#fffdf4',powder:'#ffffff',crumbs:'#e2b274',chili:'#d8262c',curry:'#d99a12',sesame:'#fff0c4'};
-const LIQUID={miso:'#b8843c',barley:'#c8801c',coffee:'#6a3c1c',oolong:'#c86c28',doenjang:'#a86c20',blacktea:'#a83418',soy:'#3a1f16',ketchup:'#e0303c',mayo:'#fff1bc',sauce:'#5a2a18',syrup:'#c4701c',oil:'#e8d23c',milk:'#ffffff',cream:'#fff8ee',broth:'#d69a4a',sesameoil:'#9a5a14',gochujang:'#b01c24',tea:'#8cb43c',butter:'#ffe16a'};
+const LIQUID={miso:'#b8843c',barley:'#c8801c',coffee:'#6a3c1c',oolong:'#c86c28',doenjang:'#a86c20',blacktea:'#a83418',soy:'#3a1f16',chunjang:'#2e180c',ketchup:'#e0303c',mayo:'#fff1bc',sauce:'#5a2a18',syrup:'#c4701c',oil:'#e8d23c',milk:'#ffffff',cream:'#fff8ee',broth:'#d69a4a',sesameoil:'#9a5a14',gochujang:'#b01c24',tea:'#8cb43c',butter:'#ffe16a'};
 const PIECE={ginger:['#d8a860','#ffe8b0'],ramenmen:['#e8b848','#ffe488'],shrimp:['#ff8c50','#ffc49c'],bread:['#e8b870','#fff0d0'],lettuce:['#68b038','#c8ec98'],muscat:['#a8d848','#eefcb8'],perilla:['#4c9c40','#c8ec98'],ice:['#a8dcf8','#ffffff'],cheese:['#ffd850','#fff090'],egg:['#fff6d8','#ffc830'],rice:['#ffffff','#dcdce4'],onion:['#e6a8cc','#fbe4f2'],carrot:['#f58c32','#ffb060'],ham:['#e86e78','#ffaabe'],berry:['#e84650','#ffcd3c'],blueberry:['#48428c','#9aa4e0'],potato:['#d4a664','#f0cc8c'],meat:['#a8463c','#e88a80'],mush:['#7c4c2e','#f6e2be'],tofu:['#ffffff','#e2dcc4'],cabbage:['#a6d466','#e4f6b8'],leek:['#4c9c40','#c8ec98'],garlic:['#fff0c8','#d6a064'],salmon:['#fa825f','#ffe0c8'],nori:['#223e30','#50785a'],wasabi:['#8cc850','#d0f0a0'],rosemary:['#38762e','#96c864'],bonito:['#e09678','#fff0c8'],noodle:['#ffcd3c','#fff0a0'],tomato:['#e84650','#ffaabe'],basil:['#38762e','#5caa48'],danmuji:['#ffcd3c','#ffeb82'],spinach:['#38762e','#5aaa5a'],ricecake:['#fffaf0','#e8dcc8'],fishcake:['#e2aa64','#aa6e46']};
 function tag(k){
  if(k in POWDER||k in LIQUID)return NAME[k]+' 범벅';
@@ -297,15 +301,52 @@ const FOOD={carrot:['round','#f58c32','#d86c18','#ffc080'],ham:['wedge','#f08a94
  basil:['leaf','#5caa48','#38762e','#a8dc80'],perilla:['leaf','#4c9c40','#2e6a2c','#9cd07c'],spinach:['leaf','#3c8c38','#245c28','#7cc060'],lettuce:['leaf','#8ccc50','#5a9c34','#d4f0a0'],cabbage:['leaf','#c4e48c','#94bc5c','#f2fcd8'],rosemary:['leaf','#4c7c40','#2e5630','#8cb878'],
  berry:['berry','#e8323e','#a81c2c','#ffa8a0'],muscat:['ball','#b4dc48','#80a828','#eefcb8'],blueberry:['ball','#48539c','#2c2c70','#a8bcf0'],garlic:['wedge','#fff2cc','#d8b878','#ffffff'],ginger:['cube','#e0b868','#b08840','#fff0b8'],mush:['cap','#94603a','#6a3c22','#f6e6c4'],toad:['cap','#e8343c','#b01c24','#ffffff'],
  nori:['strip','#2c4c38','#162c20','#5c8c68'],noodle:['curl','#ffd458','#dca42c','#fff0a0'],ramenmen:['curl','#f4c850','#c89430','#fff0a0'],bonito:['strip','#e89c80','#bc6c54','#ffd8c0'],fishcake:['wedge','#e2aa64','#a86c40','#f8d8a0'],ricecake:['strip','#fffaf0','#e0d0b0','#ffffff'],egg:['egg','#ffc428','#f09c18','#ffffff'],rice:['round','#ffffff','#dcdce4','#ffffff'],ice:['cube','#c4e8fc','#8cc4e8','#ffffff'],salmon:['cube','#ff8a5a','#e05c34','#ffd8c0'],wasabi:['ball','#8cc850','#5c9830','#d0f0a0'],shrimp:['curl','#ff8a64','#d83c24','#ffd2bf']};
-function bits(x,k,food){
+function bits(x,k,food,dish){
  const [shape,a,b,w]=FOOD[k],art=BIT[shape],pal={o:'#4a2e26',a,b,w,g:'#4c9c40'};
  const xs=food.map(f=>f[0]),ys=food.map(f=>f[1]),l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...ys),btm=Math.max(...ys),cx=(l+r)/2,h=btm-t,s=Math.min(1,(r-l)/30);
  // egg: one big sunny-side up laid over the top
  if(k==='egg'){const E=['.......oooooo.......','....ooowwwwwwooo....','..oowwwwoooowwwwoo..','.owwwwooyyyyoowwwwo.','owwwwoyywwyyyyowwwwo','owwwwoyyyyyyyyowwwwo','owwwwwooyyyyoowwwwdo','.oddwwwwoooowwwwddo.','..ooddwwwwwwwwddoo..','....ooooddddoooo....','........oooo........'],
    P={o:'#4a2e26',w:'#ffffff',d:'#e6e0d4',y:'#ffb81c'},px=Math.round(cx-10),py=Math.round(t+h*.42-5.5);
   E.forEach((row,j)=>[...row].forEach((ch,i)=>{if(ch!=='.'){x.fillStyle=ch==='y'&&j===4&&(i===10||i===11)?'#fff0a8':P[ch]||P.y;x.fillRect(px+i,py+j,1,1)}}));return}
- [[-9,.42,0],[7,.3,1],[-1,.68,0]].forEach(([dx,fy,flip])=>{const px=Math.round(cx+dx*s-art[0].length/2),py=Math.round(t+h*fy-art.length/2);
-  art.forEach((row,j)=>[...row].forEach((ch,i)=>{if(ch!=='.'){x.fillStyle=pal[ch];x.fillRect(px+(flip?row.length-1-i:i),py+j,1,1)}}))})}
+ inlay(x,k,food,dish)}
+// the extra is cooked into the dish: gimbap and sandwiches take it as filling, everything else as
+// small pieces without outlines, half sunk into the food
+const MINI={cap:['.aaa.','awwwa','.bwb.'],cube:['waa','aab','abb'],ring:['.aa.','a..a','.bb.'],leaf:['.aw','awa','ba.'],round:['.aa.','awwa','.bb.'],
+ wedge:['.wa','waa','abb'],strip:['aaaw..','.bbaaa'],ball:['wa','ab'],berry:['.g.','awa','.b.'],curl:['.aaw','a..a','a.bb']};
+const AREA={friedrice:[24,17,14,7],om:[24,17,13,6],cake:[24,17,13,8],currydish:[24,18,14,6],nabe:[24,14,13,5],ocha:[24,14,12,5],steak:[21,15,10,6],okono:[24,14,14,5],
+ hamburg:[24,15,11,6],pasta:[24,18,13,6],carbo:[24,18,13,6],pancake:[24,17,11,7],gnocchi:[24,17,14,6],ramen:[24,14,13,5],gingerbread:[24,19,16,6],tteok:[24,18,12,5],
+ roll:[18,17,9,8],ozoni:[24,16,12,4],tendon:[24,12,12,6],jjajang:[22,14,15,6],jjamppong:[24,14,13,5]};
+function inlay(x,k,food,dish){
+ const [shape,a,b,w]=FOOD[k],pal={a,b,w,g:'#4c9c40'},art=MINI[shape];
+ if(dish==='gimbap')return filling(x,k==='tofu'?{a:'#f2e4b8',b:'#c8a868',w:'#fffdf4'}:pal);
+ const px=(c,i,j)=>{x.fillStyle=c;x.fillRect(i,j,1,1)};
+ const has=new Set(food.map(([i,j])=>i+','+j));
+ if(dish==='sandwich'){const d=x.getImageData(0,0,48,32).data; // one of the layers in the cut face becomes the extra
+  for(const [i,j] of food){const q=(j*48+i)*4;if(d[q]>200&&d[q+2]>110&&d[q]-d[q+1]>40){const m=(i+j*2)%7;px(m<1?w:m<5?a:b,i,j)}}return}
+ const [cx,cy,rx,ry]=AREA[dish]||[24,16,13,6],aw=art[0].length,ah=art.length,used=new Set();let n=0;
+ // evenly spread spots, taken from the middle outwards
+ for(let t=1;t<90&&n<8;t++){const r=Math.sqrt((t%23+.5)/23),g=t*2.39996;
+  const l=Math.round(cx+Math.cos(g)*r*rx-aw/2),u=Math.round(cy+Math.sin(g)*r*ry-ah/2),cells=[];
+  art.forEach((row,j)=>[...row].forEach((ch,i)=>{if(ch!=='.')cells.push([l+i,u+j,ch,j])}));
+  if(!cells.every(([i,j])=>has.has(i+','+j)))continue;
+  let hit=false;for(let j=u-1;j<=u+ah;j++)for(let i=l-1;i<=l+aw;i++)if(used.has(i+','+j))hit=true;
+  if(hit)continue;
+  for(const [i,j,ch,row] of cells){used.add(i+','+j);x.globalAlpha=row===ah-1?.75:1;px(pal[ch],i,j)}
+  x.globalAlpha=1;
+  for(const [i,j] of cells)if(!used.has(i+','+(j+1))&&has.has(i+','+(j+1)))px('rgba(70,30,10,.38)',i,j+1);
+  n++}}
+// into the middle of every slice, inside the rice
+function filling(x,pal){
+ const d=x.getImageData(0,0,48,32).data,at=(i,j)=>{const q=(j*48+i)*4;return[d[q],d[q+1],d[q+2],d[q+3]]};
+ const rice=(r,g,b)=>r>240&&g>240&&b>225,colour=([r,g,b,o])=>o&&!rice(r,g,b)&&Math.max(r,g,b)-Math.min(r,g,b)>60&&r+g+b>250;
+ const seen=new Set();
+ for(let j=2;j<28;j++)for(let i=4;i<44;i++){if(seen.has(i+','+j)||!colour(at(i,j)))continue;
+  const part=[[i,j]];seen.add(i+','+j);
+  for(let q=0;q<part.length;q++){const [u,v]=part[q];for(const [s,t] of [[u+1,v],[u-1,v],[u,v+1],[u,v-1]])if(!seen.has(s+','+t)&&colour(at(s,t))){seen.add(s+','+t);part.push([s,t])}}
+  if(part.length<4)continue;
+  const xs=part.map(p=>p[0]),ys=part.map(p=>p[1]),l=Math.round((Math.min(...xs)+Math.max(...xs))/2)-1,u=Math.round((Math.min(...ys)+Math.max(...ys))/2)-1;
+  ['waa.','aaab','.bb.'].forEach((row,y)=>[...row].forEach((ch,s)=>{if(ch==='.')return;const p=at(l+s,u+y);
+   if(colour(p)||(p[3]&&rice(p[0],p[1],p[2]))){x.fillStyle=pal[ch];x.fillRect(l+s,u+y,1,1)}}))}}
 function cook(dish,k,base){
  const c=document.createElement('canvas');c.width=48;c.height=32;const x=c.getContext('2d');x.drawImage(base||img[dish],0,0);
  const d=x.getImageData(0,0,48,32).data,food=[];
@@ -326,8 +367,9 @@ function cook(dish,k,base){
   else{for(let j=b-5;j<=b+2;j++)for(let i=Math.round(cx-rx);i<=cx+rx;i++)if(((i-cx)/rx)**2+((j-(b-1.5))/4)**2<=1&&!has.has(i+','+j)&&x.getImageData(i,j,1,1).data[3]){x.globalAlpha=.85;free(c,i,j);x.globalAlpha=1}
   for(const [i,j] of food){x.globalAlpha=j>b-5?.75:.35;on(i,j,c)}x.globalAlpha=1;
   for(const [i,j,w] of [[cx-rx+3,b-1,3],[cx+rx-7,b,2],[cx-4,top+3,2],[cx+3,top+6,1]])free('#fffbe0',Math.round(i),Math.round(j),w,1)}}
+ else if(k==='cheese'&&dish==='gimbap')filling(x,{a:'#ffd23c',b:'#e8a418',w:'#fff29a'});
  else if(k==='cheese')(['hamburg','om','gnocchi'].includes(dish)?slice:melt)(x,food);
- else if(k in FOOD)bits(x,k,food);
+ else if(k in FOOD)bits(x,k,food,dish);
  else if(k in PIECE){const [a,b]=PIECE[k];for(let t=0;t<9;t++){const [i,j]=food[r()*food.length|0];
    free('#4a2e26',i-1,j,4,2);free(a,i,j-1,2,3);free(b,i,j,1,1)}}
  else if(k==='soap'){for(let t=0;t<9;t++){const [i,j]=food[r()*food.length|0];free('#9fd8e8',i-1,j-1,3,3);free('#effcff',i,j,1,1)}}
@@ -498,8 +540,7 @@ function topped(dish,kinds){
  return c}
 function salmonRoll(){
  const c=document.createElement('canvas');c.width=48;c.height=32;const x=c.getContext('2d');x.drawImage(img.gimbap,0,0);
- for(const [i,j] of [[8,16],[18,18],[28,16],[13,9],[23,9]]){x.fillStyle='#fa7c54';x.fillRect(i+3,j+2,6,4);x.fillStyle='#ffc8ac';x.fillRect(i+4,j+2,1,2);x.fillRect(i+6,j+3,1,3)}
- return c}
+ filling(x,{a:'#ff8a5a',b:'#e05c34',w:'#ffd8c0'});return c}
 // stir-fried in: the whole heap takes the sauce colour evenly, the plate stays clean
 function toss(dish,col){
  const c=document.createElement('canvas');c.width=48;c.height=32;const x=c.getContext('2d');x.drawImage(img[dish],0,0);
@@ -570,7 +611,7 @@ function jeonOf(src,burnt){
  const mk=()=>{const c=document.createElement('canvas');c.width=48;c.height=32;return c},c=mk(),x=c.getContext('2d');
  const s=mk(),g=s.getContext('2d');g.drawImage(src,0,0,48,32);const p=g.getImageData(0,0,48,32).data;
  const skip=['74,46,38','255,255,255','225,232,245','215,228,248','100,170,130','72,134,100','176,224,196'];
- const rim={tendon:19,ocha:20,nabe:19,ramen:19,tteok:24,tteokguk:22,ozoni:22}[menu.d]||27,food=[];
+ const rim={jjajang:21,jjamppong:20,tendon:19,ocha:20,nabe:19,ramen:19,tteok:24,tteokguk:22,ozoni:22}[menu.d]||27,food=[];
  for(let j=0;j<rim;j++)for(let i=0;i<48;i++){const n=(j*48+i)*4,q=p[n]+','+p[n+1]+','+p[n+2];if(p[n+3]&&!skip.includes(q))food.push([i,j,p[n],p[n+1],p[n+2]])}
  let seed=menu.d.length*131+food.length;const R=()=>(seed=(seed*73+41)%9973)/9973;
  const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t)),css=a=>'rgb('+a.join()+')',put=(i,j,col)=>{x.fillStyle=col;x.fillRect(i,j,1,1)};
