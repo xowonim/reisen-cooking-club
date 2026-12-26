@@ -258,7 +258,7 @@ const left=()=>Object.keys(menu.need).filter(k=>(got[k]||0)<menu.need[k]);
 const rnd=a=>a[Math.random()*a.length|0];
 function beep(f,d=.08,when=0){if(mute||!ac)return;const o=ac.createOscillator(),v=ac.createGain(),s=ac.currentTime+when;o.type='square';o.frequency.value=f;v.gain.setValueAtTime(.05,s);v.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(v).connect(ac.destination);o.start(s);o.stop(s+d)}
 function hud(){
- $('menu').textContent=menu.n;$('cookies').innerHTML=Array.from({length:LIMIT},(_,i)=>'<img src="'+A.cookie+'" alt=""'+(i<cookies?'':' class="gone"')+'>').join('');$('cookies').setAttribute('aria-label','쿠키 '+cookies+'개');$('weird').innerHTML=[...new Set(eaten)].map(k=>'<img src="'+A[k]+'" alt="'+NAME[k]+'" title="'+NAME[k]+'">').join('');
+ $('menu').textContent=menu.n;$('cookies').innerHTML=Array.from({length:Math.max(who.start||LIMIT,cookies)},(_,i)=>'<img src="'+A.cookie+'" alt=""'+(i<cookies?'':' class="gone"')+'>').join('');$('cookies').setAttribute('aria-label','쿠키 '+cookies+'개');$('weird').innerHTML=[...new Set(eaten)].map(k=>'<img src="'+A[k]+'" alt="'+NAME[k]+'" title="'+NAME[k]+'">').join('');
  $('slots').innerHTML=Object.entries(menu.need).map(([k,n])=>'<div class="slot'+((got[k]||0)>=n?' on':'')+'"><img src="'+A[k]+'" alt=""><div>'+NAME[k]+'</div><div>'+(menu.d==='sushi'&&(got[k]||0)>n?'<b class="over">'+got[k]+'/'+n+'</b>':Math.min(got[k]||0,n)+'/'+n)+'</div></div>').join('')}
 function reset(){flip=null;talkFor=0;nextTaunt=3;nextGlint=2;nextAiri=4;LIMIT=who.max||who.life||5;got={};eaten=[];extras=[];art=null;poisoned=false;cookies=who.start||LIMIT;weird=0;nextCookie=6;junkWait=0;items=[];pops=[];t=0;y=0;vy=0;jumps=0;spawn=.3;goalX=null;hud()}
 const TITLE=document.querySelector('h1').textContent;
