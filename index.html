@@ -327,7 +327,7 @@ function ruin(missing){
  if(eaten.includes('toad'))return{dish:'fail4',name:'레이센표 버섯전골'};
  const hit=DISASTER.find(r=>(!r.d||r.d===menu.d)&&r.ate.every(k=>eaten.includes(k)));
  if(hit)return hit.pour?{dish:menu.d,art:pour(menu.d,hit.pour),name:hit.name}:{dish:hit.art,name:hit.name};
- const count=k=>eaten.filter(x=>x===k).length,top=[...eaten].reverse().sort((a,b)=>count(b)-count(a))[0];
+ const count=k=>eaten.filter(x=>x===k).length,max=Math.max(...eaten.map(count)),top=rnd([...new Set(eaten.filter(k=>count(k)===max))]);
  const key={pasta:'tomato',carbo:'milk'}[menu.d];
  // pasta without tomato / milk (and nothing odd left over) turns into an oil pasta
  if(key&&missing.includes(key)&&weird<=cookies&&cookies>0)return{dish:'fail2',name:'알룰로스 올리오'};
