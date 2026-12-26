@@ -37,7 +37,13 @@ const face=(x,y,kind)=>{const C={cat:['#ffc978','#ff9ec0'],bunny:['#ffffff','#ff
 
 window.THEMES={
 siryu:{name:'시류',
- wall(){R('#e6dafa',0,0,240,200);const K=['bunny','cat','bear','gray'];grid(6,5,46,30,(x,y,i,j)=>{if(x<68||x>156)face(x-2,y+2,K[(i+j*3)%4]);spr(PAW,x+24,y+16,{p:'#c3aceb'})})},
+ wall(){R('#e6dafa',0,0,240,200);
+  // tiny outline-free faces, well spaced
+  const A={bunny:['.ff...ff.','.ff...ff.','.ff...ff.','.fffffff.','fffffffff','ffefffeff','fpfffffpf','.fffffff.'],
+   cat:['f.......f','ff.....ff','fffffffff','fffffffff','ffefffeff','fpfffffpf','.fffffff.'],
+   bear:['.ff...ff.','ffffffffff','.fffffff.','fffffffff','ffefffeff','fpfffffpf','.fffffff.']};
+  const K=['bunny','cat','bear'],C={bunny:'#ffffff',cat:'#fff0d4',bear:'#f0dcc8'};
+  grid(7,6,36,23,(x,y,i,j)=>{const k=K[(i+j)%3];spr(A[k],x+4,y+5,{f:C[k],e:'#6a5490',p:'#ffabc8'});R('#cdb8f0',x+23,y+17,2,2)})},
  curtain(x){curtainShape(x,'#b79af0','#9a7cd8','#d5c2fa','#ffd36b');rod(x,'#a586e4');for(const a of [14,70]){spr(['o.....o','oo...oo','olooolo','ooooooo'],x+a,16,{o:O,l:'#ff9ec0'})}for(let i=0;i<6;i++)disc(x+19+i*11,28,3,'#cdb6f8')},
  decor(x){
   disc(x+121,46,40,'#e6dafa');
@@ -103,8 +109,11 @@ art:{name:'아트',
    box(fx,fy,w,h,'#d89a52');R('#f3c583',fx+2,fy+1,w-4,1);R(O,fx+3,fy+3,w-6,h-6);g.save();g.beginPath();g.rect(fx+4,fy+4,w-8,h-8);g.clip();f(fx+4,fy+4,w-8,h-8);g.restore()};
   /* sunset over the mountain */
   hang(x+84,13,48,36,(a,b,w,h)=>{['#6a5acd','#9b7fe0','#f29ac0','#ffc48a'].forEach((c,i)=>R(c,a,b+i*7,w,7));disc(a+30,b+19,5,'#fff0a0');for(let j=0;j<14;j++){R('#4a3f7a',a+14-j*1.3,b+14+j,j*2.6+1,1);R('#5d5296',a+33-j,b+19+j,j*2+1,1)}for(const k of [-1,0,1,2])R('#fff',a+14+k,b+14+Math.abs(k),1,2)});
-  /* a cat */
-  hang(x+136,20,24,27,(a,b,w,h)=>{R('#aee0d0',a,b,w,h);face(a,b+2,'gray')});
+  /* the pet turtle */
+  hang(x+134,20,28,27,(a,b,w,h)=>{R('#bfe8ff',a,b,w,h);R('#e8cf98',a,b+15,w,4);
+   blob(a+1,b+3,19,14,(i,j)=>{if(el(i,j,8,8,7,6)&&j<=10)return (i===8||i===5&&j>4||i===11&&j>4||j===6)?'#3f7a48':'#63a86a';
+     if(el(i,j,15.5,8,3,3))return '#a8d878';if(j>=11&&j<=12&&(i>=3&&i<=5||i>=11&&i<=13))return '#a8d878';if(j===10&&i>=1&&i<=15)return '#d8b060';return i===1&&j===9?'#a8d878':null});
+   R(O,a+17,b+10,1,2);R('#ff9ec0',a+17,b+12,1,1);R('#fff',a+3,b+2,2,2);R('#fff',a+7,b+1,1,1)});
   /* strawberry cake */
   hang(x+90,64,30,27,(a,b,w,h)=>{R('#ffe0ea',a,b,w,h);R('#e8c080',a+3,b+10,16,7);R('#fff8ec',a+3,b+7,16,4);R('#ff9db5',a+3,b+13,16,2);disc(a+11,b+5,2,'#ff4f6b');R('#5fae68',a+10,b+2,3,1)});
   /* flowers */
