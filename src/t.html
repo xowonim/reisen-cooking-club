@@ -1033,7 +1033,13 @@ function stockDish(){
  const a=flip?flip.img:good?art:fail.art,m=(typeof a==='string'?img[a]:a)||img[good?menu.d:fail.dish];
  const n=flip?flip.name:$('msg').textContent;if(!m||!m.width)return;
  const c=document.createElement('canvas');c.width=m.width;c.height=m.height;c.getContext('2d').drawImage(m,0,0);
- const e=shop.stock[n]||(shop.stock[n]={c:0});e.c++;e.src=c.toDataURL();e.d=menu.d;e.bad=!good;keepShop()}
+ const e=shop.stock[n]||(shop.stock[n]={c:0});e.c++;e.src=c.toDataURL();e.d=menu.d;e.bad=!good;
+ if(good&&!flip&&!MENUS.some(m=>m.n===n))(shop.seen||(shop.seen={}))[n]=e.src;keepShop()}
+// variations a classmate may ask for: the well-known ones from the start, plus any other she has pulled off before
+function variants(){const v={'쇼유 라멘':A.ramen_shoyu,'미소 라멘':A.ramen_miso,'시오 라멘':A.ramen_shio,'짜장밥':A.jjajangbap,'짬뽕밥':A.jjamppongbap};
+ for(const [a,n] of Object.values(SUSHI))v[n]=A[a];
+ for(const [n,e] of Object.entries(shop.stock))if(!reisen(n,e)&&!n.endsWith(' 부침')&&!MENUS.some(m=>m.n===n))v[n]=e.src;
+ return Object.assign(v,shop.seen)}
 // three visitors drop in now and then (one visit in five); they take whatever they are handed
 const sweet=(n,e)=>['pancake','cake','roll','gingerbread'].includes(e.d)||/케이크|쿠키|후르츠산도|생크림 샌드위치/.test(n);
 const reisen=(n,e)=>e.bad??BADS.includes(n);
@@ -1048,11 +1054,13 @@ const face=o=>o.g?'g_'+o.g:'stu'+o.s;
 function coins(){$('coin').innerHTML='<img src="'+A.coin+'" alt="돈"><span>'+shop.money+'</span>'}
 let guest=null;
 function nextOrder(){
- if(!shop.order){const mine=SPECIALS.filter(n=>shop.stock[n]&&shop.stock[n].c>0);
-  shop.order=Math.random()<.2?{g:rnd(Object.keys(VISITORS))}:{n:mine.length&&Math.random()<.2?rnd(mine):pickMenu().n,s:Math.floor(Math.random()*6)};keepShop()}
+ if(!shop.order){const s=Math.floor(Math.random()*6);
+  if(Math.random()<.2)shop.order={g:rnd(Object.keys(VISITORS))};
+  else if(Math.random()<.35){const v=variants(),n=rnd(Object.keys(v));shop.order={n,s,src:v[n],v:1}}
+  else shop.order={n:pickMenu().n,s};keepShop()}
  guest={x:250,mode:'come',t:0,dish:null,face:face(shop.order)}}
 function orderBubble(html){const b=$('order');b.innerHTML=html;b.hidden=false}
-function ask(){const o=shop.order;if(o.g)return orderBubble(VISITORS[o.g].hi);const m=MENUS.find(m=>m.n===o.n),src=m?A[m.d]:shop.stock[o.n]&&shop.stock[o.n].src;
+function ask(){const o=shop.order;if(o.g)return orderBubble(VISITORS[o.g].hi);const m=MENUS.find(m=>m.n===o.n),src=o.src||(m?A[m.d]:shop.stock[o.n]&&shop.stock[o.n].src);
  orderBubble((src?'<img src="'+src+'" alt="">':'')+o.n+' 주세요!')}
 function shelf(){
  const list=Object.entries(shop.stock).filter(([,e])=>e.c>0);
@@ -1071,7 +1079,7 @@ function dragDish(li,name){
 function serve(name){
  const e=shop.stock[name];if(!guest||guest.mode!=='wait'||!e||e.c<1)return;
  const dish=new Image();dish.src=e.src;e.c--;
- const o=shop.order,[mode,line,pay]=o.g?VISITORS[o.g].react(name,e):fills(o,name,e)?['happy','맛있다!',SPECIALS.includes(name)?20:10]:['angry','이게 뭐야!!',0];
+ const o=shop.order,[mode,line,pay]=o.g?VISITORS[o.g].react(name,e):fills(o,name,e)?['happy','맛있다!',o.v||SPECIALS.includes(name)?20:10]:['angry','이게 뭐야!!',0];
  shop.money+=pay;if(!e.c)delete shop.stock[name];
  shop.order=null;keepShop();
  guest={...guest,mode,t:0,dish};
