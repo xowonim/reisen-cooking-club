@@ -109,7 +109,7 @@ function detail(t,p){
  if(mine&&!on)$('use').onclick=()=>{deco.use[p]=t;keep();$('info').hidden=true;beep(988);beep(1319,.1,.08);ui()}}
 function odds(){
  const line=(a,b)=>'<li><span>'+a+'</span><span>'+b+'</span></li>',pct=n=>+n.toFixed(2)+'%';
- const sect=(n,list,rate)=>'<h4><span class="s'+n+'">'+'★'.repeat(n)+'</span><span>'+Math.round(rate*100)+'%</span></h4><ul>'+list.map(t=>line(THEMES[t].name+' '+PARTS.length+'종','각 '+pct(rate*100/(list.length*PARTS.length)))).join('')+'</ul>';
+ const sect=(n,list,rate)=>'<h4><span class="s'+n+'">'+'★'.repeat(n)+'</span><span>'+Math.round(rate*100)+'%</span></h4><ul>'+list.map(t=>line(THEMES[t].name+(n===4||t==='box'?' 테마':''),'각 '+pct(rate*100/(list.length*PARTS.length)))).join('')+'</ul>';
  popup('<div class="odds"><h3>일반 뽑기 확률</h3><div class="scroll" tabindex="0">'+sect(4,FOUR,RATE4)+sect(3,THREE,1-RATE4)+'<p>10회 뽑기는 4성 이상 1개 확정<br>중복 파츠는 3성 '+BACK[3]+'원, 4성 '+BACK[4]+'원을 돌려줘요</p></div></div><div class="row"><button type="button" id="infox">닫기</button></div>')}
 function pull(n){
  const cost=n>1?TEN:PRICE;
