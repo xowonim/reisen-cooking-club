@@ -434,15 +434,17 @@ function mayoBomb(food,free){
  [[half,4,0],[half-3,3,-4],[half-7,3,-8],[half-11,2,-11]].forEach(([a,c,dy],i)=>{if(a<2)return;const mx=cx+(i%2?1:-1),my=base+dy;
   oval(O,mx,my,a+1,c+1);oval('#f2d67c',mx,my,a,c);oval('#fff1bc',mx,my-1,a-1,c-1);free('#fffbe8',mx-a+3,my-c+1,Math.max(2,a>>1),1)});
  const tip=base-14;free(O,cx-1,tip-1,4,4);free(O,cx+2,tip-2,3,3);free('#fff1bc',cx,tip,2,3);free('#fff1bc',cx+2,tip-1,2,1)}
-// whole curled shrimp (and salmon chunks) sitting on the noodles
+// shrimp and salmon tossed in with the food: a soft edge in their own colour, different angles, the bottom buried
 function seaTop(base,k){
  const c=document.createElement('canvas');c.width=48;c.height=32;const x=c.getContext('2d');x.drawImage(base,0,0);
- const pal={o:'#4a2e26',p:'#ffab8a',w:'#fff0e4',r:'#f2603a',s:'#ff8a6a',l:'#ffd2bf'};
- const shrimp=['..oooo..','.opwppo.','opprrwpo','opro.opo','orpo.opo','.oo.orro','....oro.','.....o..'];
- const fish=['.ooooo.','osslsso','osslsso','olssslo','.ooooo.'];
- const put=(art,px,py,flip)=>art.forEach((row,j)=>[...row].forEach((ch,i)=>{if(ch!=='.'){x.fillStyle=pal[ch];x.fillRect(px+(flip?row.length-1-i:i),py+j,1,1)}}));
- const a=k==='shrimp'?shrimp:fish;
- put(a,13,13,true);put(a,28,14,false);put(a,20,19,false);
+ const shrimp=['..eeee..','.eawaae.','eawaawae','eaae.eae','.te..eae','.....ee.'],salmon=['.eeee..','eawaae.','eaawaae','.eaaawe','..eeee.'];
+ const P={e:'#b8381c',a:'#ff8a5c',w:'#ffe4d4',t:'#e0301c'},flip=(a,h,v)=>(v?[...a].reverse():a).map(r=>h?[...r].reverse().join(''):r);
+ const art=k==='shrimp'?shrimp:salmon;
+ [[12,13,0,0],[27,10,1,0],[29,18,1,1],[16,19,0,1],[21,12,1,0]].forEach(([l,u,h,v],n)=>{
+  flip(art,h,v).forEach((row,j,all)=>[...row].forEach((ch,i)=>{if(ch==='.')return;
+   const p=x.getImageData(l+i,u+j,1,1).data;if(!p[3])return;
+   if(j===all.length-1&&(i+n)%2)return; // noodles and rice lie across the bottom
+   x.globalAlpha=j===all.length-1?.6:1;x.fillStyle=P[ch];x.fillRect(l+i,u+j,1,1);x.globalAlpha=1}))});
  return c}
 function ruin(missing){
  // out of cookies: the set meal only if she had gathered less than half of the recipe
