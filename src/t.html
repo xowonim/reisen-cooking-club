@@ -311,7 +311,7 @@ function ruin(missing){
  return{dish:'bad',name:NAME[missing[0]]+' 빠진 '+menu.n}}
 // a successful dish with whatever nice extra she picked up along the way
 function treat(){
- const plain=['salt','pepper','oil','milk'],ex=extras.filter(k=>!plain.includes(k)&&!(k==='potato'&&menu.d==='friedrice')&&!(k==='rosemary'&&menu.d==='ramen'));
+ const plain=['salt','pepper','oil','milk'],ex=extras.filter(k=>!plain.includes(k)&&!(k==='potato'&&menu.d==='friedrice')&&!(k==='rosemary'&&menu.d==='ramen')&&!(k==='bonito'&&menu.d==='ozoni'));
  // hidden dish: mochi and cheese together
  if(menu.d==='okono'&&extras.includes('ricecake')&&extras.includes('cheese')){try{localStorage.setItem('mochi2','1')}catch(e){}found=true;return{art:mochi(),name:'모찌치즈 오코노미야끼'}}
  if(menu.d==='ramen'){const s=rnd([...new Set(extras.filter(x=>['soy','miso','salt'].includes(x)))]);
@@ -534,7 +534,7 @@ function update(dt){
   const coming=k=>(got[k]||0)+items.filter(i=>i.k===k).length;
   const have=Object.keys(menu.need).reduce((n,k)=>n+Math.min(coming(k),menu.need[k]),0);
   const missing=Object.keys(menu.need).filter(k=>coming(k)<menu.need[k]);
-  const pool=[...new Set(MENUS.flatMap(m=>Object.keys(m.need)))].filter(k=>!(k in menu.need)&&!(menu.d==='ozoni'&&k==='bonito')).concat(JUNK,JUNK,'ice','ice',menu.d==='steak'?['perilla','perilla','perilla','doenjang','doenjang','doenjang']:menu.d==='ocha'?['blacktea','blacktea','blacktea','barley','oolong','coffee','coffee','coffee']:menu.d==='currydish'?['berry','blueberry','berry']:menu.d==='okono'?['ricecake','ricecake','ricecake','cheese','cheese','cheese']:menu.d==='pancake'?['whisk','whisk','whisk','berry','berry','blueberry','blueberry','muscat','muscat']:menu.d==='cake'?['blueberry','blueberry','muscat','muscat']:menu.d==='gingerbread'?['cutter','cutter','cutter']:menu.d==='ramen'?['soy','soy','miso','miso','salt','salt']:menu.d==='gimbap'?['salmon','salmon','salmon']:menu.d==='tteok'?['wasabi','wasabi','wasabi']:[]),nice=pool.filter(x=>fits(x)||TOOLS.includes(x));
+  const pool=[...new Set(MENUS.flatMap(m=>Object.keys(m.need)))].filter(k=>!(k in menu.need)).concat(JUNK,JUNK,'ice','ice',menu.d==='steak'?['perilla','perilla','perilla','doenjang','doenjang','doenjang']:menu.d==='ocha'?['blacktea','blacktea','blacktea','barley','oolong','coffee','coffee','coffee']:menu.d==='currydish'?['berry','blueberry','berry']:menu.d==='okono'?['ricecake','ricecake','ricecake','cheese','cheese','cheese']:menu.d==='pancake'?['whisk','whisk','whisk','berry','berry','blueberry','blueberry','muscat','muscat']:menu.d==='cake'?['blueberry','blueberry','muscat','muscat']:menu.d==='gingerbread'?['cutter','cutter','cutter']:menu.d==='ramen'?['soy','soy','miso','miso','salt','salt']:menu.d==='gimbap'?['salmon','salmon','salmon']:menu.d==='tteok'?['wasabi','wasabi','wasabi']:[]),nice=pool.filter(x=>fits(x)||TOOLS.includes(x));
   let others=pool.filter(x=>!fits(x)&&!TOOLS.includes(x)).concat(menu.d==='nabe'?['toad','toad','toad']:[]);
   if(nice.length&&Math.random()<(menu.d==='okono'?.25:.15))others=nice;
   let k=have<due&&missing.length?rnd(missing):null;
