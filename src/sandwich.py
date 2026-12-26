@@ -71,6 +71,7 @@ L={'sand':[(2,'ffeac2',None,0),(2.4,'68b038','b0e468',1),(1.8,'e8403a','ff9484',
    'fruit':[(2.5,'fff0d0',None,0),(10,'fffdf6',None,0),(2.5,'fff0d0',None,0)],
    'shrimpw':[(2,'ffeac2',None,0),(2.4,'68b038','b0e468',1),(7.2,'fff6d0',None,0),(2.4,'68b038','b0e468',1),(2,'ffeac2',None,0)],
    'salmonw':[(2,'ffeac2',None,0),(2.2,'68b038','b0e468',1),(1.8,'fffdf4',None,0),(5,'ff8a50','ffd2b4',1),(1.4,'fffdf4',None,0),(1.8,'68b038','b0e468',1),(2,'ffeac2',None,0)],
+   'exbfw':[(2.5,'ffd47c',None,0),(3.6,'fffdf4',None,0),(4.2,'7a3a94','a85cb4',1),(3.6,'fffdf4',None,0),(2.5,'ffd47c',None,0)],
    'toast':[(2.5,'ffd47c',None,0),(2.5,'ffd21c','fff29a',0),(4,'f48c98','ffb8bc',1),(2.5,'ffd21c','fff29a',0),(2.5,'ffd47c',None,0)]}
 def cut(d,kind,O,A,Bv,crust):
     lay=L[kind];tot=sum(w for w,*_ in lay);det=A[0]*Bv[1]-Bv[0]*A[1]
@@ -88,12 +89,17 @@ def cut(d,kind,O,A,Bv,crust):
             d.point((x,y),fill=C(col))
 def half(kind,x0,dy):
     l,d=new()
-    top,crust={'sand':('fff3d8','b87830'),'fruit':('fffaf0','d0a058'),'toast':('e09430','9a5412'),'shrimpw':('fff3d8','b87830'),'salmonw':('fff3d8','b87830')}[kind]
+    top,crust={'sand':('fff3d8','b87830'),'fruit':('fffaf0','d0a058'),'toast':('e09430','9a5412'),'shrimpw':('fff3d8','b87830'),'salmonw':('fff3d8','b87830'),'exbfw':('e09430','9a5412')}[kind]
     Lt,P_,R=(x0,9+dy),(x0,26+dy),(x0+15,27+dy);e=(7,-4)
     Le,Re=(Lt[0]+e[0],Lt[1]+e[1]),(R[0]+e[0],R[1]+e[1])
     d.polygon([Lt,P_,R],fill=C(top))
     cut(d,kind,Lt,(R[0]-Lt[0],R[1]-Lt[1]),e,crust)
     d.line([Lt,P_,R,Lt],fill=C(crust));d.line([Lt,Le,Re,R],fill=C(crust))
+    if kind=='exbfw':
+        for k in range(3):d.line([(x0+2+k*2,20+dy+k*2),(x0+4+k*2,16+dy+k*2)],fill=C('a85c14'))
+        for s in(.16,.39,.62,.85):
+            cx=round(Lt[0]+(R[0]-Lt[0])*s+e[0]*.5);cy=round(Lt[1]+(R[1]-Lt[1])*s+e[1]*.5)
+            d.ellipse([cx-2,cy-2,cx+1,cy+1],fill=C('3c4a9c'),outline=C('28286a'));d.point((cx-1,cy-1),fill=C('b4c6ff'))
     if kind=='toast':
         for k in range(3):d.line([(x0+2+k*2,20+dy+k*2),(x0+4+k*2,16+dy+k*2)],fill=C('a85c14'))
     if kind=='fruit':
@@ -130,4 +136,4 @@ def _bread(d):
 def _lettuce(d):
     d.polygon([(2,6),(4,3),(7,4),(9,2),(12,4),(15,4),(14,8),(16,11),(13,12),(12,15),(9,14),(6,16),(5,12),(2,11),(3,8)],fill=C('68b038'))
     d.polygon([(5,6),(9,5),(13,7),(11,11),(7,12),(5,9)],fill=C('a0d858'));d.line([(9,6),(9,14)],fill=C('e4f6b8'));d.line([(9,9),(6,7)],fill=C('e4f6b8'));d.line([(9,11),(12,9)],fill=C('e4f6b8'))
-ART={'sandwich':draw('sand'),'fruitsando':draw('fruit'),'hamtoast':draw('toast'),'shrimpsand':draw('shrimpw'),'salmonsand':draw('salmonw'),'bread':_icon(_bread),'lettuce':_icon(_lettuce)}
+ART={'sandwich':draw('sand'),'fruitsando':draw('fruit'),'hamtoast':draw('toast'),'exbftoast':draw('exbfw'),'shrimpsand':draw('shrimpw'),'salmonsand':draw('salmonw'),'bread':_icon(_bread),'lettuce':_icon(_lettuce)}
