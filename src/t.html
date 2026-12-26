@@ -590,7 +590,7 @@ function update(dt){
    const ok=i.k==='cookie'||i.k in menu.need||fits(i.k)||spare(i.k);
    if(i.k==='airi'){meetAiri();pops.push({x:i.x,y:i.y,ok:true,a:.6});hud();return false}
    if(i.k==='cookie'){cookies=Math.min(LIMIT,cookies+1);beep(784);beep(1047,.1,.07)}
-   else if(spare(i.k)){beep(660,.06)}else if(fits(i.k)){extras.push(i.k);beep(880);beep(1319,.1,.07)}else if(ok){got[i.k]=(got[i.k]||0)+1;beep(880);beep(1175,.1,.07)}else if(i.k==='salmon'&&menu.d==='om'){cookies=Math.max(0,cookies-1);beep(140,.2)}else{weird++;eaten.push(i.k);cookies=Math.max(0,cookies-1);beep(140,.2);if(i.k==='toad')poisoned=true}
+   else if(spare(i.k)){beep(660,.06)}else if(fits(i.k)){extras.push(i.k);beep(880);beep(1319,.1,.07)}else if(ok){got[i.k]=(got[i.k]||0)+1;beep(880);beep(1175,.1,.07)}else if(i.k==='salmon'&&menu.d==='om'||i.k==='shrimp'&&menu.d==='tteok'){cookies=Math.max(0,cookies-1);beep(140,.2)}else{weird++;eaten.push(i.k);cookies=Math.max(0,cookies-1);beep(140,.2);if(i.k==='toad')poisoned=true}
    pops.push({x:i.x,y:i.y,ok,a:.6});hud();return false}
   return i.x>-20});
  if(cookies===0&&!trip()){finish();return}
