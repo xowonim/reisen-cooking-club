@@ -99,10 +99,20 @@ mamoru:{name:'마모루',
   for(let j=0;j<8;j++){const w=15-((j*j)>>3);R(O,120-w-1,161+j,w*2+3,1);R(j%2?'#c9904e':'#a9713a',120-w,161+j,w*2+1,1)}R('#e8c080',107,163,9,1);R('#e8c080',122,165,11,1);R('#6fbf73',105,160,4,2)})}},
 
 art:{name:'아트',
- wall(){R('#f7efe0',0,0,240,200);const C=['#ff6b81','#ffcc3f','#5aa8ff','#6fc98a','#a98be8','#ff8f4f'];let s=7;const rnd=n=>(s=(s*1103+12345)%32768)%n;
-  for(let k=0;k<46;k++){const x=(k*53+rnd(20))%246-3,y=(k*37+rnd(24))%106,c=C[k%6],r=4+rnd(5),ph=rnd(60)/10;
-   blob(x-r-3,y-r-3,r*2+7,r*2+7,(i,j)=>{const dx=i-r-3,dy=j-r-3;return Math.hypot(dx,dy)<=r*(1+.32*Math.sin(Math.atan2(dy,dx)*5+ph))?c:null},null);
-   for(let q=0;q<3;q++)disc(x+rnd(r*4)-r*2,y+rnd(r*4)-r*2,1,c);if(k%3===0){R(c,x-1,y,2,r+5+rnd(8));disc(x,y+r+6,1,c)}}},
+ wall(){R('#f7efe0',0,0,240,200);
+  let s=11;const rnd=()=>(s=(s*1103515245+12345)%2147483648)/2147483648;
+  const C={r:['#ff5f7e','#ff9aac'],y:['#ffc52e','#ffe07a'],b:['#4a9cf0','#8cc4ff'],g:['#45b98a','#85dab4'],p:['#9a74e0','#bfa2f4'],o:['#ff8a3d','#ffb57e']};
+  // broad dry-brush strokes underneath
+  for(const [x,y,len,slope,k] of [[0,58,44,-.45,'b'],[74,100,40,-.2,'y'],[150,14,46,.3,'p'],[196,84,44,-.4,'r'],[30,6,34,.25,'g']]){
+   for(let q=0;q<9;q++){const off=(rnd()*5)|0,l=len-((rnd()*9)|0);for(let i=off;i<l;i++)if(!(i>l-9&&rnd()<.35))R(C[k][q%3===0?1:0],x+i,Math.round(y+q+i*slope),1,1)}}
+  // thrown paint: a lumpy pool, spatter flung outwards, a few runs
+  const splat=(x,y,r,k,drips)=>{const [m,l]=C[k],w=[rnd()*6,rnd()*6,rnd()*6];
+   for(let j=-r*2;j<=r*2;j++)for(let i=-r*2;i<=r*2;i++){const an=Math.atan2(j,i),e=r*(1+.18*Math.sin(an*3+w[0])+.14*Math.sin(an*5+w[1])+.34*Math.max(0,Math.sin(an*7+w[2]))**6);if(Math.hypot(i,j)<=e)R(m,x+i,y+j,1,1)}
+   for(let q=0;q<11;q++){const an=rnd()*6.28,d=r*(1.35+rnd()*1.1),n=rnd()<.3?2:rnd()<.5?1:0,px=Math.round(x+Math.cos(an)*d),py=Math.round(y+Math.sin(an)*d);n?disc(px,py,n,m):R(m,px,py,1,1)}
+   for(const [dx,len] of drips){R(m,x+dx,y+r-2,2,len);disc(x+dx+1,y+r+len-2,1,m)}
+   disc(x-(r>>1),y-(r>>1),Math.max(1,r>>3),l);R(l,x-(r>>1)+3,y-(r>>1)-1,2,1)};
+  splat(7,12,11,'r',[[-5,16],[3,9]]);splat(232,20,10,'b',[[-3,13],[4,22]]);splat(86,8,9,'y',[[-4,10]]);splat(160,58,11,'g',[[-6,12],[2,20]]);
+  splat(79,66,8,'p',[[1,14]]);splat(12,86,9,'y',[[-2,8]]);splat(222,96,10,'p',[]);splat(52,94,6,'o',[]);splat(140,2,7,'o',[[2,9]]);splat(188,104,6,'b',[]);splat(104,96,5,'r',[]);splat(68,28,4,'b',[[0,11]])},
  curtain(x){curtainShape(x,'#8a9a7a','#6d7c60','#aab99a','#e0a35a');rod(x,'#a9744a');for(const [a,b,c] of [[18,34,'#ff6b81'],[22,60,'#ffcc3f'],[70,40,'#5aa8ff'],[68,58,'#fff']]){R(c,x+a,b,3,3);R(c,x+a+3,b+2,1,2)}},
  decor(x){
   const hang=(fx,fy,w,h,f)=>{const cx=fx+(w>>1);for(let k=0;k<7;k++){R(O,cx-k-1,fy-7+k,1,1);R(O,cx+k,fy-7+k,1,1)}R('#8a8a98',cx-1,fy-9,3,3);
