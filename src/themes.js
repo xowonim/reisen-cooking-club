@@ -26,9 +26,9 @@ const blob=(x0,y0,w,h,f,o=O)=>{const P=new Map();for(let y=0;y<h;y++)for(let x=0
  if(o)for(const k of P.keys()){const [x,y]=k.split(',').map(Number);for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]])if(!P.has((x+a)+','+(y+b)))R(o,x0+x+a,y0+y+b,1,1)}
  for(const [k,c] of P){const [x,y]=k.split(',').map(Number);R(c,x0+x,y0+y,1,1)}};
 const el=(x,y,cx,cy,rx,ry)=>((x-cx)/rx)**2+((y-cy)/ry)**2<=1;
-const tc=new Map();const text=(s,x,y,px,c)=>{const key=s+px+c;let m=tc.get(key);
- if(!m){m=document.createElement('canvas');const f=px+'px '+getComputedStyle(document.querySelector('h1')).fontFamily;let q=m.getContext('2d');q.font=f;m.width=Math.ceil(q.measureText(s).width)+4;m.height=px+6;q=m.getContext('2d');q.font=f;q.fillStyle=c;q.textBaseline='middle';q.fillText(s,2,m.height/2);
-  const d=q.getImageData(0,0,m.width,m.height);for(let k=3;k<d.data.length;k+=4)d.data[k]=d.data[k]>100?255:0;q.putImageData(d,0,0);tc.set(key,m)}
+const tc=new Map();const text=(s,x,y,px,c,base)=>{const key=s+px+c+(base?'b':'');let m=tc.get(key);
+ if(!m){m=document.createElement('canvas');const f=px+'px '+getComputedStyle(base?document.body:document.querySelector('h1')).fontFamily;let q=m.getContext('2d');q.font=f;m.width=Math.ceil(q.measureText(s).width)+4;m.height=px+6;q=m.getContext('2d');q.font=f;q.fillStyle=c;q.textBaseline='middle';q.fillText(s,2,m.height/2);
+  const d=q.getImageData(0,0,m.width,m.height);for(let k=3;k<d.data.length;k+=4)d.data[k]=d.data[k]>(base?90:100)?255:0;q.putImageData(d,0,0);tc.set(key,m)}
  g.drawImage(m,Math.round(x-m.width/2),Math.round(y-m.height/2))};
 // round animal faces
 const face=(x,y,kind)=>{const C={cat:['#ffc978','#ff9ec0'],bunny:['#ffffff','#ffb3cb'],bear:['#c99a6b','#f4ddc0'],gray:['#c4c0d4','#ff9ec0']}[kind];
@@ -42,7 +42,7 @@ window.THEMES={
 school:{name:'낡은 교실',
  wall(){R('#ece3c8',0,0,240,200);R('#9fc2a6',0,88,240,60);R('#7a9e82',0,86,240,3);for(const [a,b] of [[8,8],[206,78],[96,96],[160,2]]){R('#d8ccaa',a,b,9,2);R('#d8ccaa',a+3,b+2,4,3)}},
  curtain(x){R(O,x+12,20,68,3);for(const [a,w] of [[13,17],[66,13]]){box(x+a,22,w,45,'#d9c48e','#8a7448');for(let i=4;i<w-2;i+=5)R('#bda66e',x+a+i,24,2,41);R('#a89058',x+a+2,48,w-4,2)}},
- decor(x){box(x+80,26,82,50,'#a9774a');R('#35604c',x+83,29,76,42);text('떠든 사람',x+115,39,14,'#eef4ee');text('레이센',x+109,56,14,'#eef4ee');R('#eef4ee',x+91,66,36,1);
+ decor(x){box(x+80,26,82,50,'#a9774a');R('#35604c',x+83,29,76,42);text('떠든 사람',x+115,39,15,'#eef4ee',true);text('레이센',x+109,57,15,'#eef4ee',true);R('#eef4ee',x+91,66,36,1);
   disc(x+148,58,6,'#eef4ee');disc(x+148,58,5,'#35604c');R('#eef4ee',x+145,56,2,1);R('#eef4ee',x+150,56,2,1);R('#eef4ee',x+146,61,5,1);R('#fff',x+90,69,8,2);R('#ffd34f',x+101,69,6,2);R(O,x+85,72,72,2);
   disc(x+121,14,10,O);disc(x+121,14,9,'#fff');R(O,x+121,8,1,7);R(O,x+121,14,5,1)},
  cab(x){R('#c8ccd2',x,136,56,4);R(O,x,135,56,1);R('#9aa2ac',x,140,56,30);for(const a of [0,28]){R(O,x+a,140,1,30);for(let j=0;j<3;j++)R('#6e7680',x+a+9,144+j*3,10,1);R('#4a525c',x+a+22,157,2,5)}},
