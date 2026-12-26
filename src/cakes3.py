@@ -6,7 +6,8 @@ def _cake3(kind):
     im=outline(im)
     fr,frs,edge,jam={'berry':('fffcf8','f2e2e4','d0a8ac','e8404e'),
                      'blue':('ece4ff','d2c6f6','9c86c8','6a58b4'),
-                     'fruit':('fffcf8','f2e2e4','d0a8ac','9ccc3c')}[kind]
+                     'fruit':('fffcf8','f2e2e4','d0a8ac','9ccc3c'),
+                     'matcha':('c4e08c','a8cc6c','6c9438','e8f4c0')}[kind]
     # the whole cake is covered in cream: top, sides and a piped border
     l,c=new(48,32)
     c.ellipse([8,19,39,29],fill=C(fr));c.rectangle([8,14,39,24],fill=C(fr));c.ellipse([8,9,39,20],fill=C(fr))
@@ -40,11 +41,11 @@ def _cake3(kind):
         def f(c):
             c.ellipse([x-2,y-4,x+2,y+1],fill=C('a8d848'));c.line([(x-1,y-2),(x-1,y-1)],fill=C('effcc0'));c.point([(x+1,y),(x,y+1)],fill=C('78a830'))
         part(f)
-    top={'berry':[berry]*5,'blue':[blue]*5,'fruit':[muscat,berry,blue,berry,muscat]}[kind]
+    top={'matcha':[berry]*5,'berry':[berry]*5,'blue':[blue]*5,'fruit':[muscat,berry,blue,berry,muscat]}[kind]
     for i,(x,y) in enumerate([(24,11),(14,13),(34,13),(18,18),(30,18)]):
         swirl(x,y)
         top[i](x,y-3 if top[i] is berry else y-2)
     if kind=='blue':
         for x,y in((12,12),(32,12),(22,10),(20,17),(32,17)):blue(x,y)
     return im
-A['cake']=_cake3('berry');A['cake_blue']=_cake3('blue');A['cake_fruit']=_cake3('fruit')
+A['cake']=_cake3('berry');A['cake_blue']=_cake3('blue');A['cake_fruit']=_cake3('fruit');A['cake_matcha']=_cake3('matcha')

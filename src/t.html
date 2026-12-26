@@ -319,6 +319,7 @@ const AREA={friedrice:[24,17,14,7],om:[24,17,13,6],cake:[24,17,13,8],currydish:[
 function inlay(x,k,food,dish){
  if(k==='mush'&&dish!=='gimbap'&&dish!=='sandwich')return shiitake(x,food,dish);
  const [shape,a,b,w]=FOOD[k],pal={a,b,w,g:'#4c9c40'},art=MINI[shape];
+ if(CUT[k]&&!['gimbap','sandwich'].includes(dish))return cuts(x,k,food,dish);
  if(dish==='gimbap')return filling(x,k==='tofu'?{a:'#f2e4b8',b:'#c8a868',w:'#fffdf4'}:pal);
  const px=(c,i,j)=>{x.fillStyle=c;x.fillRect(i,j,1,1)};
  const has=new Set(food.map(([i,j])=>i+','+j));
@@ -336,6 +337,63 @@ function inlay(x,k,food,dish){
   x.globalAlpha=1;
   for(const [i,j] of cells)if(!used.has(i+','+(j+1))&&has.has(i+','+(j+1)))px('rgba(70,30,10,.38)',i,j+1);
   n++}}
+// the extras as they look once cooked: whole slices and leaves, each ingredient its own shape
+// e: edge in the ingredient's own dark tone, a: body, w: light, b: shade
+const CUT=(()=>{const c=(col,...s)=>({col:col.split(' '),s:s.map(v=>v.split('/'))});
+ const leaf=['..eee../.eawae./eaawaae/.eaawae/..eeae./.....e.','....ee./..eeawe/.eaawae/eawaae./eawee../.ee....'],
+  cube=['.wwww./wwwwab/aaaabb/aaaabb/.aabb.','.www./waaab/aaabb/aaabb'],
+  meat=['.eeee.../eawwaee./eaabbaae/.eeaawae/...eeee.','...eee./.eeawae/eawabbe/ebaaee./.eee...'];
+ return{meat:c('#5a2812 #a05a30 #dc9a60 #7a3a1a',...meat),
+  spinach:c('#1e4c20 #38823a #86c464 #2a6030',...leaf),basil:c('#2c6428 #58a844 #b4e488 #3c7c30','.eeee../eawaae./eaawaae/.eaawae/..eeee.','..eee./.eawae/eawaae/eawae./eeee..'),
+  perilla:c('#24541e #4a9440 #a0d47c #34702c',...leaf),lettuce:c('#4c8c2c #92d058 #e0f8b4 #6cac40',...leaf),
+  cabbage:c('#86ac52 #c8e690 #f8ffe0 #a4c870','.ee.ee./eawawae/eaawaae/.eaaaae/..ee.e.','..eee../eeawaee/eawwaae/eaaeeae/.ee..e.'),
+  onion:c('#b886a8 #ecd4e4 #ffffff #d4acc8','.eeee./ewaawe/ea..ae/e....e','ee..../ewe.../eaae../.eawwe/..eeee'),
+  leek:c('#3c7028 #86c450 #e8f8b8 #5c9838','.ee./ewae/eaae/.ee.','..ee./.ewae/eaae./.ee..'),
+  carrot:c('#b45410 #f48c2c #ffc478 #d46c18','ee...../eawe.../.eawae./...eabe/.....ee','.....ee/...eawe/.eawae./eabe.../ee.....'),
+  potato:c('#a87830 #e8bc6c #ffe4a8 #c89848',...cube),tofu:c('#c8b888 #fff8e0 #ffffff #e8dcb4',...cube),
+  ham:c('#b84c5c #f49098 #ffd0d0 #d86c78','eeeeee./eawwaae/eaaaaae/.eeeeee','eeee../eawae./.eawae/..eaae/...eee'),
+  fishcake:c('#94602c #e0a45c #fcd89c #bc7c3c','ee...../eawe.../eaawe../ebaaawe/eeeeeee','eeeeeee/eawwaae/.ebaae./..eee..'),
+  mush:c('#3e2010 #7c4c28 #e8c490 #5c3418','..eeee./.eaaaae/ebwwwbe/..ewwe./..eee..','..eee/.eawe/eaawe/eaawe/.eawe/..eee'),
+  garlic:c('#c8a868 #fff0c4 #ffffff #e8d49c','.ee./ewae/eaae/.ee.','.eee./ewaae/.eee.'),
+  tomato:c('#a81c20 #ec4838 #ffb4a0 #c42c28','eeeeee/eawaae/.eaae./..ee..','.eeee./eawaae/ebwaae/.eeee.'),
+  danmuji:c('#c89410 #ffd834 #fff6a8 #ecb820','.eeee./eawwae/eaaaae/eeeeee'),
+  ricecake:c('#cbb890 #fffaf0 #ffffff #ece0c4','.eeeee./eawwwae/eaaaabe/.eeeee.','...eee/..eawe/.eawae/eaaae./ebae../.ee...'),
+  nori:c('#14261a #2c4c38 #6c9878 #1c3424','ee..../eawe../.eawe./..eaee','..ee/.ewe/.eae/ewe./ee..'),
+  bonito:c('#a86048 #e8a084 #ffe0d0 #c87c60','.ee..../ewae.ee/eaaeeae/.ee.ee.'),
+  muscat:c('#6c9428 #b4dc48 #f4ffd0 #8cb834','.ee./ewae/eaae/.ee.'),
+  berry:c('#a81428 #ec3c48 #ffc4c0 #c82438','eeeee/eawae/eaaae/.eae./..e..'),
+  blueberry:c('#22225c #4c58a0 #c0ccf4 #343c80','.ee./ewae/eaae/.ee.'),
+  ginger:c('#a88038 #e8c478 #fff4c8 #c8a050','eee../eawe./.eawe/..eee'),
+  chili:c('#8c1014 #e0302c #ff9c90 #b81c20','.ee./ew.e/e..e/.ee.'),
+  salmon:c('#c8481c #ff8a58 #ffe0cc #e86c3c','.eeee./eawaae./eaawaae/.eeawae/...eee.','.eee./ewaae/eawae/.eee.'),
+  shrimp:c('#b8381c #ff8a5c #ffe4d4 #e0583c','..eeee../.eawaae./eawaawae/eaae.eae/.ee..eae/.....ee.'),
+  wasabi:c('#4c7c24 #8cc850 #d8f4a8 #68a038','.ee./ewae/eaae/.ee.')}})();
+function cuts(x,k,food,dish){
+ const d=x.getImageData(0,0,48,32).data,has=new Set(food.map(([i,j])=>i+','+j));
+ // greens wilt into thin folded ribbons once they are tossed in (the ramen keeps its whole leaves)
+ const WILT={spinach:['aa...../.bwaa../...baaa/.....bb','....aa./..awab./aaab.../bb.....','.aab.../..bwaa./....baa','...aaa./.awab../aab....'],
+  basil:['.awa./aaaab/..bb.','aa.../.bwa./..aab','..aa/.awb/ab..','.wa./aaab/.b..']};
+ const wilt=dish!=='ramen'&&WILT[k];
+ const [cx,cy,rx,ry]=AREA[dish]||[24,16,13,6],col=CUT[k].col,s=wilt?wilt.map(v=>v.split('/')):CUT[k].s,rgb=col.map(h=>[1,3,5].map(n=>parseInt(h.substr(n,2),16))),P={e:rgb[0],a:rgb[1],w:rgb[2],b:rgb[3]};
+ // the sauce or batter of the dish, to colour the pieces with
+ const near=[0,0,0];let cnt=0;for(const [i,j] of food)if(((i-cx)/rx)**2+((j-cy)/ry)**2<1){const q=(j*48+i)*4;near[0]+=d[q];near[1]+=d[q+1];near[2]+=d[q+2];cnt++}
+ const sauce=near.map(v=>v/(cnt||1));
+ const mix=['pancake','cake','gingerbread','roll'].includes(dish)?.3:['tteok','nabe','ramen','jjamppong','currydish','pasta'].includes(dish)?.2:.08;
+ const taken=[];
+ for(let t=1;t<260&&taken.length<(wilt?7:5);t++){const r=Math.sqrt((t%31+.5)/31),g=t*2.39996+k.length,art=s[taken.length%s.length],w=art[0].length,h=art.length,
+   l=Math.round(cx+Math.cos(g)*r*(rx+1)-w/2),u=Math.round(cy+Math.sin(g)*r*(ry+1)-h/2),cells=[];
+  art.forEach((row,j)=>[...row].forEach((ch,i)=>{if(ch!=='.')cells.push([l+i,u+j,ch,j])}));
+  if(cells.filter(([i,j])=>has.has(i+','+j)).length<cells.length*.94)continue;
+  if(taken.some(([a,b,c,e])=>l<a+c+(t<150?1:-1)&&a<l+w+(t<150?1:-1)&&u<b+e-1&&b<u+h-1))continue;
+  taken.push([l,u,w,h]);
+  // cooked in, not set on top: the piece takes the dish's light and shade, its rim melts into what
+  // surrounds it, and the dish's own strands, grains and cakes lie across its lower half
+  const lum=q=>d[q]*.3+d[q+1]*.59+d[q+2]*.11,mean=sauce[0]*.3+sauce[1]*.59+sauce[2]*.11;
+  for(const [i,j,ch,row] of cells){if(!has.has(i+','+j))continue;const q=(j*48+i)*4,v=row/(h-1||1),L=lum(q);
+   const front=v>.6&&(L>mean+22||L<mean-45)&&(i*3+j*5)%4<2;
+   if(front||(v===1&&(i+taken.length)%2))continue;
+   const m=ch==='e'?.28:row===h-1?.4:ch==='w'?0:mix*.5,f=Math.max(.9,Math.min(1.08,L/(mean||1)));
+   x.fillStyle='rgb('+P[ch].map((c,n)=>Math.min(255,Math.round((c*(1-m)+d[q+n]*m)*f))).join(',')+')';x.fillRect(i,j,1,1)}}}
 // sliced shiitake, cooked the way each dish would take it
 function shiitake(x,food,dish){
  const has=new Set(food.map(([i,j])=>i+','+j)),[cx,cy,rx,ry]=AREA[dish]||[24,16,13,6];
@@ -382,12 +440,14 @@ function cook(dish,k,base){
  const free=(col,i,j,w=1,h=1)=>{x.fillStyle=col;x.fillRect(i,j,w,h)};
  const top=Math.max(3,Math.min(...food.map(f=>f[1])));
  if(k==='mayo')mayoBomb(food,free);
- else if(k in POWDER){for(const [i,j] of food)if(r()<.22)on(i,j,POWDER[k]);
+ else if(k in POWDER){ // in a bowl it stays on what is inside the bowl
+  if(['ocha','nabe','tteok','ramen','jjamppong','ozoni','tendon'].includes(dish)){const [ax,ay,bx,by]=AREA[dish];food.splice(0,food.length,...food.filter(([i,j])=>((i-ax)/bx)**2+((j-ay)/by)**2<=1));has.clear();for(const [i,j] of food)has.add(i+','+j)}
+  for(const [i,j] of food)if(r()<.22)on(i,j,POWDER[k]);
   for(let t=0;t<14;t++)on(19+(r()*10|0),top+2+(r()*4|0),POWDER[k],2,1)}
   else if(k==='cream')creamy(food,free);
  else if(k in LIQUID)sauced(x,food,dish,LIQUID[k]);
  else if(k==='cheese'&&dish==='gimbap')filling(x,{a:'#ffd23c',b:'#e8a418',w:'#fff29a'});
- else if(k==='cheese')(['hamburg','om','gnocchi'].includes(dish)?slice:melt)(x,food);
+ else if(k==='cheese')(['hamburg','om','gnocchi','okono'].includes(dish)?slice:melt)(x,food);
  else if(k in FOOD)bits(x,k,food,dish);
  else if(k in PIECE){const [a,b]=PIECE[k];for(let t=0;t<9;t++){const [i,j]=food[r()*food.length|0];
    free('#4a2e26',i-1,j,4,2);free(a,i,j-1,2,3);free(b,i,j,1,1)}}
@@ -503,6 +563,7 @@ function treat0(){
  if(menu.d==='friedrice'&&extras.includes('shrimp'))return{art:seaTop(img.friedrice,'shrimp'),name:'새우볶음밥'};
  if(!ex.length)return{art:null,name:menu.n};
  const n=k=>ex.filter(x=>x===k).length,k=[...ex].reverse().sort((a,b)=>n(b)-n(a))[0];
+ const special=dressed(k);if(special)return special;
  if(menu.d==='pancake'&&extras.includes('whisk'))return{art:img.souffle,name:'수플레 팬케이크'};
  if(menu.d==='gingerbread'&&extras.includes('cutter'))return{art:img.siryu,name:'시류 표 쿠키'};
  if(menu.d==='gingerbread'&&extras.includes('cream'))return{art:img.icingcookie,name:'아이싱 쿠키'};
@@ -527,13 +588,60 @@ function treat0(){
  if(menu.d==='roll'&&fruits.includes(k))return{art:img['roll_'+k],name:NAME[k]+' 롤케이크'};
  const d=menu.d;
  // names the way they would read on a menu
- const zuke={barley:'보리차즈케',oolong:'우롱즈케'}[k];
+ const zuke={barley:'보리차즈케',oolong:'우롱즈케',soy:'간장즈케',sesameoil:'참기름즈케'}[k];
  const name=d==='ocha'&&zuke?zuke:d==='okono'&&k==='ricecake'?'떡코노미야끼':d==='tteok'&&k==='ramenmen'?'라볶이':(d==='pasta'&&k==='cream')||(d==='carbo'&&k==='tomato')?'로제 파스타'
   :({sauce:'데미글라스',mayo:'마요',chili:'매콤',ramenmen:'면사리',broth:'국물',rice:'밥',tea:'말차',nori:'김'}[k]||NAME[k])+' '+menu.n;
  // sauces are poured neatly beside the food instead of soaking it
  const col=k==='curry'?LIQUID.sauce.replace('#5a2a18','#b87a14'):k==='sauce'?LIQUID.sauce:LIQUID[k];
  const mixed=d==='friedrice'&&['gochujang','ketchup','soy'].includes(k);
  return{art:name==='로제 파스타'?toss(d,d==='pasta'?'#ffd4c0':'#ff6a48'):mixed?toss(d,col):col&&k!=='cream'?pour(d,col):cook(d,k),name}}
+// extras that get their own picture
+function dressed(k){
+ const d=menu.d,sheet=(base,paint)=>{const c=document.createElement('canvas');c.width=48;c.height=32;const x=c.getContext('2d');x.drawImage(base,0,0);
+  const px=(col,i,j,w=1,h=1)=>{x.fillStyle=col;x.fillRect(i,j,w,h)},data=x.getImageData(0,0,48,32).data,at=(i,j)=>{const q=(j*48+i)*4;return[data[q],data[q+1],data[q+2],data[q+3]]};paint(x,px,at);return c};
+ const plate=s=>['255,255,255','225,232,245','215,228,248','74,46,38'].includes(s.slice(0,3).join());
+ const art=(rows,pal,l,u,px)=>rows.forEach((row,j)=>[...row].forEach((ch,i)=>{if(ch!=='.')px(pal[ch],l+i,u+j)}));
+ // the omurice keeps its fillings inside the egg
+ if(d==='om'&&!['cream','curry','sauce','mayo','cheese'].includes(k))return{art:null,name:({chili:'매콤',ramenmen:'면사리',broth:'국물',nori:'김'}[k]||NAME[k])+' '+menu.n};
+ // fried rice seasoned through: the rice itself changes colour
+ // gochujang and chili make the same spicy fried rice: the rice itself turns red
+ if(d==='friedrice'&&(k==='gochujang'||k==='chili'))return{art:sheet(img.friedrice,(x,px,at)=>{const P=['#8c1c14','#bc2c1c','#dc4424','#f47844'];
+   for(let j=0;j<28;j++)for(let i=0;i<48;i++){const [r,g,b,o]=at(i,j);if(o&&r>170&&g>130&&b<236&&r>=g){const L=r*.3+g*.59+b*.11;px(P[L>232?3:L>205?2:L>170?1:0],i,j)}}
+   {for(const [i,j] of [[19,9],[27,8],[14,15],[31,14],[23,17],[35,19],[17,21]]){px('#3c7c28',i,j,2,1);px('#9cd860',i+1,j-1,2,1)}
+    for(const [i,j] of [[23,10],[18,13],[29,12],[25,15],[12,20],[33,21],[21,21]])px('#fff0c8',i,j);for(const [i,j] of [[21,12],[30,18],[16,18]])px('#1c3424',i,j,3,1)}}),name:'매콤 볶음밥'};
+ // ketchup is simply squeezed over the rice
+ if(d==='friedrice'&&k==='ketchup')return{art:sheet(img.friedrice,(x,px)=>{const Z=[[17,11],[18,10],[19,9],[20,10],[21,11],[22,12],[23,11],[24,10],[25,9],[26,10],[27,11],[28,12],[29,11],[30,10],[31,11],[32,13]];
+    for(const [i,j] of Z){px('#b80c1c',i,j,2,2);px('#f02c34',i,j,2,1)}px('#ff9c94',19,9);px('#ff9c94',25,9);
+    }),name:'케첩 볶음밥'};
+ // a great heap of bonito flakes, curling over the top of the rice
+ if(d==='friedrice'&&k==='bonito')return{art:sheet(img.friedrice,(x,px)=>{let n=3;const R=m=>(n=(n*73+41)%997)%m;
+   const F=[['.aaw.','abbbw','.a.a.'],['aw..','baa.','.baw','..b.'],['..wa','.aab','aab.','b...'],['wwa..','.abaa','...bb']],P={a:'#eaa088',b:'#c4705c',w:'#ffd8c8'};
+   for(const [i,j] of [[21,3],[17,6],[26,5],[13,9],[22,7],[30,8],[18,10],[27,10],[10,13],[23,11],[33,12],[15,13],[20,14],[29,13],[25,15],[12,16],[32,16],[18,17]])art(F[R(4)],P,i+R(3)-1,j,px)}),name:'가쓰오부시 볶음밥'};
+ // every slice has red seasoned rice: spread out from the filling until the nori
+ if(d==='gimbap'&&(k==='gochujang'||k==='chili'))return{art:sheet(img.gimbap,(x,px,at)=>{const white=([r,g,b,o])=>o&&r>240&&g>240&&b>225,fill=([r,g,b,o])=>o&&!white([r,g,b,o])&&Math.max(r,g,b)-Math.min(r,g,b)>60&&r+g+b>250;
+   const q=[],seen=new Set();for(let j=2;j<27;j++)for(let i=5;i<43;i++)if(fill(at(i,j))){q.push([i,j]);seen.add(i+','+j)}
+   for(let n=0;n<q.length;n++){const [u,v]=q[n];for(const [a,c] of [[u+1,v],[u-1,v],[u,v+1],[u,v-1]]){if(a<0||a>47||c<0||c>31||seen.has(a+','+c)||!white(at(a,c)))continue;seen.add(a+','+c);q.push([a,c]);
+     px((a*5+c*3)%7<2?'#f87838':(a+c)%5===0?'#c02c18':'#e4502c',a,c)}}}),name:'전주비빔김밥'};
+ if(d==='cake'&&k==='tea')return{art:img.cake_matcha,name:'말차 딸기 케이크'};
+ if(d==='pancake'&&k==='cream'&&!['berry','blueberry','muscat'].some(f=>extras.includes(f)))return{art:sheet(img.pancake,(x,px)=>{
+   // a small round dollop with a curled tip and a strawberry-pink heart, the pancake edge left showing
+   const rows=['........oo.......','.......owwo......','......owwwo......','....oowwwwooo....','...owwwwwswwwo...','..owwwwsswwwwwo..','..owwwwwwwwwwso..','.owwwwwwwwwwwsso.','.owwwwwwwwwwssso.','..osswwwwwssssoo.','...ooosssssooo...','......ooooo......'],P={o:'#b07c78',w:'#fffdfa',s:'#f6e2e6'};
+   rows.forEach((row,j)=>[...row].forEach((ch,i)=>{if(ch!=='.')px(P[ch],16+i,1+j)}));
+   px('#ffffff',20,7,2,2);px('#ffffff',23,3,1,2);
+   ['p.p','ppp','.p.'].forEach((row,j)=>[...row].forEach((ch,i)=>{if(ch==='p')px('#ff7ca0',26+i,6+j)}))}),name:'생크림 팬케이크'};
+ if(d==='sandwich'&&k==='cream'&&!['berry','blueberry','muscat'].some(f=>extras.includes(f)))return{art:sheet(img.sandwich,(x,px,at)=>{for(let j=0;j<28;j++)for(let i=8;i<42;i++){const [r,g,b,o]=at(i,j);if(o&&r>200&&b>110&&r-g>40)px((i+j)%4?'#fffdf6':'#efe2d0',i,j);else if(o&&r>200&&g<90&&b<90)px('#fffdf6',i,j)}}),name:'생크림 샌드위치'};
+ if(d==='hamburg'&&k==='tomato')return{art:sheet(img.hamburg,(x,px,at)=>{for(let j=14;j<31;j++)for(let i=2;i<46;i++){const s=at(i,j).slice(0,3).join();if(s==='112,34,24')px('#d03020',i,j);if(s==='178,68,42')px('#f4603c',i,j)}
+   for(let j=3;j<24;j++)for(let i=8;i<40;i++){const [r,g,b,o]=at(i,j);const u=(i-24)/13;if(!o||Math.abs(u)>1)continue;const top=Math.round(8+4*u*u),low=Math.round(top+7+((i*5)%7<3?3:0)-4*u*u);
+    if(j>=top&&j<=low&&r>50&&!(r>240&&b>225&&Math.abs(u)>.75))px(j===low?'#a81c14':(i+j*2)%11===0?'#f86844':'#dc3424',i,j)}
+   for(const [i,j] of [[17,12],[27,11],[22,15],[31,15]])art(['.ee.','ewae','eaae','.ee.'],{e:'#a41810',a:'#f45038',w:'#ffc0a8'},i,j,px);
+   for(const [i,j] of [[22,9],[26,16],[15,16]])art(['gg.','.GG'],{g:'#8cd050',G:'#3c7c28'},i,j,px);px('#ffd8c8',19,10,3,1)}),name:'토마토 햄버그'};
+ if(d==='carbo'&&k==='meat')return{art:sheet(img.carbo,(x,px,at)=>{
+   const slices=[['.eeeee..','eawwaaee','eaaaabae','.eebaaae','...eeee.'],['...eeee.','.eeawwae','eaaaaabe','eabaaee.','.eeee...']];
+   [[13,10,0],[24,9,1],[18,17,1],[28,17,0]].forEach(([l,u,s],n)=>{slices[s].forEach((row,j)=>[...row].forEach((ch,i)=>{if(ch==='.')return;if(!at(l+i,u+j)[3])return;
+     if(j===4&&(i+n)%2)return; // the strands come over the bottom
+     px({e:'#8c4420',a:'#b86434',w:'#eca868',b:'#985028'}[ch],l+i,u+j)}))});
+   for(const [i,j] of [[19,12],[30,14],[17,18],[26,19],[33,20],[23,8]])px('#4a3428',i,j)}),name:'고기 까르보나라'};
+ return null}
 function mochi(){
  const c=document.createElement('canvas');c.width=48;c.height=32;const x=c.getContext('2d');x.drawImage(img.okono,0,0);
  const R=(col,i,j,w,h=1)=>{x.fillStyle=col;x.fillRect(i,j,w,h)};
