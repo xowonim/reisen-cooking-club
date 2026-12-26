@@ -40,7 +40,8 @@ button:focus-visible{outline:3px solid #4a7dff;outline-offset:2px}
 #tbtn{width:100%}
 #coin{position:absolute;left:10px;top:10px;display:flex;align-items:center;justify-content:space-between;gap:4px;box-sizing:border-box;min-width:88px;height:40px;padding:0 10px 0 8px;background:var(--card);border:3px solid var(--ink);border-radius:8px;font-size:16px;line-height:18px;pointer-events:none}
 #coin img{width:18px;height:18px;image-rendering:pixelated}
-#order{position:absolute;right:8px;top:8px;width:46%;box-sizing:border-box;padding:4px 4px 6px;background:var(--card);border:3px solid var(--ink);border-radius:12px;text-align:center;font-size:14px;line-height:17px;word-break:keep-all;pointer-events:none}
+#order{position:absolute;right:8px;bottom:64%;width:46%;box-sizing:border-box;padding:4px 4px 6px;background:var(--card);border:3px solid var(--ink);border-radius:22px;text-align:center;font-size:14px;line-height:17px;word-break:keep-all;pointer-events:none}
+#order::after{content:"";position:absolute;left:58%;bottom:-10px;width:14px;height:14px;box-sizing:border-box;background:var(--card);border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg)}
 #order img{display:block;width:72px;margin:0 auto;image-rendering:pixelated}
 #shelf{background:var(--card);border:3px solid var(--ink);border-radius:8px;box-shadow:0 4px 0 var(--ink);padding:8px;overflow:hidden}
 #shelf ul{display:flex;gap:4px;margin:0;padding:0 0 6px;list-style:none;overflow-x:auto;touch-action:pan-x}
