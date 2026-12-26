@@ -140,7 +140,7 @@ sheet.src=SHEET;
 </script>
 <script type="text/plain" id="game">
 const img={};for(const k in A){img[k]=new Image();img[k].src=A[k]}
-const NAME={airi:'미니 아이리',shrimp:'새우',bread:'식빵',lettuce:'양상추',ramenmen:'라멘 면',ginger:'생강',cutter:'동물 쿠키틀',muscat:'샤인머스캣',miso:'미소',furikake:'후리가케',barley:'보리차',coffee:'커피',oolong:'우롱차',perilla:'깻잎',doenjang:'된장',ice:'얼음',blacktea:'홍차',rice:'밥',egg:'계란',onion:'양파',carrot:'당근',ham:'햄',butter:'버터',ketchup:'케첩',knife:'식칼',pan:'프라이팬',flour:'밀가루',sugar:'설탕',milk:'우유',cream:'생크림',berry:'딸기',whisk:'거품기',oven:'오븐',potato:'감자',meat:'고기',curry:'카레가루',pot:'냄비',mush:'표고버섯',toad:'독버섯',tofu:'두부',cabbage:'배추',leek:'대파',garlic:'마늘',broth:'육수',soy:'간장',salmon:'연어',tea:'녹차',nori:'김',sesame:'깨',wasabi:'와사비',kettle:'주전자',salt:'소금',pepper:'후추',oil:'올리브유',rosemary:'로즈마리',tongs:'집게',sauce:'소스',mayo:'마요네즈',bonito:'가쓰오부시',spatula:'뒤집개',crumbs:'빵가루',noodle:'파스타면',tomato:'토마토',basil:'바질',danmuji:'단무지',spinach:'시금치',sesameoil:'참기름',mat:'김발',syrup:'시럽',powder:'베이킹파우더',ricecake:'떡',fishcake:'어묵',gochujang:'고추장',chili:'고춧가루',blueberry:'블루베리',cheese:'치즈',sock:'양말',bone:'생선뼈',slipper:'슬리퍼',soap:'비누'};
+const NAME={holly:'호랑가시 열매',airi:'미니 아이리',shrimp:'새우',bread:'식빵',lettuce:'양상추',ramenmen:'라멘 면',ginger:'생강',cutter:'동물 쿠키틀',muscat:'샤인머스캣',miso:'미소',furikake:'후리가케',barley:'보리차',coffee:'커피',oolong:'우롱차',perilla:'깻잎',doenjang:'된장',ice:'얼음',blacktea:'홍차',rice:'밥',egg:'계란',onion:'양파',carrot:'당근',ham:'햄',butter:'버터',ketchup:'케첩',knife:'식칼',pan:'프라이팬',flour:'밀가루',sugar:'설탕',milk:'우유',cream:'생크림',berry:'딸기',whisk:'거품기',oven:'오븐',potato:'감자',meat:'고기',curry:'카레가루',pot:'냄비',mush:'표고버섯',toad:'독버섯',tofu:'두부',cabbage:'배추',leek:'대파',garlic:'마늘',broth:'육수',soy:'간장',salmon:'연어',tea:'녹차',nori:'김',sesame:'깨',wasabi:'와사비',kettle:'주전자',salt:'소금',pepper:'후추',oil:'올리브유',rosemary:'로즈마리',tongs:'집게',sauce:'소스',mayo:'마요네즈',bonito:'가쓰오부시',spatula:'뒤집개',crumbs:'빵가루',noodle:'파스타면',tomato:'토마토',basil:'바질',danmuji:'단무지',spinach:'시금치',sesameoil:'참기름',mat:'김발',syrup:'시럽',powder:'베이킹파우더',ricecake:'떡',fishcake:'어묵',gochujang:'고추장',chili:'고춧가루',blueberry:'블루베리',cheese:'치즈',sock:'양말',bone:'생선뼈',slipper:'슬리퍼',soap:'비누'};
 const MENUS=[
 {n:'볶음밥',d:'friedrice',need:{rice:3,egg:2,onion:1,carrot:2,leek:1,ham:2,oil:1,soy:1,pan:1}},
 {n:'오므라이스',d:'om',need:{rice:2,egg:3,onion:1,carrot:1,ham:2,butter:1,ketchup:1,pan:1}},
@@ -173,7 +173,7 @@ gnocchi:'mush meat ham garlic basil pepper milk tomato spinach onion rosemary oi
 friedrice:'shrimp furikake potato meat mush cheese garlic cabbage tofu salt pepper sesameoil butter sauce fishcake spinach salmon tomato gochujang chili ketchup nori danmuji mayo curry basil bonito',
 om:'furikake cheese mush meat garlic salt pepper tomato milk spinach potato leek oil cream basil curry sauce mayo chili gochujang fishcake',
 cake:'muscat blueberry syrup cheese tea',
-roll:'butter berry blueberry muscat syrup tea coffee',
+roll:'holly butter berry blueberry muscat syrup tea coffee',
 ozoni:'mush salt pepper onion leek tofu cabbage egg nori',
 currydish:'basil mush cheese egg tomato garlic cabbage spinach milk butter salt pepper broth fishcake ricecake chili danmuji ketchup sauce ramenmen',
 nabe:'ricecake ramenmen spinach fishcake onion carrot potato egg salt pepper gochujang chili nori rice sesameoil',
@@ -386,7 +386,7 @@ function treat(){
  if(menu.d==='cake'){
   if(fruits.includes('muscat'))return{art:topped('cake',['berry','muscat','blueberry']),name:'후르츠 케이크'};
   if(fruits.includes('blueberry'))return{art:topped('cake',['blueberry']),name:'블루베리 케이크'}}
- if(menu.d==='roll'&&extras.includes('berry'))return{art:img.xmasroll,name:'크리스마스 롤케이크'};
+ if(menu.d==='roll'&&extras.includes('holly'))return{art:img.xmasroll,name:'크리스마스 롤케이크'};
  if(menu.d==='ozoni'&&extras.includes('egg')&&extras.includes('nori'))return{art:img.tteokguk,name:'떡국'};
  if(menu.d==='sandwich'&&extras.includes('cream')&&fruits.join()==='blueberry')return{art:img.exbftoast,name:'전여친 토스트'};
  if(menu.d==='sandwich'&&extras.includes('cream')&&fruits.length)return{art:img.fruitsando,name:'후르츠산도'};
@@ -644,6 +644,7 @@ function update(dt){
   if(nice.length&&Math.random()<(menu.d==='okono'?.25:.15))others=nice;
   let k=have<due&&missing.length?rnd(missing):null;
   if(!k){if(t>=nextCookie){k='cookie';nextCookie=t+7}else if(junkWait<=0)k=rnd(others)}
+  if(menu.d==='roll'&&k&&k!=='cookie'&&!(k in menu.need)){const d=new Date(),xmas=d.getMonth()===11&&(d.getDate()===24||d.getDate()===25);if(Math.random()<(xmas?.15:.004))k='holly'}
   // after an odd item on the floor comes a clear slot, so it can always be jumped
   const odd=k&&k!=='cookie'&&!(k in menu.need)&&!fits(k)&&!spare(k);const lane=odd?oddLane():rnd(LV);junkWait=odd&&lane===LV[0]?1:junkWait-1;
   if(k)items.push({k,x:250,y:lane})}
@@ -711,7 +712,7 @@ let dexTab=0;
 function openDex(){
  const keep=[menu,extras],url=a=>typeof a==='string'?A[a]:a.src||a.toDataURL();
  const extra=(d,...k)=>{menu=MENUS.find(m=>m.d===d);extras=k;const r=treat();return[r.art||d,r.name]};
- const special=[extra('okono','ricecake'),extra('tteok','ramenmen'),extra('pasta','cream'),extra('pancake','whisk'),extra('gingerbread','cutter'),extra('pancake','berry'),extra('pancake','blueberry'),extra('pancake','berry','blueberry','muscat'),extra('cake','blueberry'),extra('cake','muscat'),extra('gimbap','salmon'),extra('ramen','soy'),extra('ramen','miso'),extra('ramen','salt'),[mochi(),'모찌치즈 오코노미야끼'],extra('ocha','barley'),extra('ocha','oolong'),extra('roll','berry'),extra('ozoni','egg','nori'),extra('tteok','sauce'),extra('sandwich','cream','berry'),extra('sandwich','cream','blueberry'),extra('sandwich','cheese','pan'),extra('tendon','salmon'),extra('tendon','meat')];
+ const special=[extra('okono','ricecake'),extra('tteok','ramenmen'),extra('pasta','cream'),extra('pancake','whisk'),extra('gingerbread','cutter'),extra('pancake','berry'),extra('pancake','blueberry'),extra('pancake','berry','blueberry','muscat'),extra('cake','blueberry'),extra('cake','muscat'),extra('gimbap','salmon'),extra('ramen','soy'),extra('ramen','miso'),extra('ramen','salt'),[mochi(),'모찌치즈 오코노미야끼'],extra('ocha','barley'),extra('ocha','oolong'),extra('roll','holly'),extra('ozoni','egg','nori'),extra('tteok','sauce'),extra('sandwich','cream','berry'),extra('sandwich','cream','blueberry'),extra('sandwich','cheese','pan'),extra('tendon','salmon'),extra('tendon','meat')];
  const bad=[['fail5','레이센 정식'],['fail0','트립 스테이크'],['fail7','쇼유고리'],[pour('ocha',LIQUID.blacktea),'홍차즈케'],[pour('ocha',LIQUID.coffee),'커피즈케'],['cookiefail','레이센표 쿠키'],['fail4','레이센표 버섯전골'],['fail6','레이센표 카레라이스'],['fail2','알룰로스 올리오'],['fail1','블루베리 볶음밥'],['wasabitteok','와사비 떡볶이'],['tomatodon','토마토 돈부리']];
  const rows=[...MENUS.map(m=>({a:m.d,n:m.n,need:m.need})),
   ...special.map(([a,n],i)=>({a,n,add:SPECIAL[i]})).sort((x,y)=>MENUS.findIndex(m=>m.d===x.add[0])-MENUS.findIndex(m=>m.d===y.add[0])),
@@ -727,7 +728,7 @@ function openDex(){
  [menu,extras]=keep;$('dex').hidden=false;page(dexTab);$('close').onclick=()=>{$('dex').hidden=true};
  $('dex').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>dishInfo(rows[b.dataset.i]))}
 // how each special dish comes about: base recipe, then what to eat on top of it (same order as the list)
-const SPECIAL=[['okono','ricecake'],['tteok','ramenmen'],['pasta','cream'],['pancake','whisk'],['gingerbread','cutter'],['pancake','berry'],['pancake','blueberry'],['pancake','berry','blueberry','muscat'],['cake','blueberry'],['cake','muscat'],['gimbap','salmon'],['ramen','soy'],['ramen','miso'],['ramen','salt'],['okono','ricecake','cheese'],['ocha','barley'],['ocha','oolong'],['roll','berry'],['ozoni','egg','nori'],['tteok','sauce'],['sandwich','cream','berry'],['sandwich','cream','blueberry'],['sandwich','cheese','pan'],['tendon','salmon'],['tendon','meat']];
+const SPECIAL=[['okono','ricecake'],['tteok','ramenmen'],['pasta','cream'],['pancake','whisk'],['gingerbread','cutter'],['pancake','berry'],['pancake','blueberry'],['pancake','berry','blueberry','muscat'],['cake','blueberry'],['cake','muscat'],['gimbap','salmon'],['ramen','soy'],['ramen','miso'],['ramen','salt'],['okono','ricecake','cheese'],['ocha','barley'],['ocha','oolong'],['roll','holly'],['ozoni','egg','nori'],['tteok','sauce'],['sandwich','cream','berry'],['sandwich','cream','blueberry'],['sandwich','cheese','pan'],['tendon','salmon'],['tendon','meat']];
 const BAD=[['쿠키를 다 잃었는데 레시피 재료를 절반도 못 모았을 때'],['스테이크에 깻잎과 된장을 먹고 완주했을 때','perilla','doenjang'],['요리를 망쳤을 때','soy','ice'],['오차즈케를 망쳤을 때','blacktea'],['오차즈케를 망쳤을 때','coffee'],['쿠키를 망쳤을 때'],['독버섯을 먹었을 때','toad'],['카레라이스를 망쳤을 때','blueberry','berry'],['파스타에 토마토, 또는 까르보나라에 우유를 빠뜨렸을 때','tomato','milk'],['볶음밥을 망쳤고 블루베리를 가장 많이 먹었을 때','blueberry'],['떡볶이를 망쳤을 때','wasabi'],['텐동을 망쳤을 때','tomato']];
 const icons=list=>'<ul>'+list.map(([k,label])=>'<li><img src="'+A[k]+'" alt="">'+(label||NAME[k])+'</li>').join('')+'</ul>';
 function popup(html){$('info').innerHTML='<div>'+html+'</div>';$('info').hidden=false;$('info').scrollTop=0;$('infox').onclick=()=>{$('info').hidden=true};$('infox').focus()}
@@ -736,7 +737,7 @@ function dishInfo(r){
  let body;
  if(r.need)body='<p>재료</p>'+icons(Object.entries(r.need).map(([k,n])=>[k,NAME[k]+'<br>x '+n]));
  else if(r.add){const [d,...k]=r.add,base=MENUS.find(m=>m.d===d).n;
-  body='<p>'+base+' 재료를 모두 모으고<br>아래 재료를 더 먹으면 완성</p>'+icons(k.map(x=>[x]))+(r.n==='로제 파스타'?'<p>까르보나라에 토마토를 더해도 돼요</p>':r.n==='햄치즈토스트'?'<p>프라이팬 대신 오븐도 돼요</p>':r.n==='후르츠산도'?'<p>딸기 대신 다른 과일도 돼요</p>':r.n==='후르츠 팬케이크'?'<p>과일은 두 가지 이상이면 돼요</p>':'')}
+  body='<p>'+base+' 재료를 모두 모으고<br>아래 재료를 더 먹으면 완성</p>'+icons(k.map(x=>[x]))+(r.n==='크리스마스 롤케이크'?'<p>열매는 크리스마스 이브와<br>당일에 자주 나와요</p>':r.n==='로제 파스타'?'<p>까르보나라에 토마토를 더해도 돼요</p>':r.n==='햄치즈토스트'?'<p>프라이팬 대신 오븐도 돼요</p>':r.n==='후르츠산도'?'<p>딸기 대신 다른 과일도 돼요</p>':r.n==='후르츠 팬케이크'?'<p>과일은 두 가지 이상이면 돼요</p>':'')}
  else{const [why,...k]=r.why;body='<p>'+why+'</p>'+(k.length?icons(k.map(x=>[x])):'')}
  popup('<img class="big" src="'+r.src+'" alt=""><h3>'+r.n+'</h3><p class="made">(만든 횟수 : '+(saved.made[r.n]||0)+'번)</p>'+body+'<div class="row"><button type="button" id="infox">닫기</button></div>')}
 function charInfo(c){
