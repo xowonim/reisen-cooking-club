@@ -4,7 +4,7 @@ const O='#4a2e26';
 const disc=(x,y,r,c)=>{for(let j=-r;j<=r;j++){const w=Math.round(Math.sqrt(r*r-j*j+r*.8));R(c,x-w,y+j,w*2+1,1)}};
 const box=(x,y,w,h,c,o=O)=>{R(o,x+1,y,w-2,h);R(o,x,y+1,w,h-2);R(c,x+1,y+1,w-2,h-2)};
 const PARTS=['wall','floor','table','decor','curtain','cab'],PNAME={wall:'벽지',floor:'바닥재',table:'테이블',decor:'벽장식',curtain:'커튼',cab:'서랍'};
-const FOUR=['siryu','atsushi','mamoru','art','yuta'],THREE=['box','school','ramen','konbini'],SETS=['reisen',...FOUR,...THREE];
+const FOUR=['siryu','atsushi','mamoru','art','yuta'],THREE=['box','school','ramen','konbini','lab','studio'],SETS=['reisen',...FOUR,...THREE];
 const PRICE=100,TEN=1000,RATE4=.15,BACK={3:10,4:20};
 const stars=t=>FOUR.includes(t)?4:3;
 const deco={own:{},use:{}};
@@ -42,7 +42,7 @@ tasteDraw=put=>taste0((k,x,y,s)=>k==='table'&&using('table')!=='reisen'?tableNow
 const thumbs={};
 function thumb(t,p){const key=t+'.'+p;if(thumbs[key])return thumbs[key];
  g.save();const T=THEMES[t];let a;g.drawImage(wallOf(t),0,0);
- if(p==='wall')a=t==='art'?[0,0,60,60]:[84,4,60,60];
+ if(p==='wall')a=t==='art'||t==='lab'?[0,0,60,60]:[84,4,60,60];
  else if(p==='curtain'){window_(0);T.curtain(0);a=[8,12,76,62]}
  else if(p==='decor'){T.decor(0);a=t==='yuta'?[66,0,110,130]:[80,2,84,100]}
  else if(p==='cab'){T.cab(0);T.cab(56);a=[0,134,66,36]}

@@ -213,5 +213,52 @@ yuta:{name:'유타',
  cab(x){R('#fff',x,136,56,4);R(O,x,135,56,1);R('#ffc2d6',x,140,56,30);R(O,x,140,1,30);box(x+6,144,44,22,'#ffdbe7','#e86a92');spr(HEART,x+25,151,{h:'#ff4f7b'})},
  floor(x){for(let r=0;r<3;r++){const p=(x/20+r)%2;R(p?'#fff5f8':'#ffbdd2',x,GROUND+r*10,20,10);if(p)spr(HEART,x+7,GROUND+r*10+2,{h:'#ff9ab8'})}},
  table(){table('#fff','#ffb3cb','#f4e0e6',()=>{for(let i=0;i<9;i++)disc(90+i*8,167,4,'#fff');spr(HEART,110,154,{h:'#ff4f7b'},3)})}}};
+const flask=(x,y,c)=>{R(O,x+2,y,5,7);R('#eef8fb',x+3,y+1,3,6);for(let j=0;j<8;j++){const w=2+Math.round(j*.75);R(O,x+4-w-1,y+6+j,w*2+3,1);R(j>2?c:'#eef8fb',x+4-w,y+6+j,w*2+1,1)}R(O,x-3,y+14,15,1);R('#fff',x+2,y+10,1,2)};
+THEMES.lab={name:'과학실',
+ wall(){R('#dfe8e2',0,0,240,200);for(let x=0;x<240;x+=24)R('#d3dfd8',x,0,1,136);R('#b9ccc2',0,90,240,3);
+  for(const [a,b] of [[6,6],[216,84],[78,96],[166,6],[2,74]]){disc(a+6,b+6,2,'#a9c4b6');for(const [p,q] of [[0,2],[12,1],[7,13]]){disc(a+p,b+q,1,'#a9c4b6');for(let k=1;k<4;k++)R('#bcd2c6',Math.round(a+6+(p-6)*k/4),Math.round(b+6+(q-6)*k/4),1,1)}}},
+ curtain(x){R(O,x+11,19,70,4);R('#8a929c',x+12,20,68,2);for(const a of [13,66]){box(x+a,22,14,46,'#4a5058','#2a2e34');for(let i=3;i<12;i+=4)R('#3a3f46',x+a+i,24,2,42);R('#6a727c',x+a+1,23,1,43)}},
+ decor(x){
+  /* periodic table poster */
+  box(x+84,3,74,40,'#fffdf4');R('#e8505f',x+87,6,6,4);R('#a878d8',x+149,6,6,4);
+  const C=['#ffb0b8','#ffd98a','#bfe4a8','#a8d8f0','#d8c0f0'];
+  for(let j=0;j<5;j++)for(let i=0;i<11;i++){if(j<1&&i>0&&i<10)continue;if(j<3&&i>1&&i<7)continue;const c=C[i<2?0:i<7?1:i<9?2:i<10?3:4];R(c,x+88+i*6,11+j*6,5,5)}
+  for(let i=0;i<9;i++)R('#c9c0b0',x+96+i*6,38,4,2);
+  /* skeleton model on its stand */
+  R(O,x+120,46,3,8);R('#8a929c',x+121,46,1,8);
+  disc(x+121,57,8,O);disc(x+121,57,7,'#fffaf0');R(O,x+117,55,3,4);R(O,x+123,55,3,4);R(O,x+120,60,2,1);box(x+117,63,9,5,'#fffaf0');for(const a of [119,121,123])R(O,x+a,64,1,3);
+  R(O,x+120,68,3,27);R('#fffaf0',x+121,68,1,27);
+  for(let k=0;k<4;k++){const y=71+k*5,w=10-k;R(O,x+121-w,y-1,w*2+1,3);R('#fffaf0',x+122-w,y,w*2-1,1)}
+  for(const s of [-1,1]){for(let j=0;j<22;j++){const a=x+121+s*(12+(j>>3))-1;R(O,a,70+j,3,1);R('#fffaf0',a+1,70+j,1,1)}disc(x+121+s*14,93,2,O);disc(x+121+s*14,93,1,'#fffaf0')}
+  box(x+112,92,19,8,'#fffaf0');R(O,x+118,95,7,3);
+  /* shelves of glassware */
+  for(const a of [82,142]){R(O,x+a,72,20,4);R('#b98550',x+a+1,73,18,2)}flask(x+85,57,'#7fd0c4');flask(x+150,57,'#ff8fb0');R(O,x+95,62,6,11);R('#ffd34f',x+96,67,4,5);R('#eef8fb',x+96,63,4,4)},
+ cab(x){R('#4a4e56',x,136,56,4);R(O,x,135,56,1);R('#c99a6b',x,140,56,30);R(O,x,140,1,30);for(const [a,b] of [[4,143],[30,143],[4,156],[30,156]]){box(x+a,b,23,11,'#d8ae7e','#8a5e3a');R('#fffaf6',x+a+7,b+2,9,4);R('#6a4a30',x+a+9,b+8,5,1)}},
+ floor(x){const i=x/20;for(let r=0;r<3;r++){R((i+r)%2?'#9fb8aa':'#aac2b4',x,GROUND+r*10,20,10);for(const [a,b] of [[3,2],[11,6],[16,3],[7,8]])R((i+r+a)%3?'#87a295':'#c4d6cb',x+(a+i*3+r*5)%19,GROUND+r*10+b,1,1)}},
+ table(){for(const a of [89,148]){R(O,a-1,154,5,25);R('#9aa2ac',a,154,3,24)}R(O,92,168,56,3);R('#9aa2ac',92,169,56,1);box(84,145,72,10,'#32363e','#15171b');R('#565c66',86,146,68,2);
+  flask(92,131,'#a878d8');R(O,136,134,11,12);R('#eef8fb',137,135,9,10);R('#6ad08a',137,139,9,6);R('#8aa8b4',138,137,3,1);
+  box(112,138,15,8,'#cfe6f0');R(O,117,135,5,4);R('#fff0c0',119,134,1,2);disc(119,131,2,'#ff8a3d');R('#ffd34f',119,131,1,2);R(O,104,155,32,14);R('#fffdf4',105,156,30,12);for(let j=159;j<167;j+=3)R('#aaa49a',108,j,22,1)}};
+THEMES.studio={name:'연습실',
+ wall(){R('#e9e6e0',0,0,240,200);
+  /* perforated acoustic boards, like a school music room */
+  R('#f1e7d6',0,0,240,200);for(let y=7;y<134;y+=8)for(let x=5;x<240;x+=8){R('#c8b496',x,y,2,2);R('#fffaf0',x,y+2,2,1)}
+  for(let x=0;x<240;x+=48){R('#d8c7a8',x,0,1,136);R('#fffaf0',x+1,0,1,136)}
+  /* the barre along the wall */
+  R('#8a5e3a',0,88,240,4);R('#c99a6b',0,89,240,2);for(let x=22;x<240;x+=48)R('#8a929c',x,92,2,8)},
+ curtain(x){R(O,x+11,19,70,4);R('#c9d2d8',x+12,20,68,2);for(let j=22;j<38;j+=4){R('#f8f8f6',x+15,j,62,3);R('#c4c8cc',x+15,j+3,62,1)}R('#9aa2ac',x+73,22,1,26);disc(x+73,49,2,'#9aa2ac')},
+ decor(x){
+  /* clock */
+  disc(x+92,17,10,O);disc(x+92,17,9,'#fffdf8');R(O,x+92,11,1,7);R(O,x+92,17,5,1);
+  /* practice timetable on a whiteboard */
+  box(x+106,4,54,40,'#ffffff','#8a98a2');text('연습 일정',x+133,12,14,'#3a4a66',true);for(let j=0;j<3;j++){R('#c4c8cc',x+111,20+j*7,44,1);R(['#e8505f','#4a90d8','#5aa85a'][j],x+112,23+j*7,7,3);R('#6a727c',x+122,24+j*7,20-j*4,1)}R('#e8505f',x+118,42,8,2);R('#4a90d8',x+130,42,8,2);
+  /* a towel and a gym bag on the barre */
+  box(x+88,86,14,22,'#ff9db5');R('#fffaf6',x+89,100,12,2);R('#fffaf6',x+89,104,12,1);
+  R(O,x+133,83,1,7);R(O,x+147,83,1,7);R(O,x+133,83,15,1);box(x+127,89,28,17,'#4a5a8a');R('#fffaf6',x+129,95,24,2);box(x+136,99,10,5,'#3a4670')},
+ cab(x){R('#b8bec6',x,136,56,4);R(O,x,135,56,1);R('#dfe2e6',x,140,56,30);for(const a of [0,28]){R('#8a929c',x+a,140,1,30);R('#8a929c',x+a+9,144,10,1);R('#8a929c',x+a+9,147,10,1);R('#6a727c',x+a+21,154,2,6)}},
+ floor(x){const i=x/20;for(let r=0;r<3;r++){R((i+r)%2?'#e0b880':'#d6ac72',x,GROUND+r*10,20,10);R('#b88c54',x,GROUND+r*10+9,20,1)}R('#b88c54',x+(i*7)%20,GROUND,1,9);R('#b88c54',x+(i*11+5)%20,GROUND+10,1,9);R('#b88c54',x+(i*3+9)%20,GROUND+20,1,9);if(i%4===1)R('#6fd0b0',x+3,GROUND+13,11,2)},
+ table(){for(const a of [90,147]){R(O,a-1,154,5,25);R('#9aa2ac',a,154,3,24)}R(O,93,169,54,3);box(84,145,72,9,'#f4f4f0','#8a929c');
+  /* a speaker and water bottles */
+  box(90,128,24,18,'#3a3e48','#15171b');disc(97,137,5,'#15171b');disc(97,137,2,'#8a929c');disc(107,137,4,'#15171b');disc(107,137,1,'#8a929c');R('#6ad0ff',92,130,8,1);
+  for(const [a,c] of [[125,'#8fd4f8'],[136,'#ffb3cb']]){box(a,132,8,14,c);R('#fffaf6',a+2,129,4,3);R(O,a+2,128,4,1);R('#fffaf6',a+1,137,6,4)}}};
 THEMES.reisen=REISEN;
 })();
