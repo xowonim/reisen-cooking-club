@@ -275,8 +275,15 @@ function unsilence(){if(navigator.audioSession||!/iP(hone|ad|od)/.test(navigator
  if(mute||document.hidden)hush.pause();else if(hush.paused){const p=hush.play();if(p)p.catch(()=>{})}}
 function audio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();unsilence();if(!bgmLoading){bgmLoading=true;loadBgm()}}catch(e){}}
 addEventListener('pointerdown',audio);addEventListener('keydown',audio);document.addEventListener('visibilitychange',()=>{if(ac&&!document.hidden)ac.resume();if(ac)unsilence();music()});
+// joni is a New Year dish: often on January 1 and over the Seollal holiday, seldom otherwise
+const SEOLLAL=['2027-2-6','2027-2-7','2027-2-8','2027-2-9','2028-1-26','2028-1-27','2028-1-28','2029-2-12','2029-2-13','2029-2-14','2030-2-2','2030-2-3','2030-2-4','2030-2-5','2031-1-22','2031-1-23','2031-1-24'];
+const newYear=d=>d.getMonth()===0&&d.getDate()===1||SEOLLAL.includes(d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate());
+function pickMenu(d=new Date()){
+ const list=MENUS.filter(m=>m!==menu),w=m=>m.d==='ozoni'?(newYear(d)?6:.15):1;
+ let r=Math.random()*list.reduce((s,m)=>s+w(m),0);
+ return list.find(m=>(r-=w(m))<0)||list[0]}
 function intro(){
- audio();menu=rnd(MENUS.filter(m=>m!==menu));reset();state='intro';
+ audio();menu=pickMenu();reset();state='intro';
  $('intro').innerHTML='<strong>오늘의 요리~!</strong><img class="dish" src="'+A[menu.d]+'" alt=""><div>'+menu.n+'</div><ul>'+Object.entries(menu.need).map(([k,n])=>'<li><img src="'+A[k]+'" alt="">'+NAME[k]+'<br>x '+n+'</li>').join('')+'</ul>';
  $('act').textContent='달리기 시작';view();beep(659);beep(880,.15,.1)}
 function start(){audio();state='run';$('act').textContent='JUMP!';view()}
