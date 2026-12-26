@@ -1059,6 +1059,9 @@ const VISITORS={
  sanae:{hi:'우와~ 여기가<br>맛있는 거 판다는 곳인가요?',react:(n,e)=>n.endsWith(' 부침')?['happy','아츠시가 만든 거구나..!<br>맛있게 먹을게요!',30]:reisen(n,e)?['sad','앗.. 으앗..! ㅜㅜ',0]:sweet(n,e)?['happy','정말 맛있어요,<br>최고예요..!',30]:['ok','감사히 잘 먹을게요..!',10]},
  subaru:{hi:'뒤지고 싶냐? 안 치워?!',react:n=>n==='시류 표 쿠키'?['happy','⋯⋯.',30]:n==='모듬 스시'||n==='참치 초밥'?['ok','어, 참치다..',10]:['angry','너네 반은 깜지 100장이야!!',0]},
  hiro:{hi:'나도 하나<br>먹어 보고 싶은데~',react:(n,e)=>reisen(n,e)?['happy','집에 가져가서 먹을게~',30]:sweet(n,e)?['sad','이런 걸 만드는 거였구나..',0]:['ok','고마워~',10]}};
+// a classmate takes any version of the dish they asked for (the right kind, cooked properly, not fried into a jeon)
+function fills(o,n,e){if(n===o.n)return true;const m=MENUS.find(m=>m.n===o.n);if(!m||n.endsWith(' 부침')||reisen(n,e))return false;
+ return e.d?e.d===m.d:n.includes(o.n)||(m.d==='sushi'&&Object.values(SUSHI).some(v=>v[1]===n))}
 const face=o=>o.g?'g_'+o.g:'stu'+o.s;
 function coins(){$('coin').innerHTML='<img src="'+A.coin+'" alt="돈"><span>'+shop.money+'</span>'}
 let guest=null;
@@ -1086,7 +1089,7 @@ function dragDish(li,name){
 function serve(name){
  const e=shop.stock[name];if(!guest||guest.mode!=='wait'||!e||e.c<1)return;
  const dish=new Image();dish.src=e.src;e.c--;
- const o=shop.order,[mode,line,pay]=o.g?VISITORS[o.g].react(name,e):name===o.n?['happy','맛있다!',SPECIALS.includes(name)?20:10]:['angry','이게 뭐야!!',0];
+ const o=shop.order,[mode,line,pay]=o.g?VISITORS[o.g].react(name,e):fills(o,name,e)?['happy','맛있다!',SPECIALS.includes(name)?20:10]:['angry','이게 뭐야!!',0];
  shop.money+=pay;if(!e.c)delete shop.stock[name];
  shop.order=null;keepShop();
  guest={...guest,mode,t:0,dish};
