@@ -86,3 +86,56 @@ def tuna():
             for x in range(18):
                 if b[x,y][3]:side.putpixel((x,y+dy),C('8c1028'))
     side.alpha_composite(body);return outline(side)
+
+def tray():
+    im=Image.new('RGBA',(48,32))
+    l=Image.new('RGBA',(48,32));d=ImageDraw.Draw(l)
+    d.polygon([(5,13),(42,13),(46,27),(1,27)],fill=C('2a2228'));d.rectangle([1,28,46,29],fill=C('171216'))
+    d.line([(1,27),(46,27)],fill=C('e8c060'));d.line([(5,13),(42,13)],fill=C('a8843c'));d.line([(31,25),(40,25)],fill=C('4a3c46'))
+    im.alpha_composite(outline(l));return im
+def garnish(im):
+    l=Image.new('RGBA',(48,32));d=ImageDraw.Draw(l)
+    d.polygon([(38,26),(40,22),(43,23),(44,26)],fill=C('98d058'));d.point((41,23),fill=C('e0fcb8'))
+    d.polygon([(3,26),(5,22),(8,24),(10,23),(11,26)],fill=C('ffb0c0'));d.line([(5,24),(8,26)],fill=C('ffe0e6'))
+    im.alpha_composite(outline(l));return im
+def row(kind):
+    im=tray()
+    for i in range(5):
+        x=1+i*8;y=10
+        if kind=='shrimp':
+            t=Image.new('RGBA',(48,32));d=ImageDraw.Draw(t);d.polygon([(x+9,y+1),(x+10,y-2),(x+11,y),(x+13,y-2),(x+12,y+2)],fill=C('e0341c'));im.alpha_composite(outline(t))
+        p=piece(kind)
+        def put(pts,c):
+            for a,b in pts:
+                if p.getpixel((a,b))[3] and p.getpixel((a,b))!=K:p.putpixel((a,b),C(c))
+        if kind=='salmon':   # thin onion slivers draped over the fish
+            put([(5,5),(6,4),(7,4),(8,4),(9,3)],'fffaf0');put([(4,7),(5,6),(6,6),(7,7)],'ecdcf0')
+        if kind=='tuna':     # chopped green onion heaped in the middle
+            put([(5,5),(7,4),(6,6),(8,5)],'58b848');put([(6,4),(7,6),(5,6),(9,3)],'b8ec80')
+        if kind=='shrimp':   # seared mayo
+            put([(3,6),(4,5),(5,6),(6,5),(6,4),(7,3),(8,4),(9,3)],'fff0b4');put([(4,5),(8,4)],'d89030')
+        im.alpha_composite(p,(x,y))
+    return garnish(im)
+def egg():          # thick rolled omelette, layered
+    im=tray()
+    for x in(4,17,30):
+        l=Image.new('RGBA',(48,32));d=ImageDraw.Draw(l)
+        d.rounded_rectangle([x+1,19,x+11,24],2,fill=C('fffdf6'));d.line([(x+2,24),(x+10,24)],fill=C('ddd0bc'));im.alpha_composite(outline(l))
+        l=Image.new('RGBA',(48,32));d=ImageDraw.Draw(l)
+        d.polygon([(x,13),(x+3,10),(x+13,10),(x+10,13)],fill=C('ffe478'));d.rectangle([x,13,x+10,19],fill=C('ffcc30'))
+        d.polygon([(x+11,13),(x+13,11),(x+13,17),(x+11,19)],fill=C('e8a818'))
+        for yy in(15,17):d.line([(x+1,yy),(x+9,yy)],fill=C('ffe890'))
+        d.line([(x+4,11),(x+9,11)],fill=C('e8a030'))
+        d.rectangle([x+4,10,x+6,19],fill=C('1c3424'));d.line([(x+4,10),(x+4,19)],fill=C('2c5438'))
+        im.alpha_composite(outline(l))
+    return garnish(im)
+def futomaki():
+    im=tray()
+    for x,y in((3,11),(17,10),(31,11),(10,17),(24,17)):
+        l=Image.new('RGBA',(48,32));d=ImageDraw.Draw(l)
+        d.ellipse([x,y+2,x+12,y+11],fill=C('14261a'));d.ellipse([x,y,x+12,y+9],fill=C('2c4c34'))
+        d.ellipse([x+1,y+1,x+11,y+8],fill=C('fffdf6'))
+        d.rectangle([x+3,y+3,x+5,y+4],fill=C('ffcc30'));d.rectangle([x+6,y+2,x+8,y+4],fill=C('ff8848'))
+        d.rectangle([x+3,y+5,x+5,y+6],fill=C('50a848'));d.rectangle([x+6,y+5,x+7,y+6],fill=C('d42c44'));d.rectangle([x+8,y+5,x+9,y+6],fill=C('ffe020'))
+        im.alpha_composite(outline(l))
+    return im

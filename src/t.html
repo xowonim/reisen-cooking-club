@@ -34,6 +34,7 @@ button:focus-visible{outline:3px solid #4a7dff;outline-offset:2px}
 #intro li img{width:auto;height:38px;image-rendering:pixelated;display:block;margin:0 auto 3px}
 @media (max-width:360px){#intro{gap:0}#intro strong{font-size:16px;line-height:18px}#intro>div{font-size:14px;line-height:16px}#intro .dish{width:58px}#intro ul{gap:3px 1px;margin-top:2px}#intro li{font-size:13px;line-height:14px;letter-spacing:-1px}#intro li img{height:26px;margin-bottom:1px}}
 #intro small{font-size:13px}
+.over{color:#ff4f8b;font-weight:400}
 #intro:has(li:nth-child(6)){gap:2px}#intro:has(li:nth-child(6)) .dish{width:80px}#intro:has(li:nth-child(6)) ul{gap:4px 2px;margin-top:2px}#intro:has(li:nth-child(6)) li{line-height:17px}#intro:has(li:nth-child(6)) li img{height:30px;margin-bottom:1px}
 #open,#home{font-size:19px;padding:9px;background:var(--card)}
 #dex,#cast{position:fixed;inset:0;z-index:5;overflow-y:auto;background:var(--bg);padding-block:calc(10px + env(safe-area-inset-top,0px)) 16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -237,12 +238,13 @@ if(saved.made['오'+'조니']){saved.made['조니']=saved.made['오'+'조니'];d
 const TESTING=false;
 const open_=c=>TESTING||!c.need||c.have()>=c.need;
 let who=CHARS[0];try{who=CHARS.find(c=>c.id===localStorage.getItem('who2')&&open_(c))||who}catch(e){}
+const SUSHI={salmon:['sushi_salmon','연어 초밥'],tuna:['sushi_tuna','참치 초밥'],shrimp:['sushi_shrimp','새우 초밥'],egg:['sushi_egg','계란 초밥'],nori:['sushi_futo','후토마키']};
 const left=()=>Object.keys(menu.need).filter(k=>(got[k]||0)<menu.need[k]);
 const rnd=a=>a[Math.random()*a.length|0];
 function beep(f,d=.08,when=0){if(mute||!ac)return;const o=ac.createOscillator(),v=ac.createGain(),s=ac.currentTime+when;o.type='square';o.frequency.value=f;v.gain.setValueAtTime(.05,s);v.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(v).connect(ac.destination);o.start(s);o.stop(s+d)}
 function hud(){
  $('menu').textContent=menu.n;$('cookies').innerHTML=Array.from({length:LIMIT},(_,i)=>'<img src="'+A.cookie+'" alt=""'+(i<cookies?'':' class="gone"')+'>').join('');$('cookies').setAttribute('aria-label','쿠키 '+cookies+'개');$('weird').innerHTML=[...new Set(eaten)].map(k=>'<img src="'+A[k]+'" alt="'+NAME[k]+'" title="'+NAME[k]+'">').join('');
- $('slots').innerHTML=Object.entries(menu.need).map(([k,n])=>'<div class="slot'+((got[k]||0)>=n?' on':'')+'"><img src="'+A[k]+'" alt=""><div>'+NAME[k]+'</div><div>'+Math.min(got[k]||0,n)+'/'+n+'</div></div>').join('')}
+ $('slots').innerHTML=Object.entries(menu.need).map(([k,n])=>'<div class="slot'+((got[k]||0)>=n?' on':'')+'"><img src="'+A[k]+'" alt=""><div>'+NAME[k]+'</div><div>'+(menu.d==='sushi'&&(got[k]||0)>n?'<b class="over">'+got[k]+'</b>':Math.min(got[k]||0,n))+'/'+n+'</div></div>').join('')}
 function reset(){flip=null;talkFor=0;nextTaunt=3;nextGlint=2;nextAiri=4;LIMIT=who.max||who.life||5;got={};eaten=[];extras=[];art=null;poisoned=false;cookies=who.start||LIMIT;weird=0;nextCookie=6;junkWait=0;items=[];pops=[];t=0;y=0;vy=0;jumps=0;spawn=.3;goalX=null;hud()}
 function view(){document.body.classList.toggle('home',state==='title');document.body.classList.toggle('run',state==='run');const lobby=state==='title'||state==='intro';document.querySelector('h1').style.top=lobby?'80px':'';document.querySelector('h1').style.visibility=state==='title'?'':'hidden';document.querySelector('.card').style.visibility=lobby?'hidden':'';$('intro').hidden=state!=='intro';$('snd').hidden=$('menus').hidden=state!=='title';$('home').hidden=state!=='intro'&&state!=='end';$('msg').hidden=state!=='end';music()}
 // main screen music; 'playback' lets it sound with the iPhone silent switch on, so only the in-game button mutes
@@ -564,10 +566,12 @@ function treat0(){
   return{art:seaTop(rose?toss(menu.d,menu.d==='pasta'?'#ffd4c0':'#ff6a48'):img[menu.d],sea),name:'해물 '+(rose?'로제 파스타':menu.n)}}
  if((menu.d==='jjajang'||menu.d==='jjamppong')&&extras.includes('rice'))return{art:img[menu.d+'bap'],name:menu.d==='jjajang'?'짜장밥':'짬뽕밥'};
  if(menu.d==='friedrice'&&extras.includes('shrimp'))return{art:seaTop(img.friedrice,'shrimp'),name:'새우볶음밥'};
+ // sushi: whatever was piled up the most, at least two over the recipe, takes over the tray
+ if(menu.d==='sushi'){const o=Object.keys(SUSHI).map(k=>[k,(got[k]||0)-menu.need[k]]).sort((a,b)=>b[1]-a[1]);
+  if(o[0][1]>=2&&o[0][1]>o[1][1]){const [a,n]=SUSHI[o[0][0]];return{art:img[a],name:n}}
+  return{art:null,name:menu.n}}
  if(!ex.length)return{art:null,name:menu.n};
  const n=k=>ex.filter(x=>x===k).length,k=[...ex].reverse().sort((a,b)=>n(b)-n(a))[0];
- // nigiri is served as it is: nothing gets piled on top
- if(menu.d==='sushi')return{art:null,name:menu.n};
  const special=dressed(k);if(special)return special;
  if(menu.d==='pancake'&&extras.includes('whisk'))return{art:img.souffle,name:'수플레 팬케이크'};
  if(menu.d==='gingerbread'&&extras.includes('cutter'))return{art:img.siryu,name:'시류 표 쿠키'};
@@ -889,7 +893,7 @@ function update(dt){
   let others=pool.filter(x=>!fits(x)&&!TOOLS.includes(x)).concat(menu.d==='nabe'?['toad','toad','toad']:[]);
   if(nice.length&&Math.random()<(menu.d==='okono'?.25:.15))others=nice;
   let k=have<due&&missing.length&&Math.random()<.92?rnd(missing):null;
-  if(!k){if(t>=nextCookie){k='cookie';nextCookie=t+7}else if(junkWait<=0)k=rnd(others)}
+  if(!k){if(t>=nextCookie){k='cookie';nextCookie=t+7}else if(junkWait<=0)k=menu.d==='sushi'&&Math.random()<.5?rnd(Object.keys(SUSHI)):rnd(others)}
   if(menu.d==='roll'&&k&&k!=='cookie'&&!(k in menu.need)){const d=new Date(),xmas=d.getMonth()===11&&(d.getDate()===24||d.getDate()===25);if(Math.random()<(xmas?.15:.004))k='holly'}
   // after an odd item on the floor comes a clear slot, so it can always be jumped
   const odd=k&&k!=='cookie'&&!(k in menu.need)&&!fits(k)&&!spare(k);const lane=odd?oddLane():rnd(LV);junkWait=odd&&lane===LV[0]?1:junkWait-1;
