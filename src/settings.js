@@ -1,0 +1,52 @@
+// settings: music and sound effects on/off, and a backup code that carries the records to another phone
+(()=>{
+const KEYS=['record2','taste1','deco1','who2','mochi2'];
+const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const pipe=async(u,s)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(s)).arrayBuffer());
+async function pack(){const d={};for(const k of KEYS){const v=localStorage.getItem(k);if(v!==null)d[k]=v}
+ const u=new TextEncoder().encode(JSON.stringify(d));
+ return window.CompressionStream?'RSN1:'+b64(await pipe(u,new CompressionStream('gzip'))):'RSN0:'+b64(u)}
+// a code can come from anyone, and its names and pictures end up on the page: refuse anything that is not plain data
+const plain=v=>typeof v==='string'?(v.startsWith('data:')?/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(v):!/[<>"`]/.test(v)):
+ !v||typeof v!=='object'||Object.entries(v).every(([k,x])=>plain(k)&&plain(x));
+async function unpack(code){
+ const m=code.replace(/\s+/g,'').match(/^RSN([01]):([A-Za-z0-9+/=]+)$/);if(!m)throw 0;
+ let u=bytes(m[2]);if(m[1]==='1')u=await pipe(u,new DecompressionStream('gzip'));
+ const d=JSON.parse(new TextDecoder().decode(u)),out={};
+ for(const k of KEYS){const v=d[k];if(v===undefined)continue;if(typeof v!=='string')throw 0;
+  if(['record2','taste1','deco1'].includes(k)){const o=JSON.parse(v);if(!o||typeof o!=='object'||!plain(o))throw 0}else if(!/^[a-z0-9_-]*$/i.test(v))throw 0;
+  out[k]=v}
+ if(!out.record2&&!out.taste1&&!out.deco1)throw 0;
+ return out}
+function write(d){const old={};for(const k of KEYS)old[k]=localStorage.getItem(k);
+ const put=x=>{for(const k of KEYS)localStorage.removeItem(k);for(const k of KEYS)if(x[k]!=null)localStorage.setItem(k,x[k])};
+ try{put(d)}catch(e){put(old);throw e}}
+
+const close='<div class="row"><button type="button" id="infox">닫기</button></div>';
+let gone=0;
+function flash(text){let t=$('copied');if(!t){t=document.createElement('div');t.id='copied';t.setAttribute('role','status');document.body.appendChild(t)}
+ t.textContent=text;t.hidden=false;t.style.animation='none';void t.offsetWidth;t.style.animation='';clearTimeout(gone);gone=setTimeout(()=>t.hidden=true,1400)}
+function sounds(){if(ac)unsilence();music()}
+function open(){
+ // made ahead of the tap, since iPhone only lets a page copy while it is answering the tap itself
+ let code='';const made=pack().then(c=>code=c,()=>{});
+ const sw=(id,label,on)=>'<div class="set"><span>'+label+'</span><button type="button" id="'+id+'" class="'+(on?'main':'')+'" aria-pressed="'+on+'">'+(on?'ON':'OFF')+'</button></div>';
+ popup('<h3>설정</h3>'+sw('sbgm','배경음악',!bgmOff)+sw('ssfx','효과음',!mute)+'<div class="backup"><button type="button" id="scopy">백업 코드 복사</button><button type="button" id="spaste">백업 코드 붙여넣기</button></div>'+close);
+ const flip_=(id,on)=>{const b=$(id);b.className=on?'main':'';b.textContent=on?'ON':'OFF';b.setAttribute('aria-pressed',on)};
+ $('sbgm').onclick=()=>{bgmOff=!bgmOff;save('bgmoff',bgmOff?'1':'');flip_('sbgm',!bgmOff);audio();sounds()};
+ $('ssfx').onclick=()=>{mute=!mute;save('mute',mute?'1':'');flip_('ssfx',!mute);audio();sounds();beep(880)};
+ $('scopy').onclick=()=>{
+  const byHand=()=>{popup('<h3>백업 코드</h3><p>아래 코드를 전부 선택해서 복사해 주세요</p><textarea id="code" readonly></textarea>'+close);$('code').value=code;$('code').select()};
+  if(!code){made.then(()=>flash('잠시 뒤에 다시 눌러 주세요'));return}
+  navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(code).then(()=>flash('복사 완료~'),byHand):byHand()};
+ $('spaste').onclick=paste}
+function paste(){
+ popup('<h3>백업 코드 붙여넣기</h3><textarea id="code" placeholder="여기에 코드를 붙여넣어 주세요" aria-label="백업 코드"></textarea><p id="bad" hidden>코드가 올바르지 않아요</p><div class="row"><button type="button" id="load" class="main">불러오기</button><button type="button" id="infox">닫기</button></div>');
+ $('code').oninput=()=>$('bad').hidden=true;
+ $('load').onclick=async()=>{let d;try{d=await unpack($('code').value)}catch(e){$('bad').hidden=false;return}
+  popup('<h3>불러올까요?</h3><p>지금 기록은 지워지고<br>코드의 기록으로 바뀌어요</p><div class="row"><button type="button" id="yes" class="main">불러오기</button><button type="button" id="infox">취소</button></div>');
+  $('yes').onclick=()=>{try{write(d)}catch(e){flash('저장 공간이 부족해요');return}location.reload()}}}
+$('snd').onclick=open;
+})();

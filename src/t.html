@@ -23,7 +23,6 @@ button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 button:focus-visible{outline:3px solid #4a7dff;outline-offset:2px}
 #act{width:100%;font-size:23px;padding:14px;touch-action:none}
 #snd{position:absolute;top:10px;right:10px;width:40px;height:40px;display:grid;place-items:center;padding:0;background:var(--card);box-shadow:none}
-#snd .off,#snd.muted .on{display:none}#snd.muted .off{display:inline}
  [hidden]{display:none!important}
 #stage{position:relative}
 #intro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:4px;padding:4px;background:var(--card);border:3px solid var(--ink);border-radius:8px;text-align:center;overflow:auto}
@@ -178,6 +177,14 @@ body.run #act{padding-block:30px;font-size:26px}
 #info .odds h4 .s4{color:#d8861c}
 #info .odds h4 .s3{color:#8a7a74}
 #info .odds p{margin-top:12px;background:var(--bg);border-radius:6px;padding:8px 10px;font-size:13px;line-height:20px;text-align:left}
+#info h3+.set{margin-top:12px}
+#info .set{display:flex;align-items:center;justify-content:space-between;margin:10px 4px;font-size:17px}
+#info .set button{width:76px;padding:6px 0}
+#info .backup{display:flex;flex-direction:column;gap:10px;margin-top:14px;padding-top:14px;border-top:2px dashed #c9b4ac}
+#info textarea{box-sizing:border-box;width:100%;height:110px;margin-top:8px;padding:8px;font:16px/20px var(--font);color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:8px;resize:none;word-break:break-all;user-select:text;-webkit-user-select:text}
+#info #bad{color:#e83464}
+#copied{position:fixed;left:50%;top:45%;translate:-50% -50%;z-index:30;padding:10px 20px;font-size:18px;white-space:nowrap;color:var(--card);background:var(--ink);border-radius:8px;pointer-events:none;animation:copied 1.4s both}
+@keyframes copied{0%{opacity:0;transform:translateY(8px)}12%,75%{opacity:1;transform:translateY(0)}100%{opacity:0}}
 </style>
 <main>
 <h1>레이센의 두근두근 요리부 생활 ♡</h1>
@@ -185,7 +192,7 @@ body.run #act{padding-block:30px;font-size:26px}
 <div id="life"><span id="menu"></span><span id="cookies"></span><span id="weird"></span></div>
 <div id="slots"></div>
 </div>
-<div id="stage"><canvas id="c" width="240" height="200" aria-label="게임 화면"></canvas><div id="talk" role="status" hidden></div><div id="intro" hidden></div><div id="coin" hidden></div><button id="mart" type="button" hidden><svg width="26" height="22" viewBox="0 0 13 11" shape-rendering="crispEdges" aria-hidden="true"><path fill="#4a2e26" d="M1 0h11v1h1v4h-1v6H1V5H0V1h1z"/><path fill="#ff7f9f" d="M1 1h2v3H1zM5 1h3v3H5zM10 1h2v3h-2z"/><path fill="#fffaf6" d="M3 1h2v3H3zM8 1h2v3H8z"/><path fill="#a9e3cf" d="M2 5h9v5H2z"/><path fill="#4a2e26" d="M5 6h3v4H5z"/></svg>매점</button><div id="gres" hidden></div><div id="order" role="status" hidden></div><button id="snd" type="button" aria-label="소리 끄기"><svg viewBox="0 0 12 12" width="24" height="24" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M1 4h2v4H1zM3 3h1v6H3zM4 2h1v8H4zM5 1h1v10H5z"/><path class="on" d="M7 4h1v4H7zM9 2h1v8H9z"/><path class="off" d="M7 4h1v1H7zM8 5h1v1H8zM9 6h1v1H9zM10 7h1v1h-1zM10 4h1v1h-1zM9 5h1v1H9zM8 6h1v1H8zM7 7h1v1H7z"/></svg></button></div>
+<div id="stage"><canvas id="c" width="240" height="200" aria-label="게임 화면"></canvas><div id="talk" role="status" hidden></div><div id="intro" hidden></div><div id="coin" hidden></div><button id="mart" type="button" hidden><svg width="26" height="22" viewBox="0 0 13 11" shape-rendering="crispEdges" aria-hidden="true"><path fill="#4a2e26" d="M1 0h11v1h1v4h-1v6H1V5H0V1h1z"/><path fill="#ff7f9f" d="M1 1h2v3H1zM5 1h3v3H5zM10 1h2v3h-2z"/><path fill="#fffaf6" d="M3 1h2v3H3zM8 1h2v3H8z"/><path fill="#a9e3cf" d="M2 5h9v5H2z"/><path fill="#4a2e26" d="M5 6h3v4H5z"/></svg>매점</button><div id="gres" hidden></div><div id="order" role="status" hidden></div><button id="snd" type="button" aria-label="설정"><svg viewBox="0 0 10 10" width="22" height="22" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M4 0h1v1h-1zM5 0h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM7 1h1v1h-1zM8 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1z"/></svg></button></div>
 <p id="msg"></p>
 <button id="act" type="button">시작</button>
 <div id="menus"><button id="who" type="button">캐릭터</button><button id="open" type="button">요리 도감</button></div>
@@ -278,7 +285,7 @@ const $=id=>document.getElementById(id),g=$('c').getContext('2d');g.imageSmoothi
 let LIMIT=5;const RUN=45,GROUND=170,LV=[158,110,62],SPEED=96,EVERY=.54;
 // odd items mostly come along the floor and middle, where they actually get in the way
 const oddLane=()=>{const r=Math.random();return LV[r<.55?0:r<.85?1:2]};
-let extras,art,poisoned,fail,eaten,state='title',menu=MENUS[0],got,cookies,weird,nextCookie,junkWait=0,items,t,y,vy,jumps,spawn,goalX,scroll=0,pops,good,dishName,last,clock=0,ac,mute=false;
+let extras,art,poisoned,fail,eaten,state='title',menu=MENUS[0],got,cookies,weird,nextCookie,junkWait=0,items,t,y,vy,jumps,spawn,goalX,scroll=0,pops,good,dishName,last,clock=0,ac,mute=false,bgmOff=false;
 // playable characters; each one has its own run0-3, jump0-1 and hula0-3 sprites under its prefix
 const CHARS=[
  {id:'reisen',n:'레이센',pre:'',full:'이토 레이센',tag:'1-B / FIEND',about:'아이돌 그룹 FIEND의 멤버!<br>그리고.. 1학년 대표 사고뭉치인데다가<br>요리부의 감초이다.',get:'기본 지급',say:'어허이~'},
@@ -320,7 +327,7 @@ const TRACKS={title:'bgm-main.m4a',intro:'bgm-recipe.m4a',run:'bgm-game.m4a'},bg
 try{navigator.audioSession.type='playback'}catch(e){}
 let jingleSrc=null;
 function jingle(k){if(mute||!ac||!bgmBuf[k])return false;const g=ac.createGain();g.gain.value=.5;g.connect(ac.destination);jingleSrc=ac.createBufferSource();jingleSrc.buffer=bgmBuf[k];jingleSrc.connect(g);jingleSrc.start();return true}
-function music(){if(jingleSrc&&(mute||state!=='end')){jingleSrc.stop();jingleSrc=null}const tr=['taste','store','deco'].includes(state)?'title':state,want=!mute&&!document.hidden&&bgmBuf[tr]?tr:'';
+function music(){if(jingleSrc&&(mute||state!=='end')){jingleSrc.stop();jingleSrc=null}const tr=['taste','store','deco'].includes(state)?'title':state,want=!bgmOff&&!document.hidden&&bgmBuf[tr]?tr:'';
  if(want===bgmNow)return;
  if(bgmSrc){bgmSrc.stop();bgmSrc=null}
  bgmNow=want;if(!want)return;
@@ -331,7 +338,7 @@ function unsilence(){if(navigator.audioSession||!/iP(hone|ad|od)/.test(navigator
  if(!hush){const n=800,b=new Uint8Array(44+n),v=new DataView(b.buffer),w=(o,t)=>[...t].forEach((c,i)=>b[o+i]=c.charCodeAt(0));
   w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);b.fill(128,44);
   hush=new Audio('data:audio/wav;base64,'+btoa(String.fromCharCode(...b)));hush.loop=true}
- if(mute||document.hidden)hush.pause();else if(hush.paused){const p=hush.play();if(p)p.catch(()=>{})}}
+ if(mute&&bgmOff||document.hidden)hush.pause();else if(hush.paused){const p=hush.play();if(p)p.catch(()=>{})}}
 function audio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();unsilence();if(!bgmLoading){bgmLoading=true;loadBgm()}}catch(e){}}
 addEventListener('pointerdown',audio);addEventListener('keydown',audio);document.addEventListener('visibilitychange',()=>{if(ac&&!document.hidden)ac.resume();if(ac)unsilence();music()});
 // joni is a New Year dish: often on January 1 and over the Seollal holiday, seldom otherwise
@@ -1216,9 +1223,8 @@ function tasteDraw(put){
  if(guest&&guest.mode!=='come'&&guest.mode!=='wait'&&guest.x>=250)nextOrder()}
 $('tbtn').onclick=openTaste;
 $('home').onclick=()=>{reset();state='title';art=null;$('act').textContent='시작';view()};
-$('snd').onclick=()=>{mute=!mute;$('snd').classList.toggle('muted',mute);try{localStorage.setItem('mute',mute?'1':'')}catch(e){}if(ac)unsilence();music();$('snd').setAttribute('aria-label',mute?'소리 켜기':'소리 끄기');if(!mute){audio();beep(880)}};
-try{mute=!!localStorage.getItem('mute')}catch(e){}
-$('snd').classList.toggle('muted',mute);$('snd').setAttribute('aria-label',mute?'소리 켜기':'소리 끄기');
+// the old single sound button muted both, so a phone that had it off stays quiet
+try{mute=!!localStorage.getItem('mute');const m=localStorage.getItem('bgmoff');bgmOff=m===null?mute:!!m}catch(e){}
 /*SHOP*/
 reset();view();
 requestAnimationFrame(frame);
