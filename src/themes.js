@@ -36,6 +36,26 @@ const face=(x,y,kind)=>{const C={cat:['#ffc978','#ff9ec0'],bunny:['#ffffff','#ff
  R(O,x+4,y+9,2,2);R(O,x+11,y+9,2,2);R('#fff',x+4,y+9,1,1);R('#fff',x+11,y+9,1,1);R(O,x+7,y+12,3,1);R(O,x+8,y+13,1,1);R('#ff9ec0',x+2,y+12,2,1);R('#ff9ec0',x+13,y+12,2,1)};
 
 window.THEMES={
+box:{name:'골판지',
+ wall(){R('#c9a26c',0,0,240,200);for(let x=0;x<240;x+=6)R('#bd955f',x,0,2,140);for(const y of [47,96]){R('#a57e4c',0,y,240,1);R('#dcb985',0,y+1,240,1)}
+  const tape=(x,y,w,h)=>{R('#ead9a8',x,y,w,h);for(let j=0;j<h;j+=2){R('#c9a26c',x,y+j,1,1);R('#c9a26c',x+w-1,y+j+1,1,1)}};tape(2,4,22,7);tape(212,86,26,7);tape(76,92,8,20);tape(166,2,9,22);
+  for(const [x,y] of [[6,88],[216,6]]){R('#7a5a34',x+5,y,2,12);R('#7a5a34',x+14,y,2,12);for(const a of [5,14]){R('#7a5a34',x+a-2,y+2,6,1);R('#7a5a34',x+a-1,y+1,4,1)}}},
+ curtain(x){R('#7a5a34',x+13,21,66,2);
+  /* left: an old newspaper, right: a towel that is too short */
+  box(x+14,22,15,42,'#e8e4da','#8a857a');for(let j=27;j<60;j+=4)R('#aaa49a',x+17,j,9,1);R('#6a655c',x+17,24,8,2);
+  box(x+63,22,16,27,'#9fc7c0','#5f8a84');R('#fff',x+64,40,14,2);R('#fff',x+64,44,14,1);for(let a=65;a<78;a+=3)R('#5f8a84',x+a,49,1,3);
+  for(const a of [17,27,66,75]){R(O,x+a,19,3,6);R('#d9a35a',x+a+1,20,1,4)}},
+ decor(x){
+  /* a crayon drawing, hung crooked */
+  g.save();g.translate(x+108,44);g.rotate(-.1);box(-22,-20,44,36,'#fffdf4');disc(10,-9,4,'#ffb028');for(const [a,b] of [[-6,0],[6,0],[0,-6],[0,6]])R('#ffb028',10+a,-9+b,2,1);
+  R('#e85a4a',-15,-1,14,1);for(let k=0;k<7;k++){R('#e85a4a',-15+k,-1-k,1,1);R('#e85a4a',-2-k,-1-k,1,1)}R('#4a7ad8',-14,0,1,10);R('#4a7ad8',-3,0,1,10);R('#4a7ad8',-14,10,12,1);R('#5aa85a',-20,12,40,1);R('#ead9a8',-7,-24,14,7);g.restore();
+  /* sign */
+  g.save();g.translate(x+132,76);g.rotate(.08);box(-22,-9,44,18,'#dcb985','#7a5a34');text('요리부',0,1,11,'#4a2e26');g.restore();
+  /* a clock that lost a hand */
+  disc(x+146,22,11,O);disc(x+146,22,10,'#eee8da');R(O,x+146,15,1,8);R('#9a9488',x+139,22,1,1);R('#9a9488',x+153,22,1,1);R('#9a9488',x+146,30,1,1);R('#8a857a',x+141,16,1,4);R('#8a857a',x+142,20,3,1)},
+ cab(x){R('#dcb985',x,136,56,4);R(O,x,135,56,1);R('#b08850',x,140,56,30);R(O,x,140,1,30);R('#8c6a3a',x+28,140,1,30);R('#ead9a8',x+10,140,8,12);R('#ead9a8',x+38,150,14,5);box(x+4,150,20,7,'#7a5a34','#5f4526')},
+ floor(x){R('#d8d3c6',x,GROUND,20,30);R('#b6b0a2',x+19,GROUND,1,30);for(let j=4;j<28;j+=5)R('#aaa496',x+3,GROUND+j,12+(j%3),1);if((x/20)%3===0)R('#6a655c',x+3,GROUND+2,10,3)},
+ table(){box(90,152,28,27,'#c9a26c');box(122,152,28,27,'#bd955f');for(const a of [101,133])R('#ead9a8',a,153,6,9);box(84,145,72,9,'#dcb985');for(let i=88;i<152;i+=5)R('#bd955f',i,149,2,2);text('취급주의',104,171,8,'#a8322a')}},
 siryu:{name:'시류',
  wall(){R('#e6dafa',0,0,240,200);
   // tiny outline-free faces, well spaced
