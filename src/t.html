@@ -531,34 +531,43 @@ function buchim(odd,burnt){
    for(let j=0;j<12;j++){q.fillStyle=j%3?'#ffd878':'#b8681c';q.fillRect(1+R(w+1),1+R(h+1),1+(j%4===0),1)}
    x.drawImage(p,a-2,b-2)})}
  return c}
-// any other result (special dish, Reisen dish, added toppings) is pressed flat and fried as it looks
+// the dish torn into bits, stirred into batter and fried: no plate art or outlines survive, only its ingredients
 function jeonOf(src,burnt){
  const mk=()=>{const c=document.createElement('canvas');c.width=48;c.height=32;return c},c=mk(),x=c.getContext('2d');
- const oval=(col,cx,cy,rx,ry)=>{x.fillStyle=col;for(let j=Math.ceil(cy-ry);j<=cy+ry;j++){const w=rx*Math.sqrt(Math.max(0,1-((j-cy)/ry)**2)),l=Math.round(cx-w);x.fillRect(l,j,Math.round(cx+w)-l+1,1)}};
- oval('#4a2e26',23.5,19.5,23.5,11.5);oval('#fffaf4',23.5,19.5,22.5,10.5);oval('#e4d8d0',23.5,20.5,18.5,7.5);
- oval('#4a2e26',23.5,16,21.5,11.5);oval('#a2561a',23.5,16,20.5,10.5);oval('#eab45a',23.5,16,19,9);
- // lift the food off its plate or bowl
- const s=mk(),g=s.getContext('2d');g.drawImage(src,0,0,48,32);const d=g.getImageData(0,0,48,32),p=d.data;
- const skip=['255,255,255','225,232,245','215,228,248','100,170,130','72,134,100','176,224,196'];
- const rim={tendon:19,ocha:20,nabe:19,ramen:19,tteok:24,tteokguk:22,ozoni:22}[menu.d]||28,food=new Uint8Array(1536);
- for(let j=0;j<rim;j++)for(let i=0;i<48;i++){const n=j*48+i,q=p[n*4]+','+p[n*4+1]+','+p[n*4+2];if(p[n*4+3]&&q!=='74,46,38'&&!skip.includes(q))food[n]=1}
- let l=47,r=0,a=31,b=0;
- for(let n=0;n<1536;n++){const i=n%48,j=n/48|0,near=[n-1,n+1,n-48,n+48].some(m=>food[m]);
-  if(food[n]){l=Math.min(l,i);r=Math.max(r,i);a=Math.min(a,j);b=Math.max(b,j)}
-  else if(!(p[n*4+3]&&near&&j<rim))p[n*4+3]=0}
- g.putImageData(d,0,0);
- if(r>=l){const f=mk(),h=f.getContext('2d');h.imageSmoothingEnabled=false;
-  h.drawImage(s,l,a,r-l+1,b-a+1,6,8,36,17);
-  h.globalCompositeOperation='source-atop';h.fillStyle=burnt?'rgba(80,32,8,.34)':'rgba(226,140,30,.22)';h.fillRect(0,0,48,32);
-  // keep it inside the batter
-  h.globalCompositeOperation='destination-in';h.fillStyle='#000';h.beginPath();h.ellipse(24,16.5,19,9,0,0,7);h.fill();x.drawImage(f,0,0)}
- let n=menu.d.length*31+r;const R=m=>(n=(n*73+41)%9973)%m;
- for(let k=0;k<22;k++){const t=R(628)/100,q=k<14?1:.6;x.fillStyle=k%3?'#b8701f':'#ffd878';x.fillRect(Math.round(23.5+18*q*Math.cos(t)),Math.round(16+8*q*Math.sin(t)),2,1)}
- return c}
+ const s=mk(),g=s.getContext('2d');g.drawImage(src,0,0,48,32);const p=g.getImageData(0,0,48,32).data;
+ const skip=['74,46,38','255,255,255','225,232,245','215,228,248','100,170,130','72,134,100','176,224,196'];
+ const rim={tendon:19,ocha:20,nabe:19,ramen:19,tteok:24,tteokguk:22,ozoni:22}[menu.d]||27,food=[];
+ for(let j=0;j<rim;j++)for(let i=0;i<48;i++){const n=(j*48+i)*4,q=p[n]+','+p[n+1]+','+p[n+2];if(p[n+3]&&!skip.includes(q))food.push([i,j,p[n],p[n+1],p[n+2]])}
+ let seed=menu.d.length*131+food.length;const R=()=>(seed=(seed*73+41)%9973)/9973;
+ const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t)),css=a=>'rgb('+a.join()+')',put=(i,j,col)=>{x.fillStyle=col;x.fillRect(i,j,1,1)};
+ const avg=[0,1,2].map(k=>food.reduce((n,f)=>n+f[k+2],0)/Math.max(1,food.length));
+ const batter=mix(mix([240,184,84],avg,.3),[60,26,8],burnt?.4:0);
+ // a ragged round of batter
+ const wob=Array.from({length:24},()=>.9+R()*.16),inside=(i,j)=>{const dx=(i-23.5)/22,dy=(j-17)/12,a=(Math.atan2(dy,dx)/(2*Math.PI)+1)%1*24,k=a|0,f=a-k;return Math.hypot(dx,dy)<=wob[k%24]*(1-f)+wob[(k+1)%24]*f};
+ const cells=[];for(let j=0;j<32;j++)for(let i=0;i<48;i++)if(inside(i,j))cells.push([i,j]);
+ for(const [i,j] of cells){put(i,j+2,'#4a2e26');put(i,j+1,'#8a4a12')}
+ for(const [i,j] of cells)put(i,j,css(mix(batter,R()<.5?[255,226,140]:[200,124,40],R()*.35)));
+ // bits of the dish, picked as different from each other as possible so every ingredient shows
+ const dist=(a,b)=>Math.hypot((a[0]-b[0])*3,(a[1]-b[1])*3,a[2]-b[2],a[3]-b[3],a[4]-b[4]),picks=food.length?[food[food.length>>1]]:[];
+ while(picks.length<Math.min(17,food.length)){let best=null,bd=-1;for(let t=0;t<70;t++){const f=food[R()*food.length|0],d=Math.min(...picks.map(q=>dist(f,q)));if(d>bd){bd=d;best=f}}picks.push(best)}
+ const lookup=new Map(food.map(f=>[f[0]+','+f[1],f]));
+ picks.forEach((f,n)=>{const a=n*2.4+R(),r=Math.sqrt((n+.6)/picks.length),cx=Math.round(23.5+17*r*Math.cos(a)),cy=Math.round(16.5+8*r*Math.sin(a)),rx=2+(R()*2|0),ry=1+(R()*2|0),flip=R()<.5?-1:1;
+  for(let j=-ry-1;j<=ry+1;j++)for(let i=-rx-1;i<=rx+1;i++){const e=(i/(rx+.5))**2+(j/(ry+.5))**2;if(e>1.55||!inside(cx+i,cy+j))continue;
+   if(e>1){if(R()<.6)put(cx+i,cy+j,'rgba(122,62,12,.55)');continue}
+   const q=lookup.get((f[0]+i*flip)+','+(f[1]+j))||f;put(cx+i,cy+j,css(mix(mix([q[2],q[3],q[4]],[232,148,36],.2),[50,20,6],burnt?.3:0)))}});
+ // batter creeping over the bits, browned patches and crisp bubbles
+ const blot=(n,w,col)=>{for(let k=0;k<n;k++){const [i,j]=cells[R()*cells.length|0];for(let a=0;a<w;a++)if(inside(i+a,j))put(i+a,j,col)}};
+ blot(26,2,'rgba('+batter.join()+',.75)');
+ for(let k=0;k<6;k++){const [cx,cy]=cells[R()*cells.length|0];for(let j=-1;j<=1;j++)for(let i=-3;i<=3;i++)if((i/3)**2+(j/1.4)**2<=1&&inside(cx+i,cy+j)&&R()<.85)put(cx+i,cy+j,burnt?'rgba(30,12,4,.55)':'rgba(150,70,8,.42)')}
+ for(const [i,j] of cells)if(!inside(i-1,j)||!inside(i+1,j)||!inside(i,j-1)||!inside(i,j+1))put(i,j,R()<.6?'#a2561a':R()<.5?'#7a3a10':'#d8902c');
+ blot(12,1,burnt?'#b8844c':'#ffe9a0');blot(5,2,'rgba(255,255,255,.6)');
+ // still on its plate
+ const out=mk(),o=out.getContext('2d');const ov=(col,rx,ry,cy)=>{o.fillStyle=col;for(let j=Math.ceil(cy-ry);j<=cy+ry;j++){const w=rx*Math.sqrt(Math.max(0,1-((j-cy)/ry)**2)),l=Math.round(23.5-w);o.fillRect(l,j,Math.round(23.5+w)-l+1,1)}};
+ ov('#4a2e26',23.5,10,21.5);ov('#fffaf4',22.5,9,21.5);ov('#e4d8d0',19,6.5,22);o.drawImage(c,0,-1);return out}
 function flipStart(){
  flip=null;if(who.id!=='atsushi'||art==='tower')return;
- const shown=good?art:fail.art||fail.dish,plain=!shown||$('msg').textContent===menu.n;
- flip={at:performance.now(),img:plain?buchim([...new Set(eaten)],!good):jeonOf(typeof shown==='string'?img[shown]:shown,!good),name:$('msg').textContent+' 부침',step:0}}
+ const shown=(good?art:fail.art||fail.dish)||menu.d;
+ flip={at:performance.now(),img:jeonOf(typeof shown==='string'?img[shown]:shown,!good),name:$('msg').textContent+' 부침',step:0}}
 function flipDraw(put){
  const s=(performance.now()-flip.at)/1000,a=good?art:fail.art,p=Math.max(0,Math.min(1,(s-1)/1.2));
  const before=a?(typeof a==='string'?img[a]:a):img[good?menu.d:fail.dish];
