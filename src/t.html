@@ -272,6 +272,33 @@ function tag(k){
  if(k in POWDER||k in LIQUID)return NAME[k]+' 범벅';
  if(k in PIECE)return NAME[k];
  return {sock:'양말 우린',slipper:'슬리퍼 우린',soap:'비누 거품',bone:'생선뼈'}[k]||NAME[k]+' 때문에 탄';}
+// little recognisable pieces of each ingredient, set on the food
+const BIT={
+ cube:['.ooooo.','owwaaao','oaaaabo','oaaabbo','obbbbbo','.ooooo.'],
+ round:['.ooooo.','oaaaaao','oawbwao','oabwbao','oaaaaao','.ooooo.'],
+ ring:['.ooooo.','oaaaaao','oaoooao','oao.oao','obbbbbo','.ooooo.'],
+ leaf:['....ooo.','..ooaabo','.oaaawao','oaaawaao','obawaao.','owbbao..','oooooo..'],
+ berry:['..ogo..','.ogggo.','oaaaaao','oawaaao','.oaaao.','..obo..','...o...'],
+ ball:['.ooo...','oawao..','oaabooo','obbboao','.ooooao','....oo.'],
+ cap:['..oooo..','.oaaaao.','oawaawao','obbbbbbo','.oowwoo.','..owwo..','..oooo..'],
+ wedge:['...oo..','..owao.','.owaaao','owaabao','obbbbbo','.ooooo.'],
+ strip:['ooooooo.','oaabaaao','obaaabao','.ooooooo'],
+ curl:['.oooooo.','oaaoaaao','oaobbbao','obaoooao','.obaaao.','..ooooo.'],
+ egg:['..oooo..','.owwwwo.','owwaawwo','owaaaawo','owwbbwwo','.owwwwo.','..oooo..']};
+const FOOD={carrot:['round','#f58c32','#d86c18','#ffc080'],ham:['wedge','#f08a94','#d0606e','#ffc4c8'],meat:['cube','#a8463c','#762a24','#e08a7c'],tofu:['cube','#fffdf4','#e2d8bc','#ffffff'],potato:['cube','#eec477','#c8964c','#ffe6b0'],cheese:['cube','#ffd23c','#e8a418','#fff29a'],bread:['cube','#eab86c','#b87830','#ffeac2'],
+ onion:['ring','#f0c4e0','#c07ab0','#ffffff'],leek:['ring','#8ccc58','#4c9030','#e4f6b8'],chili:['ring','#e8343c','#b01c24','#ff9490'],danmuji:['round','#ffd23c','#e0a818','#fff29a'],tomato:['wedge','#e8403a','#b82428','#ffa098'],lemon:['round','#ffe050','#d8b020','#fff8c0'],
+ basil:['leaf','#5caa48','#38762e','#a8dc80'],perilla:['leaf','#4c9c40','#2e6a2c','#9cd07c'],spinach:['leaf','#3c8c38','#245c28','#7cc060'],lettuce:['leaf','#8ccc50','#5a9c34','#d4f0a0'],cabbage:['leaf','#c4e48c','#94bc5c','#f2fcd8'],rosemary:['leaf','#4c7c40','#2e5630','#8cb878'],
+ berry:['berry','#e8323e','#a81c2c','#ffa8a0'],muscat:['ball','#b4dc48','#80a828','#eefcb8'],blueberry:['ball','#48539c','#2c2c70','#a8bcf0'],garlic:['wedge','#fff2cc','#d8b878','#ffffff'],ginger:['cube','#e0b868','#b08840','#fff0b8'],mush:['cap','#94603a','#6a3c22','#f6e6c4'],toad:['cap','#e8343c','#b01c24','#ffffff'],
+ nori:['strip','#2c4c38','#162c20','#5c8c68'],noodle:['curl','#ffd458','#dca42c','#fff0a0'],ramenmen:['curl','#f4c850','#c89430','#fff0a0'],bonito:['strip','#e89c80','#bc6c54','#ffd8c0'],fishcake:['wedge','#e2aa64','#a86c40','#f8d8a0'],ricecake:['strip','#fffaf0','#e0d0b0','#ffffff'],egg:['egg','#ffc428','#f09c18','#ffffff'],rice:['round','#ffffff','#dcdce4','#ffffff'],ice:['cube','#c4e8fc','#8cc4e8','#ffffff'],salmon:['cube','#ff8a5a','#e05c34','#ffd8c0'],wasabi:['ball','#8cc850','#5c9830','#d0f0a0'],shrimp:['curl','#ff8a64','#d83c24','#ffd2bf']};
+function bits(x,k,food){
+ const [shape,a,b,w]=FOOD[k],art=BIT[shape],pal={o:'#4a2e26',a,b,w,g:'#4c9c40'};
+ const xs=food.map(f=>f[0]),ys=food.map(f=>f[1]),l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...ys),btm=Math.max(...ys),cx=(l+r)/2,h=btm-t,s=Math.min(1,(r-l)/30);
+ // egg: one big sunny-side up laid over the top
+ if(k==='egg'){const E=['.......oooooo.......','....ooowwwwwwooo....','..oowwwwoooowwwwoo..','.owwwwooyyyyoowwwwo.','owwwwoyywwyyyyowwwwo','owwwwoyyyyyyyyowwwwo','owwwwwooyyyyoowwwwdo','.oddwwwwoooowwwwddo.','..ooddwwwwwwwwddoo..','....ooooddddoooo....','........oooo........'],
+   P={o:'#4a2e26',w:'#ffffff',d:'#e6e0d4',y:'#ffb81c'},px=Math.round(cx-10),py=Math.round(t+h*.42-5.5);
+  E.forEach((row,j)=>[...row].forEach((ch,i)=>{if(ch!=='.'){x.fillStyle=ch==='y'&&j===4&&(i===10||i===11)?'#fff0a8':P[ch]||P.y;x.fillRect(px+i,py+j,1,1)}}));return}
+ [[-9,.42,0],[7,.3,1],[-1,.68,0]].forEach(([dx,fy,flip])=>{const px=Math.round(cx+dx*s-art[0].length/2),py=Math.round(t+h*fy-art.length/2);
+  art.forEach((row,j)=>[...row].forEach((ch,i)=>{if(ch!=='.'){x.fillStyle=pal[ch];x.fillRect(px+(flip?row.length-1-i:i),py+j,1,1)}}))})}
 function cook(dish,k,base){
  const c=document.createElement('canvas');c.width=48;c.height=32;const x=c.getContext('2d');x.drawImage(base||img[dish],0,0);
  const d=x.getImageData(0,0,48,32).data,food=[];
@@ -292,6 +319,7 @@ function cook(dish,k,base){
   else{for(let j=b-5;j<=b+2;j++)for(let i=Math.round(cx-rx);i<=cx+rx;i++)if(((i-cx)/rx)**2+((j-(b-1.5))/4)**2<=1&&!has.has(i+','+j)&&x.getImageData(i,j,1,1).data[3]){x.globalAlpha=.85;free(c,i,j);x.globalAlpha=1}
   for(const [i,j] of food){x.globalAlpha=j>b-5?.75:.35;on(i,j,c)}x.globalAlpha=1;
   for(const [i,j,w] of [[cx-rx+3,b-1,3],[cx+rx-7,b,2],[cx-4,top+3,2],[cx+3,top+6,1]])free('#fffbe0',Math.round(i),Math.round(j),w,1)}}
+ else if(k in FOOD)bits(x,k,food);
  else if(k in PIECE){const [a,b]=PIECE[k];for(let t=0;t<9;t++){const [i,j]=food[r()*food.length|0];
    free('#4a2e26',i-1,j,4,2);free(a,i,j-1,2,3);free(b,i,j,1,1)}}
  else if(k==='soap'){for(let t=0;t<9;t++){const [i,j]=food[r()*food.length|0];free('#9fd8e8',i-1,j-1,3,3);free('#effcff',i,j,1,1)}}
