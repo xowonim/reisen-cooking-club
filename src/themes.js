@@ -30,6 +30,8 @@ const tc=new Map();const text=(s,x,y,px,c,base)=>{const key=s+px+c+(base?'b':'')
  if(!m){m=document.createElement('canvas');const f=px+'px '+getComputedStyle(base?document.body:document.querySelector('h1')).fontFamily;let q=m.getContext('2d');q.font=f;m.width=Math.ceil(q.measureText(s).width)+4;m.height=px+6;q=m.getContext('2d');q.font=f;q.fillStyle=c;q.textBaseline='middle';q.fillText(s,2,m.height/2);
   const d=q.getImageData(0,0,m.width,m.height);for(let k=3;k<d.data.length;k+=4)d.data[k]=d.data[k]>(base?90:100)?255:0;q.putImageData(d,0,0);tc.set(key,m)}
  g.drawImage(m,Math.round(x-m.width/2),Math.round(y-m.height/2))};
+// hung crooked without blur: rotating breaks pixel art, so every column is nudged by whole pixels instead
+const tilt=(cx,k,draw)=>{const r=R;R=(c,x,y,w,h)=>{x=Math.round(x);for(let i=0;i<w;i++)r(c,x+i,y+Math.round((x+i-cx)*k),1,h)};draw();R=r};
 // round animal faces
 const face=(x,y,kind)=>{const C={cat:['#ffc978','#ff9ec0'],bunny:['#ffffff','#ffb3cb'],bear:['#c99a6b','#f4ddc0'],gray:['#c4c0d4','#ff9ec0']}[kind];
  blob(x,y,17,17,(i,j)=>{const head=el(i,j,8,10.5,8,6.4);
@@ -95,10 +97,10 @@ box:{name:'골판지',
   for(const a of [17,27,66,75]){R(O,x+a,19,3,6);R('#d9a35a',x+a+1,20,1,4)}},
  decor(x){
   /* a crayon drawing, hung crooked */
-  g.save();g.translate(x+108,44);box(-22,-20,44,36,'#fffdf4');disc(10,-9,4,'#ffb028');for(const [a,b] of [[-6,0],[6,0],[0,-6],[0,6]])R('#ffb028',10+a,-9+b,2,1);
-  R('#e85a4a',-15,-1,14,1);for(let k=0;k<7;k++){R('#e85a4a',-15+k,-1-k,1,1);R('#e85a4a',-2-k,-1-k,1,1)}R('#4a7ad8',-14,0,1,10);R('#4a7ad8',-3,0,1,10);R('#4a7ad8',-14,10,12,1);R('#5aa85a',-20,12,40,1);R('#ead9a8',-7,-24,14,7);g.restore();
-  /* sign */
-  g.save();g.translate(x+132,76);box(-27,-11,54,22,'#dcb985','#7a5a34');text('요리부',0,1,14,'#4a2e26');g.restore();
+  g.save();g.translate(x+108,44);tilt(0,-.1,()=>{box(-22,-20,44,36,'#fffdf4');disc(10,-9,4,'#ffb028');for(const [a,b] of [[-6,0],[6,0],[0,-6],[0,6]])R('#ffb028',10+a,-9+b,2,1);
+  R('#e85a4a',-15,-1,14,1);for(let k=0;k<7;k++){R('#e85a4a',-15+k,-1-k,1,1);R('#e85a4a',-2-k,-1-k,1,1)}R('#4a7ad8',-14,0,1,10);R('#4a7ad8',-3,0,1,10);R('#4a7ad8',-14,10,12,1);R('#5aa85a',-20,12,40,1);R('#ead9a8',-7,-24,14,7);});g.restore();
+  /* sign: each letter stays whole and steps down one pixel */
+  g.save();g.translate(x+132,76);tilt(0,.08,()=>box(-31,-12,62,24,'#dcb985','#7a5a34'));['요','리','부'].forEach((c,i)=>text(c,(i-1)*18,i*2-1,14,'#4a2e26'));g.restore();
   /* a clock that lost a hand */
   disc(x+146,22,11,O);disc(x+146,22,10,'#eee8da');R(O,x+146,15,1,8);R('#9a9488',x+139,22,1,1);R('#9a9488',x+153,22,1,1);R('#9a9488',x+146,30,1,1);R('#8a857a',x+141,16,1,4);R('#8a857a',x+142,20,3,1)},
  cab(x){R('#dcb985',x,136,56,4);R(O,x,135,56,1);R('#b08850',x,140,56,30);R(O,x,140,1,30);R('#8c6a3a',x+28,140,1,30);R('#ead9a8',x+10,140,8,12);R('#ead9a8',x+38,150,14,5);box(x+4,150,20,7,'#7a5a34','#5f4526')},
