@@ -129,6 +129,55 @@ body.run #act{padding-block:30px;font-size:26px}
 #talk::after{content:"";position:absolute;left:14%;bottom:-6px;width:8px;height:8px;background:var(--card);border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)}
 #talk.love{left:16%;line-height:0;padding:7px 8px 5px}#talk.love svg{display:block}
 #info .say:empty{min-width:36px;height:22px}
+#mart{position:absolute;left:10px;bottom:10px;width:88px;height:40px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0;font-size:16px;background:var(--card);box-shadow:none}
+#martui{display:flex;flex-direction:column;gap:10px}
+#martui .big{width:100%;font-size:21px;padding:11px;background:var(--card)}
+#martui .big small{display:block;font-size:14px;margin-top:2px}
+#martui .main,#info button.main{background:var(--pink)}
+#martui .three{display:flex;gap:10px}
+#martui .three button{flex:1;font-size:17px;padding:11px 0;background:var(--card)}
+#martui .tabs{display:flex;gap:4px}
+#martui .tabs button{flex:1;min-width:0;font-size:13px;padding:7px 0;background:var(--card);box-shadow:none;white-space:nowrap}
+#martui .tabs button[aria-selected=true]{background:var(--pink)}
+#martui .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:max-content;gap:8px;max-height:150px;overflow-y:auto;scrollbar-width:none}
+#martui .grid::-webkit-scrollbar{display:none}
+#martui .grid button{display:block;font-size:12px;line-height:15px;padding:3px 2px;background:var(--card);box-shadow:none}
+#martui .grid button.on{background:var(--bg);border-color:var(--pink)}
+#martui .grid img{display:block;width:100%;height:42px;object-fit:cover;image-rendering:pixelated;border-radius:4px;margin-bottom:2px}
+#martui .grid.whole img{object-fit:contain}
+#martui .grid em{display:flex;height:42px;margin-bottom:2px;align-items:center;justify-content:center;background:#e4d8d4;border-radius:4px}
+#martui .grid em svg{width:18px;height:20px}
+#gres{position:absolute;left:8px;right:8px;top:52px;bottom:6px;box-sizing:border-box;overflow:auto;padding:5px;background:var(--card);border:3px solid var(--ink);border-radius:8px;text-align:center}
+#gres .head{font-size:17px;margin-bottom:4px}
+#gres .cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+#gres .cards.one{grid-template-columns:120px;justify-content:center;margin-top:10px}
+#gres .gc{border:3px solid var(--ink);border-radius:8px;padding:3px 2px;font-size:11px;line-height:13px;word-break:keep-all}
+#gres .gc.s4{background:#fff3cf;border-color:#d8a02c}
+#gres .gc img{display:block;width:100%;height:36px;object-fit:contain;image-rendering:pixelated}
+#gres .one img{height:90px}
+#gres .gc i{display:block;font-style:normal;font-size:12px;color:#8a7a74}
+#gres .gc.s4 i{color:#d8861c}
+#gres .gc span{display:block;height:26px}
+#gres .gc b{display:block;font-weight:400;color:#e83464}
+#gres .gc b.dup{color:#6a8a9a}
+#info .part{display:flex;gap:12px;text-align:left}
+#info .pic{flex:none;box-sizing:border-box;width:112px;height:112px;border:3px solid var(--ink);border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#info .pic.shut{background:#e4d8d4}
+#info .pic img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+#info .pic svg{width:45px;height:50px}
+#info .txt{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between}
+#info .txt i{font-style:normal;font-size:14px;color:#d8861c;display:block;min-height:18px}
+#info .txt h3{text-align:left;font-size:20px}
+#info .txt p{margin:0;padding-top:8px;border-top:2px dashed #c9b4ac;font-size:14px;line-height:19px}
+#info .txt small{color:var(--soft);font-size:14px}
+#info button:disabled{opacity:.5;cursor:default}
+#info .odds ul{display:block;margin:4px 0}
+#info .odds li{display:flex;justify-content:space-between;width:auto;font-size:14px;line-height:22px;text-align:left}
+#info .odds li span+span{color:var(--soft)}
+#info .odds h4{display:flex;justify-content:space-between;font-weight:400;font-size:18px;margin:12px 0 0;padding-bottom:4px;border-bottom:2px dashed #c9b4ac}
+#info .odds h4 .s4{color:#d8861c}
+#info .odds h4 .s3{color:#8a7a74}
+#info .odds p{margin-top:12px;background:var(--bg);border-radius:6px;padding:8px 10px;font-size:13px;line-height:20px;text-align:left}
 </style>
 <main>
 <h1>레이센의 두근두근 요리부 생활 ♡</h1>
@@ -136,12 +185,13 @@ body.run #act{padding-block:30px;font-size:26px}
 <div id="life"><span id="menu"></span><span id="cookies"></span><span id="weird"></span></div>
 <div id="slots"></div>
 </div>
-<div id="stage"><canvas id="c" width="240" height="200" aria-label="게임 화면"></canvas><div id="talk" role="status" hidden></div><div id="intro" hidden></div><div id="coin" hidden></div><div id="order" role="status" hidden></div><button id="snd" type="button" aria-label="소리 끄기"><svg viewBox="0 0 12 12" width="24" height="24" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M1 4h2v4H1zM3 3h1v6H3zM4 2h1v8H4zM5 1h1v10H5z"/><path class="on" d="M7 4h1v4H7zM9 2h1v8H9z"/><path class="off" d="M7 4h1v1H7zM8 5h1v1H8zM9 6h1v1H9zM10 7h1v1h-1zM10 4h1v1h-1zM9 5h1v1H9zM8 6h1v1H8zM7 7h1v1H7z"/></svg></button></div>
+<div id="stage"><canvas id="c" width="240" height="200" aria-label="게임 화면"></canvas><div id="talk" role="status" hidden></div><div id="intro" hidden></div><div id="coin" hidden></div><button id="mart" type="button" hidden><svg width="26" height="22" viewBox="0 0 13 11" shape-rendering="crispEdges" aria-hidden="true"><path fill="#4a2e26" d="M1 0h11v1h1v4h-1v6H1V5H0V1h1z"/><path fill="#ff7f9f" d="M1 1h2v3H1zM5 1h3v3H5zM10 1h2v3h-2z"/><path fill="#fffaf6" d="M3 1h2v3H3zM8 1h2v3H8z"/><path fill="#a9e3cf" d="M2 5h9v5H2z"/><path fill="#4a2e26" d="M5 6h3v4H5z"/></svg>매점</button><div id="gres" hidden></div><div id="order" role="status" hidden></div><button id="snd" type="button" aria-label="소리 끄기"><svg viewBox="0 0 12 12" width="24" height="24" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M1 4h2v4H1zM3 3h1v6H3zM4 2h1v8H4zM5 1h1v10H5z"/><path class="on" d="M7 4h1v4H7zM9 2h1v8H9z"/><path class="off" d="M7 4h1v1H7zM8 5h1v1H8zM9 6h1v1H9zM10 7h1v1h-1zM10 4h1v1h-1zM9 5h1v1H9zM8 6h1v1H8zM7 7h1v1H7z"/></svg></button></div>
 <p id="msg"></p>
 <button id="act" type="button">시작</button>
 <div id="menus"><button id="who" type="button">캐릭터</button><button id="open" type="button">요리 도감</button></div>
 <div id="shelf" hidden></div>
 <button id="tbtn" type="button">시식 코너</button>
+<div id="martui" hidden></div>
 <button id="home" type="button" hidden>메인 화면</button>
 </main>
 <div id="dex" role="dialog" aria-label="요리 도감" hidden></div>
@@ -270,7 +320,7 @@ const TRACKS={title:'bgm-main.m4a',intro:'bgm-recipe.m4a',run:'bgm-game.m4a'},bg
 try{navigator.audioSession.type='playback'}catch(e){}
 let jingleSrc=null;
 function jingle(k){if(mute||!ac||!bgmBuf[k])return false;const g=ac.createGain();g.gain.value=.5;g.connect(ac.destination);jingleSrc=ac.createBufferSource();jingleSrc.buffer=bgmBuf[k];jingleSrc.connect(g);jingleSrc.start();return true}
-function music(){if(jingleSrc&&(mute||state!=='end')){jingleSrc.stop();jingleSrc=null}const tr=state==='taste'?'title':state,want=!mute&&!document.hidden&&bgmBuf[tr]?tr:'';
+function music(){if(jingleSrc&&(mute||state!=='end')){jingleSrc.stop();jingleSrc=null}const tr=['taste','store','deco'].includes(state)?'title':state,want=!mute&&!document.hidden&&bgmBuf[tr]?tr:'';
  if(want===bgmNow)return;
  if(bgmSrc){bgmSrc.stop();bgmSrc=null}
  bgmNow=want;if(!want)return;
@@ -1014,7 +1064,7 @@ function draw(){
  else if(state==='end'){put(hk(who.pre,f),20-((img[who.pre+'hula0'].width||40)-40),GROUND-92,2);const a=good?art:fail.art;if(a){const m=typeof a==='string'?img[a]:a,h=(m.height||32)*2;g.drawImage(m,122,156-h,96,h)}else put(good?menu.d:fail.dish,122,92,2);
   for(let i=0;i<6;i++){const x=130+i*15,yy=90-((clock*20+i*13)%50);good?heart(x,yy,'#ff4f7b'):R('#8056a0',x,yy,4,4)}}}
 function frame(ts){const dt=Math.min(.033,(ts-(last||ts))/1000);last=ts;update(dt);pops=pops.filter(p=>(p.a-=dt)>0);draw();requestAnimationFrame(frame)}
-function press(e){e.preventDefault();if(state==='taste')return;state==='run'?jump():next()}
+function press(e){e.preventDefault();if(['taste','store','deco'].includes(state))return;state==='run'?jump():next()}
 $('act').addEventListener('pointerdown',e=>{if(state==='run')press(e)});
 $('act').addEventListener('click',e=>{if(state!=='run')next();else if(e.detail===0)jump()});
 $('c').addEventListener('pointerdown',e=>{e.preventDefault();jump()});
@@ -1169,6 +1219,7 @@ $('home').onclick=()=>{reset();state='title';art=null;$('act').textContent='시�
 $('snd').onclick=()=>{mute=!mute;$('snd').classList.toggle('muted',mute);try{localStorage.setItem('mute',mute?'1':'')}catch(e){}if(ac)unsilence();music();$('snd').setAttribute('aria-label',mute?'소리 켜기':'소리 끄기');if(!mute){audio();beep(880)}};
 try{mute=!!localStorage.getItem('mute')}catch(e){}
 $('snd').classList.toggle('muted',mute);$('snd').setAttribute('aria-label',mute?'소리 켜기':'소리 끄기');
+/*SHOP*/
 reset();view();
 requestAnimationFrame(frame);
 </script>
