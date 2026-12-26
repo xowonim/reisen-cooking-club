@@ -170,7 +170,7 @@ tendon:'salmon meat onion potato nori leek pepper salt carrot fishcake spinach',
 sandwich:'blueberry shrimp salmon pan oven cheese cream berry muscat butter meat onion cabbage pepper salt fishcake mush',
 ramen:'soy miso salt mush spinach onion cabbage pepper sesameoil butter cheese fishcake carrot chili',
 gnocchi:'mush meat ham garlic basil pepper milk tomato spinach onion rosemary oil',
-friedrice:'furikake potato meat mush cheese garlic cabbage tofu salt pepper sesameoil butter sauce fishcake spinach salmon tomato gochujang chili ketchup nori danmuji mayo curry basil bonito',
+friedrice:'shrimp furikake potato meat mush cheese garlic cabbage tofu salt pepper sesameoil butter sauce fishcake spinach salmon tomato gochujang chili ketchup nori danmuji mayo curry basil bonito',
 om:'furikake cheese mush meat garlic salt pepper tomato milk spinach potato leek oil cream basil curry sauce mayo chili gochujang fishcake',
 cake:'muscat blueberry syrup cheese tea',
 roll:'berry blueberry muscat syrup tea coffee',
@@ -348,6 +348,7 @@ function treat(){
  const sea=(menu.d==='pasta'||menu.d==='carbo')&&['shrimp','salmon'].find(x=>extras.includes(x));
  if(sea){const rose=extras.includes(menu.d==='pasta'?'cream':'tomato');
   return{art:seaTop(rose?toss(menu.d,menu.d==='pasta'?'#ffd4c0':'#ff6a48'):img[menu.d],sea),name:'해물 '+(rose?'로제 파스타':menu.n)}}
+ if(menu.d==='friedrice'&&extras.includes('shrimp'))return{art:seaTop(img.friedrice,'shrimp'),name:'새우볶음밥'};
  if(!ex.length)return{art:null,name:menu.n};
  const n=k=>ex.filter(x=>x===k).length,k=[...ex].reverse().sort((a,b)=>n(b)-n(a))[0];
  if(menu.d==='pancake'&&extras.includes('whisk'))return{art:img.souffle,name:'수플레 팬케이크'};
