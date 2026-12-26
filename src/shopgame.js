@@ -28,8 +28,8 @@ bg=()=>{
  const w=wallOf(using('wall'));loop(0,240,.3,x=>g.drawImage(w,Math.round(x),0));
  const C=THEMES[using('curtain')],D=THEMES[using('decor')],B=THEMES[using('cab')],F=THEMES[using('floor')];
  loop(0,150,.3,x=>{window_(x);C.curtain(x)});
- loop(0,150,.3,x=>D.decor(x));
  loop(0,16,.6,x=>{R('#fffaf6',x,108,15,15);R('#fffaf6',x,124,15,15)});
+ loop(0,150,.3,x=>D.decor(x));
  loop(0,56,.6,x=>B.cab(x));
  loop(0,20,1,(x,i)=>{g.save();g.translate(Math.round(x)-i*20,0);F.floor(i*20);g.restore()});
  R(O,0,GROUND,240,2)};
