@@ -34,6 +34,7 @@ button:focus-visible{outline:3px solid #4a7dff;outline-offset:2px}
 #intro li img{width:auto;height:38px;image-rendering:pixelated;display:block;margin:0 auto 3px}
 @media (max-width:360px){#intro{gap:0}#intro strong{font-size:16px;line-height:18px}#intro>div{font-size:14px;line-height:16px}#intro .dish{width:58px}#intro ul{gap:3px 1px;margin-top:2px}#intro li{font-size:13px;line-height:14px;letter-spacing:-1px}#intro li img{height:26px;margin-bottom:1px}}
 #intro small{font-size:13px}
+#intro:has(li:nth-child(6)){gap:2px}#intro:has(li:nth-child(6)) .dish{width:80px}#intro:has(li:nth-child(6)) ul{gap:4px 2px;margin-top:2px}#intro:has(li:nth-child(6)) li{line-height:17px}#intro:has(li:nth-child(6)) li img{height:30px;margin-bottom:1px}
 #open,#home{font-size:19px;padding:9px;background:var(--card)}
 #dex,#cast{position:fixed;inset:0;z-index:5;overflow-y:auto;background:var(--bg);padding-block:calc(10px + env(safe-area-inset-top,0px)) 16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 #toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));translate:-50% 0;z-index:20;display:flex;align-items:center;gap:8px;box-sizing:border-box;width:max-content;max-width:calc(100% - 24px);padding:5px 16px 5px 5px;background:var(--card);border:3px solid #f2b23a;outline:3px solid var(--ink);box-shadow:0 7px 0 rgba(74,46,38,.28);cursor:pointer;animation:toastin .35s steps(5) both}
@@ -140,7 +141,7 @@ sheet.src=SHEET;
 </script>
 <script type="text/plain" id="game">
 const img={};for(const k in A){img[k]=new Image();img[k].src=A[k]}
-const NAME={holly:'호랑가시 열매',chunjang:'춘장',airi:'미니 아이리',shrimp:'새우',bread:'식빵',lettuce:'양상추',ramenmen:'라멘 면',ginger:'생강',cutter:'동물 쿠키틀',muscat:'샤인머스캣',miso:'미소',furikake:'후리가케',barley:'보리차',coffee:'커피',oolong:'우롱차',perilla:'깻잎',doenjang:'된장',ice:'얼음',blacktea:'홍차',rice:'밥',egg:'계란',onion:'양파',carrot:'당근',ham:'햄',butter:'버터',ketchup:'케첩',knife:'식칼',pan:'프라이팬',flour:'밀가루',sugar:'설탕',milk:'우유',cream:'생크림',berry:'딸기',whisk:'거품기',oven:'오븐',potato:'감자',meat:'고기',curry:'카레가루',pot:'냄비',mush:'표고버섯',toad:'독버섯',tofu:'두부',cabbage:'배추',leek:'대파',garlic:'마늘',broth:'육수',soy:'간장',salmon:'연어',tea:'녹차',nori:'김',wasabi:'와사비',kettle:'주전자',salt:'소금',pepper:'후추',oil:'올리브유',rosemary:'로즈마리',tongs:'집게',sauce:'소스',mayo:'마요네즈',bonito:'가쓰오부시',spatula:'뒤집개',crumbs:'빵가루',noodle:'파스타면',tomato:'토마토',basil:'바질',danmuji:'단무지',spinach:'시금치',sesameoil:'참기름',mat:'김발',syrup:'시럽',ricecake:'떡',fishcake:'어묵',gochujang:'고추장',chili:'고춧가루',blueberry:'블루베리',cheese:'치즈',sock:'양말',bone:'생선뼈',slipper:'슬리퍼',soap:'비누'};
+const NAME={holly:'호랑가시 열매',chunjang:'춘장',tuna:'참치',airi:'미니 아이리',shrimp:'새우',bread:'식빵',lettuce:'양상추',ramenmen:'라멘 면',ginger:'생강',cutter:'동물 쿠키틀',muscat:'샤인머스캣',miso:'미소',furikake:'후리가케',barley:'보리차',coffee:'커피',oolong:'우롱차',perilla:'깻잎',doenjang:'된장',ice:'얼음',blacktea:'홍차',rice:'밥',egg:'계란',onion:'양파',carrot:'당근',ham:'햄',butter:'버터',ketchup:'케첩',knife:'식칼',pan:'프라이팬',flour:'밀가루',sugar:'설탕',milk:'우유',cream:'생크림',berry:'딸기',whisk:'거품기',oven:'오븐',potato:'감자',meat:'고기',curry:'카레가루',pot:'냄비',mush:'표고버섯',toad:'독버섯',tofu:'두부',cabbage:'배추',leek:'대파',garlic:'마늘',broth:'육수',soy:'간장',salmon:'연어',tea:'녹차',nori:'김',wasabi:'와사비',kettle:'주전자',salt:'소금',pepper:'후추',oil:'올리브유',rosemary:'로즈마리',tongs:'집게',sauce:'소스',mayo:'마요네즈',bonito:'가쓰오부시',spatula:'뒤집개',crumbs:'빵가루',noodle:'파스타면',tomato:'토마토',basil:'바질',danmuji:'단무지',spinach:'시금치',sesameoil:'참기름',mat:'김발',syrup:'시럽',ricecake:'떡',fishcake:'어묵',gochujang:'고추장',chili:'고춧가루',blueberry:'블루베리',cheese:'치즈',sock:'양말',bone:'생선뼈',slipper:'슬리퍼',soap:'비누'};
 const MENUS=[
 {n:'볶음밥',d:'friedrice',need:{rice:3,egg:2,onion:1,carrot:2,leek:1,ham:2,oil:1,soy:1,pan:1}},
 {n:'오므라이스',d:'om',need:{rice:2,egg:3,onion:1,carrot:1,ham:2,butter:1,ketchup:1,pan:1}},
@@ -164,10 +165,12 @@ const MENUS=[
 {n:'샌드위치',d:'sandwich',need:{bread:3,ham:2,egg:1,lettuce:2,tomato:1,mayo:1}},
 {n:'텐동',d:'tendon',need:{rice:3,shrimp:3,mush:1,flour:1,egg:1,oil:1,soy:1,pot:1}},
 {n:'짜장면',d:'jjajang',need:{ramenmen:2,chunjang:2,meat:2,onion:2,cabbage:1,potato:1,sugar:1,oil:1,pan:1}},
-{n:'짬뽕',d:'jjamppong',need:{ramenmen:2,shrimp:2,meat:1,onion:1,cabbage:2,leek:1,chili:2,broth:2,pot:1}}];
+{n:'짬뽕',d:'jjamppong',need:{ramenmen:2,shrimp:2,meat:1,onion:1,cabbage:2,leek:1,chili:2,broth:2,pot:1}},
+{n:'모듬 스시',d:'sushi',need:{rice:3,tuna:2,salmon:1,shrimp:1,egg:1,nori:1,wasabi:1,soy:1}}];
 // extras that simply make a nice variation of each dish
 const GOOD=Object.fromEntries(Object.entries({
 gingerbread:'cutter salt milk cream cheese',
+sushi:'salt sesameoil ginger leek perilla',
 jjajang:'rice egg carrot leek garlic shrimp mush chili pepper salt danmuji spinach cheese fishcake sesameoil',
 jjamppong:'rice garlic mush carrot egg fishcake spinach salt pepper gochujang soy sesameoil salmon tofu',
 tendon:'salmon meat onion potato nori leek pepper salt carrot fishcake spinach',
@@ -563,6 +566,8 @@ function treat0(){
  if(menu.d==='friedrice'&&extras.includes('shrimp'))return{art:seaTop(img.friedrice,'shrimp'),name:'새우볶음밥'};
  if(!ex.length)return{art:null,name:menu.n};
  const n=k=>ex.filter(x=>x===k).length,k=[...ex].reverse().sort((a,b)=>n(b)-n(a))[0];
+ // nigiri is served as it is: nothing gets piled on top
+ if(menu.d==='sushi')return{art:null,name:menu.n};
  const special=dressed(k);if(special)return special;
  if(menu.d==='pancake'&&extras.includes('whisk'))return{art:img.souffle,name:'수플레 팬케이크'};
  if(menu.d==='gingerbread'&&extras.includes('cutter'))return{art:img.siryu,name:'시류 표 쿠키'};
