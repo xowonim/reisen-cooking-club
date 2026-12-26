@@ -1552,14 +1552,16 @@ tasteDraw=put=>taste0((k,x,y,s)=>k==='table'&&using('table')!=='reisen'?tableNow
 // ---- thumbnails of the parts, cut from the drawn themes ----
 const thumbs={};
 function thumb(t,p){const key=t+'.'+p;if(thumbs[key])return thumbs[key];
- g.save();const T=THEMES[t];let a;g.drawImage(wallOf(t),0,0);
- if(p==='wall')a=t==='art'||t==='lab'?[0,0,60,60]:[84,4,60,60];
- else if(p==='curtain'){window_(0);T.curtain(0);a=[8,12,76,62]}
- else if(p==='decor'){T.decor(0);a=t==='yuta'?[66,0,110,130]:[80,2,84,100]}
- else if(p==='cab'){T.cab(0);T.cab(56);a=[0,134,66,36]}
- else if(p==='floor'){for(let x=0;x<80;x+=20)T.floor(x);a=[0,170,44,30]}
- else{T.table();a=[82,128,78,54]}
- const c=document.createElement('canvas');c.width=a[2];c.height=a[3];c.getContext('2d').drawImage($('c'),...a,0,0,a[2],a[3]);g.restore();return thumbs[key]=c.toDataURL()}
+ g.save();const T=THEMES[t],c=document.createElement('canvas'),q=c.getContext('2d');
+ if(p==='wall'||p==='floor'){ // surfaces fill their picture
+  let a;if(p==='wall'){g.drawImage(wallOf(t),0,0);a=t==='art'||t==='lab'?[0,0,60,60]:[84,4,60,60]}else{for(let x=0;x<80;x+=20)T.floor(x);a=[0,170,44,30]}
+  c.width=a[2];c.height=a[3];q.drawImage($('c'),...a,0,0,a[2],a[3])}
+ else{ // everything else is cut out on its own, with nothing behind it, and centred
+  g.clearRect(0,0,240,200);p==='curtain'?T.curtain(0):p==='decor'?T.decor(0):p==='cab'?T.cab(0):T.table();
+  const d=g.getImageData(0,0,240,200).data;let l=240,r=0,u=200,v=0;
+  for(let y=0;y<200;y++)for(let x=0;x<240;x++)if(d[(y*240+x)*4+3]){l=Math.min(l,x);r=Math.max(r,x);u=Math.min(u,y);v=Math.max(v,y)}
+  const w=r-l+1,h=v-u+1,n=Math.max(w,h)+4;c.width=c.height=n;q.drawImage($('c'),l,u,w,h,(n-w)>>1,(n-h)>>1,w,h)}
+ g.restore();return thumbs[key]=c.toDataURL()}
 const forget=()=>{clearThemeText();for(const k in walls)delete walls[k];for(const k in thumbs)delete thumbs[k]};
 // lettering on the themes is cached, so redraw it once the pixel fonts have arrived
 if(document.fonts)Promise.all([document.fonts.load('28px PixelFull13','아이리'),document.fonts.load('15px DanpungSaemmul','떠든')]).then(forget,()=>{});
@@ -1608,7 +1610,7 @@ function ui(){
    $('one').onclick=()=>pull(1);$('ten').onclick=()=>pull(10);$('godeco').onclick=()=>go('deco');$('odds').onclick=odds;$('out').onclick=()=>go('title')}}
  else if(state==='deco'){
   const scroller=box_.querySelector('.grid'),at=scroller?scroller.scrollTop:0;
-  box_.innerHTML='<div class="tabs">'+PARTS.map(p=>'<button type="button" data-p="'+p+'" aria-selected="'+(p===tab)+'">'+PNAME[p]+'</button>').join('')+'</div><div class="grid'+(['wall','floor','cab'].includes(tab)?'':' whole')+'">'+SETS.map(t=>{const mine=has(t,tab),on=using(tab)===t;
+  box_.innerHTML='<div class="tabs">'+PARTS.map(p=>'<button type="button" data-p="'+p+'" aria-selected="'+(p===tab)+'">'+PNAME[p]+'</button>').join('')+'</div><div class="grid'+(['wall','floor'].includes(tab)?'':' whole')+'">'+SETS.map(t=>{const mine=has(t,tab),on=using(tab)===t;
    return '<button type="button" data-t="'+t+'" class="'+(on?'on':'')+'">'+(mine?'<img src="'+thumb(t,tab)+'" alt="">'+THEMES[t].name+(on?' (사용 중)':''):'<em>'+lock+'</em>???')+'</button>'}).join('')+'</div>'+btn('back','돌아가기','big');
   box_.querySelector('.grid').scrollTop=at;
   box_.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{tab=b.dataset.p;box_.querySelector('.grid').scrollTop=0;ui()});
