@@ -173,7 +173,7 @@ gnocchi:'mush meat ham garlic basil pepper milk tomato spinach onion rosemary oi
 friedrice:'shrimp furikake potato meat mush cheese garlic cabbage tofu salt pepper sesameoil butter sauce fishcake spinach salmon tomato gochujang chili ketchup nori danmuji mayo curry basil bonito',
 om:'furikake cheese mush meat garlic salt pepper tomato milk spinach potato leek oil cream basil curry sauce mayo chili gochujang fishcake',
 cake:'muscat blueberry syrup cheese tea',
-roll:'berry blueberry muscat syrup tea coffee',
+roll:'butter berry blueberry muscat syrup tea coffee',
 ozoni:'mush salt pepper onion leek tofu cabbage egg nori',
 currydish:'basil mush cheese egg tomato garlic cabbage spinach milk butter salt pepper broth fishcake ricecake chili danmuji ketchup sauce ramenmen',
 nabe:'ricecake ramenmen spinach fishcake onion carrot potato egg salt pepper gochujang chili nori rice sesameoil',
@@ -367,7 +367,7 @@ function ruin(missing){
  return{dish:'bad',name:(missing[0]?NAME[missing[0]]+' 빠진 ':'탄 ')+menu.n}}
 // a successful dish with whatever nice extra she picked up along the way
 function treat(){
- const plain=['salt','pepper','oil','milk'],ex=extras.filter(k=>!plain.includes(k)&&!(k==='bread'&&menu.d==='carbo')&&k!=='pan'&&k!=='oven'&&!(k==='potato'&&menu.d==='friedrice')&&!(k==='rosemary'&&menu.d==='ramen')&&!(k==='bonito'&&menu.d==='ozoni'));
+ const plain=['salt','pepper','oil','milk'],ex=extras.filter(k=>!plain.includes(k)&&!(k==='bread'&&menu.d==='carbo')&&!(k==='butter'&&menu.d==='roll')&&k!=='pan'&&k!=='oven'&&!(k==='potato'&&menu.d==='friedrice')&&!(k==='rosemary'&&menu.d==='ramen')&&!(k==='bonito'&&menu.d==='ozoni'));
  // hidden dish: mochi and cheese together
  if(menu.d==='okono'&&extras.includes('ricecake')&&extras.includes('cheese')){try{localStorage.setItem('mochi2','1')}catch(e){}found=true;return{art:mochi(),name:'모찌치즈 오코노미야끼'}}
  if(menu.d==='ramen'){const s=rnd([...new Set(extras.filter(x=>['soy','miso','salt'].includes(x)))]);
