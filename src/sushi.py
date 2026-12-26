@@ -39,7 +39,7 @@ def piece(kind):
                 elif kind=='salmon' and (i+j)%4==0 and j>2:col=hi
                 elif kind=='shrimp' and (i-j)%4==0:col=hi
                 elif kind=='white' and (i+j)%5==0:col='ecc8c0'
-            if kind=='egg' and ch in'td' and 9<=i+j<=10:col='1c3424'            # nori band
+            if kind=='egg' and ch in'td' and j-int((i-5)*.5+100.5)+100 in(4,5):col='1c3424'            # nori band
             im.putpixel((i+1,j+1),C(col))
     return outline(im)
 def sushi():
@@ -152,7 +152,8 @@ def egg2():       # fluffy tamago draped thick over the rice, nori belt around b
                 col={'y':'ffd238','d':'eaa41c','m':'ffe47c','r':'fffdf6','s':'ddd0bc'}[ch]
                 if ch=='y' and (a,j) in((7,1),(8,1),(6,2),(5,3),(4,4)):col='fff6bc'
                 if ch=='y' and (a,j) in((8,3),(9,2),(3,6),(4,6),(2,6)):col='f0a830'   # browned spots
-                if 8<=a+j<=10 and ch not in's':col='1c3424' if a+j!=8 else '2c5438'
+                k=j-int((a-6)*.5+100.5)+100
+                if k in(5,6) and ch not in's':col='2c5438' if k==5 else '1c3424'
                 px[x+a+1,y+j+1]=C(col)
         im.alpha_composite(outline(l))
     return garnish(im)
