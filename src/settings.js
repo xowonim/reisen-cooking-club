@@ -52,4 +52,10 @@ $('snd').onclick=open;
 // a little blip for every tap on something that can be pressed (the jump button has its own sound)
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,#toast,#shelf li');
  if(!b||b.disabled||b.id==='ssfx'||b.id==='act'&&state==='run')return;audio();beep(1175,.05)},true);
+// home-screen apps keep an old copy of the page: ask the server for the newest build number and reload if it differs
+const update=()=>{if(state!=='title'||!window.VER)return;
+ fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();
+  if(!/^[0-9a-f]{12}$/.test(v)||v===window.VER||state!=='title')return;
+  if(sessionStorage.getItem('upd')===v)return;sessionStorage.setItem('upd',v);location.replace('?v='+v)}).catch(()=>{})};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)update()});update();
 })();
