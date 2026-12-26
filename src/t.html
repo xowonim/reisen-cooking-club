@@ -912,7 +912,7 @@ function update(dt){
   let others=pool.filter(x=>!fits(x)&&!TOOLS.includes(x)).concat(menu.d==='nabe'?['toad','toad','toad']:menu.d==='sushi'?Object.keys(SUSHI):[]);
   if(nice.length&&Math.random()<(menu.d==='okono'?.25:.15))others=nice;
   let k=have<due&&missing.length&&Math.random()<.92?rnd(missing):null;
-  if(!k){if(t>=nextCookie){k='cookie';nextCookie=t+7}else if(junkWait<=0)k=rnd(others)}
+  if(!k){if(t>=nextCookie){k='cookie';nextCookie=t+7}else if(junkWait<=0)k=menu.d==='sushi'&&Math.random()<.04?rnd(Object.keys(SUSHI)):rnd(others)}
   if(menu.d==='roll'&&k&&k!=='cookie'&&!(k in menu.need)){const d=new Date(),xmas=d.getMonth()===11&&(d.getDate()===24||d.getDate()===25);if(Math.random()<(xmas?.15:.004))k='holly'}
   // after an odd item on the floor comes a clear slot, so it can always be jumped
   const odd=k&&k!=='cookie'&&!(k in menu.need)&&!fits(k)&&!spare(k);const lane=odd?oddLane():rnd(LV);junkWait=odd&&lane===LV[0]?1:junkWait-1;
