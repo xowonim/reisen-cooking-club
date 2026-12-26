@@ -929,25 +929,22 @@ function finish(){
  if(!jingle(snd))(good?[523,659,784,1047]:[300,240,180,120]).forEach((f,i)=>beep(f,.18,i*.14))}
 let talkFor=0,nextTaunt=0,nextGlint=0,nextAiri=0,lastTaunt='';
 function talk(text,sec,cls){const b=$('talk');b.textContent=text;b.className=cls||'';b.hidden=false;talkFor=sec}
-// Art is the artist: he just rubs the odd item out with his eraser
-function rub(){if(mute||!ac)return;const s=ac.currentTime,n=ac.sampleRate*.09|0,buf=ac.createBuffer(1,n,ac.sampleRate),d=buf.getChannelData(0);
- for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/n);
- for(const [at,hz] of [[0,1900],[.11,1400],[.22,2100]]){const src=ac.createBufferSource(),f=ac.createBiquadFilter(),v=ac.createGain();src.buffer=buf;f.type='bandpass';f.Q.value=1.2;f.frequency.value=hz;v.gain.value=.16;src.connect(f).connect(v).connect(ac.destination);src.start(s+at)}
- const o=ac.createOscillator(),w=ac.createGain();o.type='sine';o.frequency.setValueAtTime(500,s+.34);o.frequency.exponentialRampToValueAtTime(1100,s+.42);w.gain.setValueAtTime(.001,s);w.gain.setValueAtTime(.09,s+.34);w.gain.exponentialRampToValueAtTime(.001,s+.45);o.connect(w).connect(ac.destination);o.start(s+.34);o.stop(s+.46)}
-function eraseDraw(p){const q=.65-p.a,x=Math.round(p.x),y=Math.round(p.y-12),m=img[p.k],done=Math.min(1,q/.38);
- if(m&&m.width&&done<1){const w=m.width,h=m.height,cut=Math.round(h*done);g.drawImage(m,0,cut,w,h-cut,x-(w>>1),y+cut,w,h-cut)}
- if(done<1){const ex=x+Math.round(Math.sin(q*48)*6)-7,ey=y+Math.round(18*done)-8;
-  R('#4a2e26',ex,ey,15,10);R('#ff9fb4',ex+1,ey+1,6,8);R('#ffd0da',ex+1,ey+1,6,2);R('#5a9ee0',ex+7,ey+1,7,8);R('#a8d0f8',ex+7,ey+1,7,2);R('#fff',ex+9,ey+4,3,3)}
- // crumbs drop, then a little twinkle where it was
- for(let i=0;i<5;i++){const at=i*.07,r=q-at;if(r>0&&r<.3)R(i%2?'#c9b8b0':'#ff9fb4',x-8+i*4+Math.round((i-2)*r*14),y+4+i*3+r*r*260,2,2)}
- if(done>=1){const s=2+(((q-.38)*30)|0)%3;for(const [dx,dy] of [[-6,6],[6,12]]){R('#ffd34f',x+dx-s,y+dy,s*2+1,1);R('#ffd34f',x+dx,y+dy-s,1,s*2+1);R('#fff',x+dx,y+dy,1,1)}}}
+// Art's ability: the odd item just goes "poof"
+function poof(){if(mute||!ac)return;const s=ac.currentTime,o=ac.createOscillator(),v=ac.createGain();o.type='square';o.frequency.setValueAtTime(620,s);o.frequency.exponentialRampToValueAtTime(240,s+.12);v.gain.setValueAtTime(.05,s);v.gain.exponentialRampToValueAtTime(.001,s+.13);o.connect(v).connect(ac.destination);o.start(s);o.stop(s+.14)}
+function poofDraw(p){const q=.4-p.a,r=4+Math.round(q*14),away=Math.round(q*34);
+ g.save();g.globalAlpha=Math.min(1,p.a*4);
+ const dot=(cx,cy,n,col)=>{for(let j=-n;j<=n;j++){const w=Math.round(Math.sqrt(n*n-j*j+n*.8));R(col,cx-w,cy+j,w*2+1,1)}};
+ const x=Math.round(p.x),y=Math.round(p.y-3),at=[[-1,-1],[1,-1],[-1,1],[1,1]],n=Math.max(1,6-Math.round(q*12));
+ for(const [dx,dy] of at)dot(x+dx*(3+away/2),y+dy*(2+away/3),n+1,'#b7a7a0');
+ for(const [dx,dy] of at)dot(x+dx*(3+away/2),y+dy*(2+away/3),n,'#fff');
+ g.restore()}
 function abilities(dt){
  if((talkFor-=dt)<=0)$('talk').hidden=true;
  else $('talk').style.bottom=((200-GROUND+48+y)/2)+'%';
  if(who.id==='art'){
   if(t>=nextTaunt){nextTaunt=t+8;lastTaunt=rnd(TAUNTS.filter(x=>x!==lastTaunt));talk(lastTaunt,3)}
   if(t>=nextGlint){const odd=i=>i.k!=='cookie'&&i.k!=='airi'&&!(i.k in menu.need)&&!fits(i.k)&&!spare(i.k),c=items.filter(i=>i.x>90&&i.x<230&&odd(i)).sort((a,b)=>a.x-b.x).slice(0,2);
-   if(c.length){items=items.filter(i=>!c.includes(i));c.forEach(i=>pops.push({x:i.x,y:i.y,k:i.k,rub:true,a:.65}));rub();nextGlint=t+6}}}
+   if(c.length){items=items.filter(i=>!c.includes(i));c.forEach(i=>pops.push({x:i.x,y:i.y,k:i.k,poof:true,a:.4}));poof();nextGlint=t+6}}}
  if(who.id==='yuta'&&t>=nextAiri&&t<RUN&&!items.some(i=>i.x>215)){nextAiri=t+9;items.push({k:'airi',x:250,y:rnd(LV)})}}
 // dot-art heart for the bubble (a text heart turns into an emoji on phones)
 const LOVE='<svg viewBox="0 0 9 8" width="21" height="18.67" shape-rendering="crispEdges" aria-label="하트"><rect x="1" y="0" width="1" height="1" fill="#7a1838"/><rect x="2" y="0" width="1" height="1" fill="#7a1838"/><rect x="6" y="0" width="1" height="1" fill="#7a1838"/><rect x="7" y="0" width="1" height="1" fill="#7a1838"/><rect x="0" y="1" width="1" height="1" fill="#7a1838"/><rect x="1" y="1" width="1" height="1" fill="#ff4f7b"/><rect x="2" y="1" width="1" height="1" fill="#ff4f7b"/><rect x="3" y="1" width="1" height="1" fill="#7a1838"/><rect x="5" y="1" width="1" height="1" fill="#7a1838"/><rect x="6" y="1" width="1" height="1" fill="#ff4f7b"/><rect x="7" y="1" width="1" height="1" fill="#ff4f7b"/><rect x="8" y="1" width="1" height="1" fill="#7a1838"/><rect x="0" y="2" width="1" height="1" fill="#7a1838"/><rect x="1" y="2" width="1" height="1" fill="#ff4f7b"/><rect x="2" y="2" width="1" height="1" fill="#ffe0e8"/><rect x="3" y="2" width="1" height="1" fill="#ff4f7b"/><rect x="4" y="2" width="1" height="1" fill="#ff4f7b"/><rect x="5" y="2" width="1" height="1" fill="#ff4f7b"/><rect x="6" y="2" width="1" height="1" fill="#ff4f7b"/><rect x="7" y="2" width="1" height="1" fill="#d82c60"/><rect x="8" y="2" width="1" height="1" fill="#7a1838"/><rect x="0" y="3" width="1" height="1" fill="#7a1838"/><rect x="1" y="3" width="1" height="1" fill="#ff4f7b"/><rect x="2" y="3" width="1" height="1" fill="#ff4f7b"/><rect x="3" y="3" width="1" height="1" fill="#ff4f7b"/><rect x="4" y="3" width="1" height="1" fill="#ff4f7b"/><rect x="5" y="3" width="1" height="1" fill="#ff4f7b"/><rect x="6" y="3" width="1" height="1" fill="#d82c60"/><rect x="7" y="3" width="1" height="1" fill="#d82c60"/><rect x="8" y="3" width="1" height="1" fill="#7a1838"/><rect x="1" y="4" width="1" height="1" fill="#7a1838"/><rect x="2" y="4" width="1" height="1" fill="#ff4f7b"/><rect x="3" y="4" width="1" height="1" fill="#ff4f7b"/><rect x="4" y="4" width="1" height="1" fill="#ff4f7b"/><rect x="5" y="4" width="1" height="1" fill="#d82c60"/><rect x="6" y="4" width="1" height="1" fill="#d82c60"/><rect x="7" y="4" width="1" height="1" fill="#7a1838"/><rect x="2" y="5" width="1" height="1" fill="#7a1838"/><rect x="3" y="5" width="1" height="1" fill="#ff4f7b"/><rect x="4" y="5" width="1" height="1" fill="#d82c60"/><rect x="5" y="5" width="1" height="1" fill="#d82c60"/><rect x="6" y="5" width="1" height="1" fill="#7a1838"/><rect x="3" y="6" width="1" height="1" fill="#7a1838"/><rect x="4" y="6" width="1" height="1" fill="#d82c60"/><rect x="5" y="6" width="1" height="1" fill="#7a1838"/><rect x="4" y="7" width="1" height="1" fill="#7a1838"/></svg>';
@@ -1021,7 +1018,7 @@ function draw(){
   if(goalX!==null){R('#4a2e26',goalX,90,3,80);for(let a=0;a<4;a++)for(let b=0;b<3;b++)R((a+b)%2?'#fff':'#ff7f9f',goalX+3+a*7,90+b*7,7,7)}
   R('rgba(74,46,38,.18)',36,GROUND-1,24,3);
   put(who.pre+(y>0?'jump'+(jumps>1?1:0):'run'+f%4),30,GROUND-46-y);
-  for(const p of pops){const yy=p.y-(.6-p.a)*30;if(p.rub)eraseDraw(p);else if(p.ok)heart(p.x,yy,'#ff4f7b');else for(let d=-3;d<=3;d++){R('#6b3fa0',p.x+d,yy+d,2,2);R('#6b3fa0',p.x+d,yy-d,2,2)}}
+  for(const p of pops){const yy=p.y-(.6-p.a)*30;if(p.poof)poofDraw(p);else if(p.ok)heart(p.x,yy,'#ff4f7b');else for(let d=-3;d<=3;d++){R('#6b3fa0',p.x+d,yy+d,2,2);R('#6b3fa0',p.x+d,yy-d,2,2)}}
   R('#4a2e26',8,6,224,7);R('#fffaf6',9,7,222,5);R('#ff7f9f',9,7,Math.min(1,t/RUN)*222|0,5)}
  else if(state==='taste')tasteDraw(put);
  else if(state==='title'){put(hk(who.pre,f),84-((img[who.pre+'hula0'].width||40)-40),GROUND-92,2)}
