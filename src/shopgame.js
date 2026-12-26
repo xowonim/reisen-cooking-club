@@ -89,10 +89,10 @@ function ui(){
  box_.hidden=state!=='store'&&state!=='deco';res.hidden=!(state==='store'&&results);
  if(state==='store'){
   if(results){
-   res.innerHTML='<div class="head">'+(results.length>1?'10연 결과':'뽑기 결과')+'</div><div class="cards'+(results.length>1?'':' one')+'">'+results.map(r=>'<div class="gc s'+r.s+'"><img src="'+thumb(r.t,r.p)+'" alt=""><i>'+'★'.repeat(r.s)+'</i><span>'+partName(r.t,r.p)+'</span><b class="'+(r.dup?'dup':'')+'">'+(r.dup?'+'+BACK[r.s]+'원':'NEW')+'</b></div>').join('')+'</div>';
-   const n=results.length;box_.innerHTML=btn('again',(n>1?'한 번 더 10연':'한 번 더 뽑기')+'<small>'+(n>1?TEN:PRICE)+'원</small>','big main')+btn('ok','확인','big');
-   $('again').onclick=()=>pull(n);$('ok').onclick=()=>{results=null;ui()}}
-  else{box_.innerHTML=btn('one','1회 뽑기<small>'+PRICE+'원</small>','big')+btn('ten','10연 뽑기<small>'+TEN+'원 · 4성 이상 1개 확정</small>','big main')+'<div class="three">'+btn('godeco','꾸미기')+btn('odds','확률 보기')+btn('out','메인 화면')+'</div>';
+   res.innerHTML='<div class="head">'+(results.length>1?'10회 결과':'뽑기 결과')+'</div><div class="cards'+(results.length>1?'':' one')+'">'+results.map(r=>'<div class="gc s'+r.s+'"><img src="'+thumb(r.t,r.p)+'" alt=""><i>'+'★'.repeat(r.s)+'</i><span>'+partName(r.t,r.p)+'</span><b class="'+(r.dup?'dup':'')+'">'+(r.dup?'+'+BACK[r.s]+'원':'NEW')+'</b></div>').join('')+'</div>';
+   box_.innerHTML=btn('ok','확인','big main');
+   $('ok').onclick=()=>{results=null;ui();draw()}}
+  else{box_.innerHTML=btn('one','1회 뽑기<small>'+PRICE+'원</small>','big')+btn('ten','10회 뽑기<small>'+TEN+'원 · 4성 이상 1개 확정</small>','big main')+'<div class="three">'+btn('godeco','꾸미기')+btn('odds','확률 보기')+btn('out','메인 화면')+'</div>';
    $('one').onclick=()=>pull(1);$('ten').onclick=()=>pull(10);$('godeco').onclick=()=>go('deco');$('odds').onclick=odds;$('out').onclick=()=>go('title')}}
  else if(state==='deco'){
   const scroller=box_.querySelector('.grid'),at=scroller?scroller.scrollTop:0;
@@ -109,7 +109,7 @@ function detail(t,p){
 function odds(){
  const line=(a,b)=>'<li><span>'+a+'</span><span>'+b+'</span></li>',pct=n=>+n.toFixed(2)+'%';
  const sect=(n,list,rate)=>'<h4><span class="s'+n+'">'+'★'.repeat(n)+'</span><span>'+Math.round(rate*100)+'%</span></h4><ul>'+list.map(t=>line(THEMES[t].name+' '+PARTS.length+'종','각 '+pct(rate*100/(list.length*PARTS.length)))).join('')+'</ul>';
- popup('<div class="odds"><h3>일반 뽑기 확률</h3>'+sect(4,FOUR,RATE4)+sect(3,THREE,1-RATE4)+'<p>10연 뽑기는 4성 이상 1개 확정<br>중복 파츠는 3성 '+BACK[3]+'원, 4성 '+BACK[4]+'원을 돌려줘요</p></div><div class="row"><button type="button" id="infox">닫기</button></div>')}
+ popup('<div class="odds"><h3>일반 뽑기 확률</h3>'+sect(4,FOUR,RATE4)+sect(3,THREE,1-RATE4)+'<p>10회 뽑기는 4성 이상 1개 확정<br>중복 파츠는 3성 '+BACK[3]+'원, 4성 '+BACK[4]+'원을 돌려줘요</p></div><div class="row"><button type="button" id="infox">닫기</button></div>')}
 function pull(n){
  const cost=n>1?TEN:PRICE;
  if(shop.money<cost){popup('<h3>돈이 모자라요</h3><p>'+cost+'원이 필요해요<br>시식 코너에서 요리를 팔면 모을 수 있어요</p><div class="row"><button type="button" id="infox">닫기</button></div>');return}
