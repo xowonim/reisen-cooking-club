@@ -447,6 +447,7 @@ def uri(im):
 _g={'A':A};exec(open('gungjung.py').read(),_g)
 _s={};exec(open('sandwich.py').read(),_s);A.update(_s['ART'])
 _i={};exec(open('ing.py').read(),_i);A.update(_i['ICONS'])
+_d={};exec(open('don.py').read(),_d);A.update({k:_d[k]() for k in('tendon','sakedon','gyudon','tomatodon')})
 json.dump({k:uri(v) for k,v in A.items()},open('a.json','w'))
 sheet=Image.new('RGBA',(52*10,52*4),(255,228,235,255))
 for n,(k,v) in enumerate(A.items()):sheet.alpha_composite(v,((n%10)*52+2,(n//10)*52+2))
