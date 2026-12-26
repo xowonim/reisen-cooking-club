@@ -163,6 +163,7 @@ body.run #act{padding-block:30px;font-size:26px}
 #martui .grid em{display:flex;height:42px;margin-bottom:2px;align-items:center;justify-content:center;background:#e4d8d4;border-radius:4px}
 #martui .grid em svg{width:18px;height:20px}
 #gres{position:absolute;left:8px;right:8px;top:52px;bottom:6px;box-sizing:border-box;overflow:auto;padding:5px;background:var(--card);border:3px solid var(--ink);border-radius:8px;text-align:center}
+#c.roll{animation:roll .18s linear infinite}@keyframes roll{25%{transform:translate(-3px,1px)}75%{transform:translate(3px,-1px)}}
 #gres .head{font-size:17px;margin-bottom:4px}
 #gres .cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
 #gres .cards.one{grid-template-columns:120px;justify-content:center;margin-top:10px}
@@ -207,7 +208,7 @@ body.run #act{padding-block:30px;font-size:26px}
 <div id="loading"><style>#loading{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#ffe4eb;transition:opacity .25s}#loading.done{opacity:0;pointer-events:none}#loading svg{width:86px;height:14px;fill:#4a2e26}#loading p{margin:0;width:220px;height:22px;padding:3px;box-sizing:border-box;background:#fffaf6;border:3px solid #4a2e26;border-radius:8px}#loading i{display:block;height:100%;background:#ff7f9f;border-radius:3px;transform-origin:left;transform:scaleX(.05);animation:ld 5s cubic-bezier(.1,.7,.3,1) forwards}#loading.done i{animation:none;transform:scaleX(1)}@keyframes ld{to{transform:scaleX(.92)}}</style>
 </head>
 <body>
-<script>window.VER='2c38fb083c6e'</script><svg viewBox="0 0 43 7" shape-rendering="crispEdges" role="img" aria-label="LOADING"><path d="M0 0h1v1h-1zM0 1h1v1h-1zM0 2h1v1h-1zM0 3h1v1h-1zM0 4h1v1h-1zM0 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM6 3h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM12 1h1v1h-1zM16 1h1v1h-1zM12 2h1v1h-1zM16 2h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM12 4h1v1h-1zM16 4h1v1h-1zM12 5h1v1h-1zM16 5h1v1h-1zM12 6h1v1h-1zM16 6h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM18 1h1v1h-1zM22 1h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM18 3h1v1h-1zM22 3h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM18 5h1v1h-1zM22 5h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM25 1h1v1h-1zM25 2h1v1h-1zM25 3h1v1h-1zM25 4h1v1h-1zM25 5h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM28 0h1v1h-1zM32 0h1v1h-1zM28 1h1v1h-1zM29 1h1v1h-1zM32 1h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM32 2h1v1h-1zM28 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM28 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM28 5h1v1h-1zM31 5h1v1h-1zM32 5h1v1h-1zM28 6h1v1h-1zM32 6h1v1h-1zM35 0h1v1h-1zM36 0h1v1h-1zM37 0h1v1h-1zM38 0h1v1h-1zM34 1h1v1h-1zM34 2h1v1h-1zM34 3h1v1h-1zM36 3h1v1h-1zM37 3h1v1h-1zM38 3h1v1h-1zM34 4h1v1h-1zM38 4h1v1h-1zM34 5h1v1h-1zM38 5h1v1h-1zM35 6h1v1h-1zM36 6h1v1h-1zM37 6h1v1h-1zM40 6h1v1h-1zM42 6h1v1h-1z"/></svg><p><i></i></p></div>
+<script>window.VER='7a9eeafc189d'</script><svg viewBox="0 0 43 7" shape-rendering="crispEdges" role="img" aria-label="LOADING"><path d="M0 0h1v1h-1zM0 1h1v1h-1zM0 2h1v1h-1zM0 3h1v1h-1zM0 4h1v1h-1zM0 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM6 3h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM12 1h1v1h-1zM16 1h1v1h-1zM12 2h1v1h-1zM16 2h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM12 4h1v1h-1zM16 4h1v1h-1zM12 5h1v1h-1zM16 5h1v1h-1zM12 6h1v1h-1zM16 6h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM18 1h1v1h-1zM22 1h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM18 3h1v1h-1zM22 3h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM18 5h1v1h-1zM22 5h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM25 1h1v1h-1zM25 2h1v1h-1zM25 3h1v1h-1zM25 4h1v1h-1zM25 5h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM28 0h1v1h-1zM32 0h1v1h-1zM28 1h1v1h-1zM29 1h1v1h-1zM32 1h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM32 2h1v1h-1zM28 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM28 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM28 5h1v1h-1zM31 5h1v1h-1zM32 5h1v1h-1zM28 6h1v1h-1zM32 6h1v1h-1zM35 0h1v1h-1zM36 0h1v1h-1zM37 0h1v1h-1zM38 0h1v1h-1zM34 1h1v1h-1zM34 2h1v1h-1zM34 3h1v1h-1zM36 3h1v1h-1zM37 3h1v1h-1zM38 3h1v1h-1zM34 4h1v1h-1zM38 4h1v1h-1zM34 5h1v1h-1zM38 5h1v1h-1zM35 6h1v1h-1zM36 6h1v1h-1zM37 6h1v1h-1zM40 6h1v1h-1zM42 6h1v1h-1z"/></svg><p><i></i></p></div>
 <main>
 <h1>레이센의 두근두근 요리부 생활 ♡</h1>
 <div class="card">
@@ -350,7 +351,7 @@ const TRACKS={title:'bgm-main.m4a',intro:'bgm-recipe.m4a',run:'bgm-game.m4a'},bg
 try{navigator.audioSession.type='playback'}catch(e){}
 let jingleSrc=null;
 function jingle(k){if(mute||!ac||!bgmBuf[k])return false;const g=ac.createGain();g.gain.value=.5;g.connect(ac.destination);jingleSrc=ac.createBufferSource();jingleSrc.buffer=bgmBuf[k];jingleSrc.connect(g);jingleSrc.start();return true}
-function music(){if(jingleSrc&&(mute||state!=='end')){jingleSrc.stop();jingleSrc=null}const tr=['taste','store','deco'].includes(state)?'title':state,want=!bgmOff&&!document.hidden&&bgmBuf[tr]?tr:'';
+function music(){if(jingleSrc&&(mute||state!=='end')){jingleSrc.stop();jingleSrc=null}const tr=['taste','store','deco'].includes(state)?'title':state,want=!window.rolling&&!bgmOff&&!document.hidden&&bgmBuf[tr]?tr:'';
  if(want===bgmNow)return;
  if(bgmSrc){bgmSrc.stop();bgmSrc=null}
  bgmNow=want;if(!want)return;
@@ -1608,7 +1609,7 @@ function ui(){
   if(results){
    res.innerHTML='<div class="head">'+(results.length>1?'10회 결과':'뽑기 결과')+'</div><div class="cards'+(results.length>1?'':' one')+'">'+results.map(r=>'<div class="gc s'+r.s+'"><img src="'+thumb(r.t,r.p)+'" alt=""><i>'+'★'.repeat(r.s)+'</i><span>'+partName(r.t,r.p)+'</span><b class="'+(r.dup?'dup':'')+'">'+(r.dup?'+'+BACK[r.s]+'원':'NEW')+'</b></div>').join('')+'</div>';
    box_.innerHTML=btn('ok','확인','big main');
-   $('ok').onclick=()=>{results=null;ui();draw()}}
+   $('ok').onclick=()=>{results=null;window.rolling=false;music();ui();draw()}}
   else{box_.innerHTML=btn('one','1회 뽑기<small>'+PRICE+'원</small>','big')+btn('ten','10회 뽑기<small>'+TEN+'원 · 4성 이상 1개 확정</small>','big main')+'<div class="three">'+btn('godeco','꾸미기')+btn('odds','확률 보기')+btn('out','메인 화면')+'</div>';
    $('one').onclick=()=>pull(1);$('ten').onclick=()=>pull(10);$('godeco').onclick=()=>go('deco');$('odds').onclick=odds;$('out').onclick=()=>go('title')}}
  else if(state==='deco'){
@@ -1628,6 +1629,7 @@ function odds(){
  const sect=(n,list,rate)=>'<h4><span class="s'+n+'">'+'★'.repeat(n)+'</span><span>'+Math.round(rate*100)+'%</span></h4><ul>'+list.map(t=>line(THEMES[t].name+(n===4||t==='box'?' 테마':''),'각 '+pct(rate*100/(list.length*PARTS.length)))).join('')+'</ul>';
  popup('<div class="odds"><h3>일반 뽑기 확률</h3><div class="scroll" tabindex="0">'+sect(4,FOUR,RATE4)+sect(3,THREE,1-RATE4)+'<p>10회 뽑기는 4성 이상 1개 확정<br>중복 파츠는 3성 '+BACK[3]+'원, 4성 '+BACK[4]+'원을 돌려줘요</p></div></div><div class="row"><button type="button" id="infox">닫기</button></div>')}
 function pull(n){
+ if(window.rolling)return;
  const cost=n>1?TEN:PRICE;
  if(shop.money<cost){popup('<h3>돈이 모자라요</h3><p>'+cost+'원이 필요해요<br>시식 코너에서 요리를 팔면 모을 수 있어요</p><div class="row"><button type="button" id="infox">닫기</button></div>');return}
  shop.money-=cost;
@@ -1636,8 +1638,13 @@ function pull(n){
  if(n>=10&&!got.some(r=>r.s===4))got[n-1]=draw1(true);
  // everything is saved before it is shown, so leaving midway loses nothing
  for(const r of got){r.dup=has(r.t,r.p);if(r.dup)shop.money+=BACK[r.s];else deco.own[r.t+'.'+r.p]=1}
- keep();keepShop();results=got;coins();ui();
- [523,659,784].forEach((f,i)=>beep(f,.1,i*.07));if(got.some(r=>r.s===4))[1047,1319,1568].forEach((f,i)=>beep(f,.14,.28+i*.08))}
+ keep();keepShop();coins();
+ // the machine rattles first, with the music off until the result is closed
+ window.rolling=true;music();$('martui').style.pointerEvents='none';$('c').classList.add('roll');
+ [0,1,2,3,4,5].forEach(i=>beep(i%2?196:165,.035,i*.09));
+ [[131,.1,.62],[98,.12,.72],[165,.05,.9],[175,.03,1],[880,.04,1.14],[1760,.09,1.18]].forEach(n=>beep(...n));
+ setTimeout(()=>{$('martui').style.pointerEvents='';$('c').classList.remove('roll');results=got;ui();draw();
+  [523,659,784].forEach((f,i)=>beep(f,.1,i*.07));if(got.some(r=>r.s===4))[1047,1319,1568].forEach((f,i)=>beep(f,.14,.28+i*.08))},1400)}
 $('mart').onclick=()=>{audio();go('store')};
 const view0=view;
 view=()=>{view0();const t=state==='title',s=state==='store',d=state==='deco';$('mart').hidden=!t;

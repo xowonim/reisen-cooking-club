@@ -94,7 +94,7 @@ function ui(){
   if(results){
    res.innerHTML='<div class="head">'+(results.length>1?'10회 결과':'뽑기 결과')+'</div><div class="cards'+(results.length>1?'':' one')+'">'+results.map(r=>'<div class="gc s'+r.s+'"><img src="'+thumb(r.t,r.p)+'" alt=""><i>'+'★'.repeat(r.s)+'</i><span>'+partName(r.t,r.p)+'</span><b class="'+(r.dup?'dup':'')+'">'+(r.dup?'+'+BACK[r.s]+'원':'NEW')+'</b></div>').join('')+'</div>';
    box_.innerHTML=btn('ok','확인','big main');
-   $('ok').onclick=()=>{results=null;ui();draw()}}
+   $('ok').onclick=()=>{results=null;window.rolling=false;music();ui();draw()}}
   else{box_.innerHTML=btn('one','1회 뽑기<small>'+PRICE+'원</small>','big')+btn('ten','10회 뽑기<small>'+TEN+'원 · 4성 이상 1개 확정</small>','big main')+'<div class="three">'+btn('godeco','꾸미기')+btn('odds','확률 보기')+btn('out','메인 화면')+'</div>';
    $('one').onclick=()=>pull(1);$('ten').onclick=()=>pull(10);$('godeco').onclick=()=>go('deco');$('odds').onclick=odds;$('out').onclick=()=>go('title')}}
  else if(state==='deco'){
@@ -114,6 +114,7 @@ function odds(){
  const sect=(n,list,rate)=>'<h4><span class="s'+n+'">'+'★'.repeat(n)+'</span><span>'+Math.round(rate*100)+'%</span></h4><ul>'+list.map(t=>line(THEMES[t].name+(n===4||t==='box'?' 테마':''),'각 '+pct(rate*100/(list.length*PARTS.length)))).join('')+'</ul>';
  popup('<div class="odds"><h3>일반 뽑기 확률</h3><div class="scroll" tabindex="0">'+sect(4,FOUR,RATE4)+sect(3,THREE,1-RATE4)+'<p>10회 뽑기는 4성 이상 1개 확정<br>중복 파츠는 3성 '+BACK[3]+'원, 4성 '+BACK[4]+'원을 돌려줘요</p></div></div><div class="row"><button type="button" id="infox">닫기</button></div>')}
 function pull(n){
+ if(window.rolling)return;
  const cost=n>1?TEN:PRICE;
  if(shop.money<cost){popup('<h3>돈이 모자라요</h3><p>'+cost+'원이 필요해요<br>시식 코너에서 요리를 팔면 모을 수 있어요</p><div class="row"><button type="button" id="infox">닫기</button></div>');return}
  shop.money-=cost;
@@ -122,8 +123,13 @@ function pull(n){
  if(n>=10&&!got.some(r=>r.s===4))got[n-1]=draw1(true);
  // everything is saved before it is shown, so leaving midway loses nothing
  for(const r of got){r.dup=has(r.t,r.p);if(r.dup)shop.money+=BACK[r.s];else deco.own[r.t+'.'+r.p]=1}
- keep();keepShop();results=got;coins();ui();
- [523,659,784].forEach((f,i)=>beep(f,.1,i*.07));if(got.some(r=>r.s===4))[1047,1319,1568].forEach((f,i)=>beep(f,.14,.28+i*.08))}
+ keep();keepShop();coins();
+ // the machine rattles first, with the music off until the result is closed
+ window.rolling=true;music();$('martui').style.pointerEvents='none';$('c').classList.add('roll');
+ [0,1,2,3,4,5].forEach(i=>beep(i%2?196:165,.035,i*.09));
+ [[131,.1,.62],[98,.12,.72],[165,.05,.9],[175,.03,1],[880,.04,1.14],[1760,.09,1.18]].forEach(n=>beep(...n));
+ setTimeout(()=>{$('martui').style.pointerEvents='';$('c').classList.remove('roll');results=got;ui();draw();
+  [523,659,784].forEach((f,i)=>beep(f,.1,i*.07));if(got.some(r=>r.s===4))[1047,1319,1568].forEach((f,i)=>beep(f,.14,.28+i*.08))},1400)}
 $('mart').onclick=()=>{audio();go('store')};
 const view0=view;
 view=()=>{view0();const t=state==='title',s=state==='store',d=state==='deco';$('mart').hidden=!t;

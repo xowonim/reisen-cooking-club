@@ -147,6 +147,7 @@ body.run #act{padding-block:30px;font-size:26px}
 #martui .grid em{display:flex;height:42px;margin-bottom:2px;align-items:center;justify-content:center;background:#e4d8d4;border-radius:4px}
 #martui .grid em svg{width:18px;height:20px}
 #gres{position:absolute;left:8px;right:8px;top:52px;bottom:6px;box-sizing:border-box;overflow:auto;padding:5px;background:var(--card);border:3px solid var(--ink);border-radius:8px;text-align:center}
+#c.roll{animation:roll .18s linear infinite}@keyframes roll{25%{transform:translate(-3px,1px)}75%{transform:translate(3px,-1px)}}
 #gres .head{font-size:17px;margin-bottom:4px}
 #gres .cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
 #gres .cards.one{grid-template-columns:120px;justify-content:center;margin-top:10px}
@@ -331,7 +332,7 @@ const TRACKS={title:'bgm-main.m4a',intro:'bgm-recipe.m4a',run:'bgm-game.m4a'},bg
 try{navigator.audioSession.type='playback'}catch(e){}
 let jingleSrc=null;
 function jingle(k){if(mute||!ac||!bgmBuf[k])return false;const g=ac.createGain();g.gain.value=.5;g.connect(ac.destination);jingleSrc=ac.createBufferSource();jingleSrc.buffer=bgmBuf[k];jingleSrc.connect(g);jingleSrc.start();return true}
-function music(){if(jingleSrc&&(mute||state!=='end')){jingleSrc.stop();jingleSrc=null}const tr=['taste','store','deco'].includes(state)?'title':state,want=!bgmOff&&!document.hidden&&bgmBuf[tr]?tr:'';
+function music(){if(jingleSrc&&(mute||state!=='end')){jingleSrc.stop();jingleSrc=null}const tr=['taste','store','deco'].includes(state)?'title':state,want=!window.rolling&&!bgmOff&&!document.hidden&&bgmBuf[tr]?tr:'';
  if(want===bgmNow)return;
  if(bgmSrc){bgmSrc.stop();bgmSrc=null}
  bgmNow=want;if(!want)return;
