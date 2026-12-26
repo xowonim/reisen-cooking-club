@@ -657,7 +657,7 @@ function treat0(){
   return{art:null,name:menu.n}}
  const fk=menu.d==='friedrice'&&picked(k=>img['fried_'+k]);
  if(fk)return{art:img['fried_'+fk],name:({curry:'카레',chunjang:'춘장',miso:'미소',sauce:'데미글라스',mayo:'마요',syrup:'시럽',butter:'버터',sesameoil:'참기름',tuna:'참치',potato:'감자',broth:'국물'})[fk]+' 볶음밥'};
- const ok=menu.d==='om'&&picked(k=>['mayo','berry','blueberry','muscat','soy','chunjang','miso','gochujang','wasabi','syrup','sesameoil','sugar'].includes(k));
+ const ok=menu.d==='om'&&picked(k=>['mayo','blueberry','muscat','soy','chunjang','miso','gochujang','wasabi','syrup','sesameoil','sugar'].includes(k));
  if(ok)return{art:img['om_'+ok],name:(ok==='mayo'?'마요':NAME[ok]||'간장')+' 오므라이스'};
  const ck=menu.d==='cake'&&!['berry','blueberry','muscat'].some(f=>extras.includes(f))&&picked(k=>img['cake_'+k]);
  if(ck)return{art:img['cake_'+ck],name:({curry:'카레',soy:'간장',ketchup:'케첩',sauce:'데미글라스',syrup:'시럽',chunjang:'춘장',miso:'미소',gochujang:'고추장',sesameoil:'참기름',broth:'국물',mayo:'마요'})[ck]+' 케이크'};
@@ -956,7 +956,7 @@ const solo=()=>{if(menu.d!=='sushi'||!left().length)return;const h=Object.keys(S
  return h[0][1]?(h[0][1]>h[1][1]?h[0][0]:null):undefined};
 function finish(){
  const had=CHARS.filter(open_);
- state='end';const miss4=left();const sig=who.sig&&who.sig[menu.d];good=!!sig||pesto()||eomuk()||hamToast()||bap()||solo()!==undefined&&cookies>0&&!poisoned&&weird<=cookies||!trip()&&!poisoned&&!miss4.length&&cookies>0&&weird<=cookies;view();$('act').textContent='다시 요리하기';
+ state='end';const miss4=left();const sig=who.sig&&who.sig[menu.d];good=!(menu.d==='om'&&eaten.includes('berry'))&&(!!sig||pesto()||eomuk()||hamToast()||bap()||solo()!==undefined&&cookies>0&&!poisoned&&weird<=cookies||!trip()&&!poisoned&&!miss4.length&&cookies>0&&weird<=cookies);view();$('act').textContent='다시 요리하기';
  if(good){const x=sig?sig():pesto()?{art:img.pesto,name:'바질 페스토 파스타'}:eomuk()?{art:img.eomuk,name:'어묵볶이'}:hamToast()?{art:img.hamtoast,name:'햄치즈토스트'}:treat();art=x.art;$('msg').innerHTML='<b>'+x.name+'</b>'}
  else{fail=ruin(miss4);
   if(menu.d==='sandwich'&&extras.includes('oven'))fail={dish:fail.dish,art:toasted((typeof fail.art==='string'?img[fail.art]:fail.art)||img[fail.dish]),name:toastName(fail.name)};
