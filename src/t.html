@@ -171,7 +171,7 @@ sandwich:'pan oven cheese cream berry muscat butter meat onion cabbage pepper sa
 ramen:'soy miso salt mush spinach onion cabbage pepper sesameoil butter cheese fishcake carrot chili',
 gnocchi:'mush meat ham garlic basil pepper milk tomato spinach onion rosemary oil',
 friedrice:'furikake potato meat mush cheese garlic cabbage tofu salt pepper sesameoil butter sauce fishcake spinach salmon tomato gochujang chili ketchup nori danmuji mayo curry basil bonito',
-om:'salmon furikake cheese mush meat garlic salt pepper tomato milk spinach potato leek oil cream basil curry sauce mayo chili gochujang fishcake',
+om:'furikake cheese mush meat garlic salt pepper tomato milk spinach potato leek oil cream basil curry sauce mayo chili gochujang fishcake',
 cake:'muscat blueberry syrup cheese tea',
 roll:'berry blueberry muscat syrup tea coffee',
 ozoni:'mush salt pepper onion leek tofu cabbage egg nori',
@@ -314,10 +314,10 @@ function ruin(missing){
  if(key&&missing.includes(key)&&weird<=cookies&&cookies>0)return{dish:'fail2',name:'알룰로스 올리오'};
  // odd food: always cooked from whatever was eaten most
  if(top){const name=tag(top)+' '+menu.n;return menu.d==='friedrice'&&top==='blueberry'?{dish:'fail1',name}:{dish:menu.d,art:cook(menu.d,top),name}}
- return{dish:'bad',name:NAME[missing[0]]+' 빠진 '+menu.n}}
+ return{dish:'bad',name:(missing[0]?NAME[missing[0]]+' 빠진 ':'탄 ')+menu.n}}
 // a successful dish with whatever nice extra she picked up along the way
 function treat(){
- const plain=['salt','pepper','oil','milk'],ex=extras.filter(k=>!plain.includes(k)&&k!=='pan'&&k!=='oven'&&!(k==='potato'&&menu.d==='friedrice')&&!(k==='rosemary'&&menu.d==='ramen')&&!(k==='bonito'&&menu.d==='ozoni')&&!(k==='salmon'&&menu.d==='om'));
+ const plain=['salt','pepper','oil','milk'],ex=extras.filter(k=>!plain.includes(k)&&k!=='pan'&&k!=='oven'&&!(k==='potato'&&menu.d==='friedrice')&&!(k==='rosemary'&&menu.d==='ramen')&&!(k==='bonito'&&menu.d==='ozoni'));
  // hidden dish: mochi and cheese together
  if(menu.d==='okono'&&extras.includes('ricecake')&&extras.includes('cheese')){try{localStorage.setItem('mochi2','1')}catch(e){}found=true;return{art:mochi(),name:'모찌치즈 오코노미야끼'}}
  if(menu.d==='ramen'){const s=rnd([...new Set(extras.filter(x=>['soy','miso','salt'].includes(x)))]);
@@ -560,7 +560,7 @@ function update(dt){
    const ok=i.k==='cookie'||i.k in menu.need||fits(i.k)||spare(i.k);
    if(i.k==='airi'){meetAiri();pops.push({x:i.x,y:i.y,ok:true,a:.6});hud();return false}
    if(i.k==='cookie'){cookies=Math.min(LIMIT,cookies+1);beep(784);beep(1047,.1,.07)}
-   else if(spare(i.k)){beep(660,.06)}else if(fits(i.k)){extras.push(i.k);beep(880);beep(1319,.1,.07)}else if(ok){got[i.k]=(got[i.k]||0)+1;beep(880);beep(1175,.1,.07)}else{weird++;eaten.push(i.k);cookies=Math.max(0,cookies-1);beep(140,.2);if(i.k==='toad')poisoned=true}
+   else if(spare(i.k)){beep(660,.06)}else if(fits(i.k)){extras.push(i.k);beep(880);beep(1319,.1,.07)}else if(ok){got[i.k]=(got[i.k]||0)+1;beep(880);beep(1175,.1,.07)}else if(i.k==='salmon'&&menu.d==='om'){cookies=Math.max(0,cookies-1);beep(140,.2)}else{weird++;eaten.push(i.k);cookies=Math.max(0,cookies-1);beep(140,.2);if(i.k==='toad')poisoned=true}
    pops.push({x:i.x,y:i.y,ok,a:.6});hud();return false}
   return i.x>-20});
  if(cookies===0&&!trip()){finish();return}
