@@ -10,7 +10,7 @@ for k,m in sorted(ims.items(),key=lambda kv:-kv[1].height):
 sheet=Image.new('RGBA',(W,y+row))
 for k,(l,t,w,h) in box.items():sheet.paste(ims[k],(l,t))
 o=io.BytesIO();sheet.save(o,'PNG',optimize=True)
-s=open('t.html').read().replace('/*SHOP*/',open('themes.js').read()+open('shopgame.js').read()+open('settings.js').read()).replace('/*SHEET*/','data:image/png;base64,'+base64.b64encode(o.getvalue()).decode()).replace('/*BOX*/',json.dumps(box,separators=(',',':')))
+s=open('t.html').read().replace('/*SHOP*/',open('themes.js').read()+open('shopgame.js').read()+open('settings.js').read()+open('quest.js').read()).replace('/*SHEET*/','data:image/png;base64,'+base64.b64encode(o.getvalue()).decode()).replace('/*BOX*/',json.dumps(box,separators=(',',':')))
 open('chars.txt','w').write(s.split('const SHEET=')[0]+s[s.index('const img='):]+''.join(map(chr,range(32,127))))
 s=s.replace('/*FONT*/',"@font-face{font-family:'DanpungSaemmul';src:url(fonts/body.woff2) format('woff2');font-weight:400;font-display:swap}\n@font-face{font-family:'PixelFull13';src:url(fonts/title.woff2) format('woff2');font-weight:400;font-display:swap}")
 open('reisen-cooking-club.html','w').write(s)
