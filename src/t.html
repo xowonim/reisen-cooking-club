@@ -911,13 +911,24 @@ function finish(){
  if(!jingle(snd))(good?[523,659,784,1047]:[300,240,180,120]).forEach((f,i)=>beep(f,.18,i*.14))}
 let talkFor=0,nextTaunt=0,nextGlint=0,nextAiri=0,lastTaunt='';
 function talk(text,sec,cls){const b=$('talk');b.textContent=text;b.className=cls||'';b.hidden=false;talkFor=sec}
+// Art cuts the odd item in two: a swish through the air and a dull knock
+function slash(){if(mute||!ac)return;const s=ac.currentTime,n=ac.sampleRate*.18|0,buf=ac.createBuffer(1,n,ac.sampleRate),d=buf.getChannelData(0);
+ for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/n);
+ const src=ac.createBufferSource(),f=ac.createBiquadFilter(),v=ac.createGain();src.buffer=buf;f.type='bandpass';f.Q.value=2.5;f.frequency.setValueAtTime(900,s);f.frequency.exponentialRampToValueAtTime(6500,s+.16);v.gain.value=.3;src.connect(f).connect(v).connect(ac.destination);src.start(s);
+ const o=ac.createOscillator(),w=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(240,s+.1);o.frequency.exponentialRampToValueAtTime(60,s+.24);w.gain.setValueAtTime(.001,s);w.gain.setValueAtTime(.16,s+.1);w.gain.exponentialRampToValueAtTime(.001,s+.26);o.connect(w).connect(ac.destination);o.start(s);o.stop(s+.27)}
+function cutDraw(p){const q=.55-p.a,x=Math.round(p.x),y=Math.round(p.y-3),m=img[p.k],d=Math.max(0,q-.1);
+ // the two halves fly apart and drop
+ if(m&&m.width){const w=m.width,h=m.height;for(const side of [-1,1]){g.save();g.globalAlpha=Math.min(1,p.a*3);g.translate(x+side*d*55,y+side*d*25+d*d*220);g.rotate(side*d*3.5);g.beginPath();g.moveTo(-w/2,h/2);g.lineTo(w/2,-h/2);g.lineTo(side*w/2,side*h/2);g.closePath();g.clip();g.drawImage(m,-w/2,-h/2);g.restore()}}
+ // the blade's streak, thick in the middle
+ if(q<.21){const head=Math.min(1,q/.09)*44-22,tail=Math.max(0,(q-.1)/.14)*44-22;for(let s=Math.round(tail);s<=head;s++){const b=Math.abs(s)<8?4:Math.abs(s)<16?3:2;R('#e8335a',x+s-1,y-s-1,b+2,b+2)}
+  for(let s=Math.round(tail);s<=head;s++){const b=Math.abs(s)<8?4:Math.abs(s)<16?3:2;R('#fff',x+s,y-s,b,b)}}}
 function abilities(dt){
  if((talkFor-=dt)<=0)$('talk').hidden=true;
  else $('talk').style.bottom=((200-GROUND+48+y)/2)+'%';
  if(who.id==='art'){
   if(t>=nextTaunt){nextTaunt=t+8;lastTaunt=rnd(TAUNTS.filter(x=>x!==lastTaunt));talk(lastTaunt,3)}
   if(t>=nextGlint){const odd=i=>i.k!=='cookie'&&i.k!=='airi'&&!(i.k in menu.need)&&!fits(i.k)&&!spare(i.k),c=items.filter(i=>i.x>90&&i.x<230&&odd(i)).sort((a,b)=>a.x-b.x).slice(0,2);
-   if(c.length){items=items.filter(i=>!c.includes(i));c.forEach(i=>pops.push({x:i.x,y:i.y,ok:true,a:.6}));beep(988,.08);beep(1319,.1,.07);nextGlint=t+6}}}
+   if(c.length){items=items.filter(i=>!c.includes(i));c.forEach(i=>pops.push({x:i.x,y:i.y,k:i.k,cut:true,a:.55}));slash();nextGlint=t+6}}}
  if(who.id==='yuta'&&t>=nextAiri&&t<RUN&&!items.some(i=>i.x>215)){nextAiri=t+9;items.push({k:'airi',x:250,y:rnd(LV)})}}
 // dot-art heart for the bubble (a text heart turns into an emoji on phones)
 const LOVE='<svg viewBox="0 0 9 8" width="21" height="18.67" shape-rendering="crispEdges" aria-label="하트"><rect x="1" y="0" width="1" height="1" fill="#7a1838"/><rect x="2" y="0" width="1" height="1" fill="#7a1838"/><rect x="6" y="0" width="1" height="1" fill="#7a1838"/><rect x="7" y="0" width="1" height="1" fill="#7a1838"/><rect x="0" y="1" width="1" height="1" fill="#7a1838"/><rect x="1" y="1" width="1" height="1" fill="#ff4f7b"/><rect x="2" y="1" width="1" height="1" fill="#ff4f7b"/><rect x="3" y="1" width="1" height="1" fill="#7a1838"/><rect x="5" y="1" width="1" height="1" fill="#7a1838"/><rect x="6" y="1" width="1" height="1" fill="#ff4f7b"/><rect x="7" y="1" width="1" height="1" fill="#ff4f7b"/><rect x="8" y="1" width="1" height="1" fill="#7a1838"/><rect x="0" y="2" width="1" height="1" fill="#7a1838"/><rect x="1" y="2" width="1" height="1" fill="#ff4f7b"/><rect x="2" y="2" width="1" height="1" fill="#ffe0e8"/><rect x="3" y="2" width="1" height="1" fill="#ff4f7b"/><rect x="4" y="2" width="1" height="1" fill="#ff4f7b"/><rect x="5" y="2" width="1" height="1" fill="#ff4f7b"/><rect x="6" y="2" width="1" height="1" fill="#ff4f7b"/><rect x="7" y="2" width="1" height="1" fill="#d82c60"/><rect x="8" y="2" width="1" height="1" fill="#7a1838"/><rect x="0" y="3" width="1" height="1" fill="#7a1838"/><rect x="1" y="3" width="1" height="1" fill="#ff4f7b"/><rect x="2" y="3" width="1" height="1" fill="#ff4f7b"/><rect x="3" y="3" width="1" height="1" fill="#ff4f7b"/><rect x="4" y="3" width="1" height="1" fill="#ff4f7b"/><rect x="5" y="3" width="1" height="1" fill="#ff4f7b"/><rect x="6" y="3" width="1" height="1" fill="#d82c60"/><rect x="7" y="3" width="1" height="1" fill="#d82c60"/><rect x="8" y="3" width="1" height="1" fill="#7a1838"/><rect x="1" y="4" width="1" height="1" fill="#7a1838"/><rect x="2" y="4" width="1" height="1" fill="#ff4f7b"/><rect x="3" y="4" width="1" height="1" fill="#ff4f7b"/><rect x="4" y="4" width="1" height="1" fill="#ff4f7b"/><rect x="5" y="4" width="1" height="1" fill="#d82c60"/><rect x="6" y="4" width="1" height="1" fill="#d82c60"/><rect x="7" y="4" width="1" height="1" fill="#7a1838"/><rect x="2" y="5" width="1" height="1" fill="#7a1838"/><rect x="3" y="5" width="1" height="1" fill="#ff4f7b"/><rect x="4" y="5" width="1" height="1" fill="#d82c60"/><rect x="5" y="5" width="1" height="1" fill="#d82c60"/><rect x="6" y="5" width="1" height="1" fill="#7a1838"/><rect x="3" y="6" width="1" height="1" fill="#7a1838"/><rect x="4" y="6" width="1" height="1" fill="#d82c60"/><rect x="5" y="6" width="1" height="1" fill="#7a1838"/><rect x="4" y="7" width="1" height="1" fill="#7a1838"/></svg>';
@@ -991,7 +1002,7 @@ function draw(){
   if(goalX!==null){R('#4a2e26',goalX,90,3,80);for(let a=0;a<4;a++)for(let b=0;b<3;b++)R((a+b)%2?'#fff':'#ff7f9f',goalX+3+a*7,90+b*7,7,7)}
   R('rgba(74,46,38,.18)',36,GROUND-1,24,3);
   put(who.pre+(y>0?'jump'+(jumps>1?1:0):'run'+f%4),30,GROUND-46-y);
-  for(const p of pops){const yy=p.y-(.6-p.a)*30;if(p.ok)heart(p.x,yy,'#ff4f7b');else for(let d=-3;d<=3;d++){R('#6b3fa0',p.x+d,yy+d,2,2);R('#6b3fa0',p.x+d,yy-d,2,2)}}
+  for(const p of pops){const yy=p.y-(.6-p.a)*30;if(p.cut)cutDraw(p);else if(p.ok)heart(p.x,yy,'#ff4f7b');else for(let d=-3;d<=3;d++){R('#6b3fa0',p.x+d,yy+d,2,2);R('#6b3fa0',p.x+d,yy-d,2,2)}}
   R('#4a2e26',8,6,224,7);R('#fffaf6',9,7,222,5);R('#ff7f9f',9,7,Math.min(1,t/RUN)*222|0,5)}
  else if(state==='taste')tasteDraw(put);
  else if(state==='title'){put(hk(who.pre,f),84-((img[who.pre+'hula0'].width||40)-40),GROUND-92,2)}
