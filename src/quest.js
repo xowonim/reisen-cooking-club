@@ -1,7 +1,7 @@
-// daily quests: three small jobs that pay coins, rolled anew at midnight
+// daily quests: three small jobs that pay coins, rolled anew at 9 in the morning, when school starts
 (()=>{
 const REWARD=[100,100,200];
-const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const today=()=>{const d=new Date(Date.now()-9*36e5);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 let q=null;try{q=JSON.parse(localStorage.getItem('daily1')||'null')}catch(e){}
 const save=()=>{try{localStorage.setItem('daily1',JSON.stringify(q))}catch(e){}};
 function day(){
@@ -14,9 +14,10 @@ const dot=()=>{$('quest').classList.toggle('new',[0,1,2].some(ready))};
 function board(){
  popup('<h3>오늘의 퀘스트</h3><ul class="quests">'+jobs().map(([name,have,need],i)=>'<li><div>'+name+'<small>+'+REWARD[i]+'원 · '+Math.min(have,need)+'/'+need+'</small></div>'+
   (day().got[i]?'<button type="button" disabled>완료</button>':'<button type="button" data-q="'+i+'"'+(ready(i)?' class="main"':' disabled')+'>받기</button>')+'</li>').join('')+
-  '</ul><p><small>매일 밤 12시에 새로 바뀌어요</small></p><div class="row"><button type="button" id="infox">닫기</button></div>');
+  '</ul><p><small>매일 아침 9시에 새로 바뀌어요</small></p><div class="row"><button type="button" id="infox">닫기</button></div>');
  $('info').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const i=+b.dataset.q;if(!ready(i))return;
   day().got[i]=1;save();shop.money+=REWARD[i];keepShop();coins();dot();beep(988);beep(1319,.1,.08);beep(1568,.14,.16);board()})}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)dot()});
 $('quest').onclick=()=>{audio();board()};
 // a successful run of today's dish (any version of it) counts
 const stock0=stockDish;stockDish=function(){stock0();if(good&&!flip&&menu.n===day().dish){q.made=1;save();dot()}};
