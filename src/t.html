@@ -528,10 +528,11 @@ function banner(){
  let gone=false;const close=()=>{if(gone)return;gone=true;el.classList.add('out');setTimeout(()=>{el.remove();banners.shift();if(banners.length)banner()},350)};
  el.onclick=close;setTimeout(close,3800)}
 const trip=()=>menu.d==='steak'&&eaten.includes('perilla')&&eaten.includes('doenjang');
+const pesto=()=>menu.d==='pasta'&&!got.tomato&&got.basil>=3&&got.noodle>0&&cookies>0&&!poisoned&&weird<=cookies;
 function finish(){
  const had=CHARS.filter(open_);
- state='end';const miss4=left();const sig=who.sig&&who.sig[menu.d];good=!!sig||!trip()&&!poisoned&&!miss4.length&&cookies>0&&weird<=cookies;view();$('act').textContent='다시 요리하기';
- if(good){const x=sig?sig():treat();art=x.art;$('msg').innerHTML='<b>'+x.name+'</b>'}
+ state='end';const miss4=left();const sig=who.sig&&who.sig[menu.d];good=!!sig||pesto()||!trip()&&!poisoned&&!miss4.length&&cookies>0&&weird<=cookies;view();$('act').textContent='다시 요리하기';
+ if(good){const x=sig?sig():pesto()?{art:img.pesto,name:'바질 페스토 파스타'}:treat();art=x.art;$('msg').innerHTML='<b>'+x.name+'</b>'}
  else{fail=ruin(miss4);
   $('msg').innerHTML='<b>'+fail.name+'</b>'}
   if(good){const n=$('msg').textContent;saved.wins++;
@@ -575,7 +576,7 @@ function update(dt){
   const coming=k=>(got[k]||0)+items.filter(i=>i.k===k).length;
   const have=Object.keys(menu.need).reduce((n,k)=>n+Math.min(coming(k),menu.need[k]),0);
   const missing=Object.keys(menu.need).filter(k=>coming(k)<menu.need[k]);
-  const pool=[...new Set([...MENUS.flatMap(m=>Object.keys(m.need)),'muscat','berry','blueberry','cheese','ricecake','whisk','cutter','salmon','soy','miso','salt','wasabi','sauce','barley','oolong','blacktea','coffee','perilla','doenjang'])].filter(k=>!(k in menu.need)).concat(JUNK,JUNK,'ice','ice',menu.d==='steak'?['perilla','perilla','perilla','doenjang','doenjang','doenjang']:menu.d==='ocha'?['blacktea','blacktea','blacktea','barley','oolong','coffee','coffee','coffee']:menu.d==='currydish'?['berry','blueberry','berry']:menu.d==='okono'?['ricecake','ricecake','ricecake','cheese','cheese','cheese']:menu.d==='pancake'?['whisk','whisk','whisk','berry','berry','blueberry','blueberry','muscat','muscat']:menu.d==='cake'?['blueberry','blueberry','muscat','muscat']:menu.d==='gingerbread'?['cutter','cutter','cutter']:menu.d==='ramen'?['soy','soy','miso','miso','salt','salt']:menu.d==='gimbap'?['salmon','salmon','salmon']:menu.d==='tteok'?['wasabi','wasabi','wasabi']:menu.d==='sandwich'?['cheese','cheese','cheese','cream','cream','berry','berry','pan','pan','oven','oven']:menu.d==='pasta'||menu.d==='carbo'?['shrimp','shrimp','salmon','salmon']:menu.d==='tendon'?['salmon','salmon','meat','meat','tomato','tomato','tomato']:[]),nice=pool.filter(x=>fits(x)||TOOLS.includes(x));
+  const pool=[...new Set([...MENUS.flatMap(m=>Object.keys(m.need)),'muscat','berry','blueberry','cheese','ricecake','whisk','cutter','salmon','soy','miso','salt','wasabi','sauce','barley','oolong','blacktea','coffee','perilla','doenjang'])].filter(k=>!(k in menu.need)).concat(JUNK,JUNK,'ice','ice',menu.d==='steak'?['perilla','perilla','perilla','doenjang','doenjang','doenjang']:menu.d==='ocha'?['blacktea','blacktea','blacktea','barley','oolong','coffee','coffee','coffee']:menu.d==='currydish'?['berry','blueberry','berry']:menu.d==='pasta'&&!got.tomato?Array(8).fill('basil'):menu.d==='okono'?['ricecake','ricecake','ricecake','cheese','cheese','cheese']:menu.d==='pancake'?['whisk','whisk','whisk','berry','berry','blueberry','blueberry','muscat','muscat']:menu.d==='cake'?['blueberry','blueberry','muscat','muscat']:menu.d==='gingerbread'?['cutter','cutter','cutter']:menu.d==='ramen'?['soy','soy','miso','miso','salt','salt']:menu.d==='gimbap'?['salmon','salmon','salmon']:menu.d==='tteok'?['wasabi','wasabi','wasabi']:menu.d==='sandwich'?['cheese','cheese','cheese','cream','cream','berry','berry','pan','pan','oven','oven']:menu.d==='pasta'||menu.d==='carbo'?['shrimp','shrimp','salmon','salmon']:menu.d==='tendon'?['salmon','salmon','meat','meat','tomato','tomato','tomato']:[]),nice=pool.filter(x=>fits(x)||TOOLS.includes(x));
   let others=pool.filter(x=>!fits(x)&&!TOOLS.includes(x)).concat(menu.d==='nabe'?['toad','toad','toad']:[]);
   if(nice.length&&Math.random()<(menu.d==='okono'?.25:.15))others=nice;
   let k=have<due&&missing.length?rnd(missing):null;
