@@ -208,21 +208,21 @@ sushi:'salt sesameoil ginger leek perilla',
 jjajang:'rice egg carrot leek garlic shrimp mush chili pepper salt danmuji spinach cheese fishcake sesameoil',
 jjamppong:'rice garlic mush carrot egg fishcake spinach salt pepper gochujang soy sesameoil salmon tofu',
 tendon:'salmon meat onion potato nori leek pepper salt carrot fishcake spinach',
-sandwich:'curry blueberry shrimp salmon pan oven cheese cream berry muscat butter meat onion cabbage pepper salt fishcake mush potato carrot spinach tofu danmuji ricecake ramenmen rice garlic basil nori chili gochujang chunjang ketchup syrup perilla wasabi',
+sandwich:'curry blueberry shrimp salmon pan oven cheese cream berry muscat butter meat onion cabbage pepper salt fishcake mush',
 ramen:'soy miso salt mush spinach onion cabbage pepper sesameoil butter cheese fishcake carrot chili',
 gnocchi:'mush meat ham garlic basil pepper milk tomato spinach onion rosemary oil',
-friedrice:'tuna chunjang miso syrup broth shrimp furikake potato meat mush cheese garlic cabbage tofu salt pepper sesameoil butter sauce fishcake spinach salmon tomato gochujang chili ketchup nori danmuji mayo curry basil bonito',
-om:'soy chunjang miso wasabi syrup sesameoil sugar berry blueberry muscat furikake cheese mush meat garlic salt pepper tomato milk spinach potato leek oil cream basil curry sauce mayo chili gochujang fishcake',
-cake:'curry soy ketchup sauce chunjang miso gochujang sesameoil broth mayo muscat blueberry syrup cheese tea',
+friedrice:'shrimp furikake potato meat mush cheese garlic cabbage tofu salt pepper sesameoil butter sauce fishcake spinach salmon tomato gochujang chili ketchup nori danmuji mayo curry basil bonito',
+om:'furikake cheese mush meat garlic salt pepper tomato milk spinach potato leek oil cream basil curry sauce mayo chili gochujang fishcake',
+cake:'muscat blueberry syrup cheese tea',
 roll:'holly butter berry blueberry muscat syrup tea coffee',
 ozoni:'mush salt pepper onion leek tofu cabbage egg nori',
-currydish:'soy syrup chunjang miso gochujang sesameoil berry blueberry muscat tuna mayo basil mush cheese egg tomato garlic cabbage spinach milk butter salt pepper broth fishcake ricecake chili danmuji ketchup sauce ramenmen',
-nabe:'rice onion carrot ham potato salmon shrimp tuna nori furikake rosemary bonito crumbs noodle ramenmen tomato basil danmuji spinach ginger ricecake fishcake bread lettuce perilla flour sugar berry blueberry muscat curry chunjang miso sauce gochujang chili ketchup sesameoil syrup butter wasabi mayo ricecake ramenmen spinach fishcake onion carrot potato egg salt pepper gochujang chili nori rice sesameoil',
-ocha:'onion carrot ham potato shrimp tuna rosemary bonito crumbs noodle ramenmen tomato basil danmuji spinach ginger ricecake fishcake bread lettuce perilla flour sugar berry blueberry muscat tofu mush cabbage leek meat garlic curry chunjang miso sauce gochujang ketchup sesameoil syrup butter soy mayo barley oolong egg soy danmuji spinach mush leek sesameoil salt',
-steak:'rice onion carrot ham potato shrimp tuna nori furikake bonito crumbs noodle ramenmen tomato basil danmuji spinach ginger ricecake fishcake bread lettuce perilla flour sugar berry blueberry muscat mush cabbage leek tofu egg curry chunjang miso sauce gochujang chili ketchup soy sesameoil syrup wasabi mayo salmon onion mush potato tomato carrot basil sauce cheese wasabi mayo spinach',
-okono:'rice onion carrot ham potato salmon shrimp tuna nori furikake crumbs noodle ramenmen tomato basil danmuji spinach ginger fishcake bread lettuce perilla sugar berry blueberry muscat mush leek garlic tofu curry chunjang miso gochujang chili ketchup soy sesameoil syrup wasabi chili cheese fishcake onion leek salt ramenmen oil mush ricecake nori spinach ham',
-hamburg:'rice carrot ham potato salmon shrimp tuna nori furikake bonito noodle ramenmen tomato basil danmuji spinach ginger ricecake fishcake bread lettuce perilla flour sugar berry blueberry muscat mush cabbage leek garlic tofu curry chunjang miso gochujang chili ketchup soy sesameoil syrup wasabi butter mayo cheese mush garlic tomato butter ketchup potato mayo rice spinach carrot',
-pasta:'curry chunjang miso sauce gochujang chili ketchup soy sesameoil syrup wasabi mayo berry blueberry muscat tuna shrimp salmon mush meat ham cheese pepper butter spinach egg chili cream milk gochujang fishcake',
+currydish:'basil mush cheese egg tomato garlic cabbage spinach milk butter salt pepper broth fishcake ricecake chili danmuji ketchup sauce ramenmen',
+nabe:'ricecake ramenmen spinach fishcake onion carrot potato egg salt pepper gochujang chili nori rice sesameoil',
+ocha:'barley oolong egg soy danmuji spinach mush leek sesameoil salt',
+steak:'salmon onion mush potato tomato carrot basil sauce cheese wasabi mayo spinach',
+okono:'chili cheese fishcake onion leek salt ramenmen oil mush ricecake nori spinach ham',
+hamburg:'cheese mush garlic tomato butter ketchup potato mayo rice spinach carrot',
+pasta:'shrimp salmon mush meat ham cheese pepper butter spinach egg chili cream milk gochujang fishcake',
 carbo:'bread shrimp salmon onion mush meat salt butter spinach oil basil cream leek chili tomato gochujang bonito nori',
 gimbap:'furikake cheese meat fishcake cabbage mayo salt salmon gochujang wasabi tofu mush chili',
 pancake:'whisk muscat berry blueberry cream cheese salt tea ham',
@@ -590,6 +590,8 @@ function melt(x,food){
 function treat(){
  const r=treat0(),oven=menu.d==='sandwich'&&extras.includes('oven');
  return oven?{art:toasted(r.art||img.sandwich),name:toastName(r.name)}:r}
+// an extra that suits the dish comes first; with none, whatever was eaten by mistake shows up
+const picked=f=>extras.find(f)||(extras.some(k=>GOOD[menu.d].includes(k)&&!TOOLS.includes(k))?undefined:eaten.find(f));
 function treat0(){
  const plain=['salt','pepper','oil','milk'],ex=extras.filter(k=>!plain.includes(k)&&!(k==='bread'&&menu.d==='carbo')&&!(k==='butter'&&menu.d==='roll')&&k!=='pan'&&k!=='oven'&&!(k==='potato'&&menu.d==='friedrice')&&!(k==='rosemary'&&menu.d==='ramen')&&!(k==='bonito'&&menu.d==='ozoni'));
  // hidden dish: mochi and cheese together
@@ -607,26 +609,28 @@ function treat0(){
  if(menu.d==='sushi'){const o=Object.keys(SUSHI).map(k=>[k,(got[k]||0)-menu.need[k]]).sort((a,b)=>b[1]-a[1]);
   if(o[0][1]>=2&&o[0][1]>o[1][1]){const [a,n]=SUSHI[o[0][0]];return{art:img[a],name:n}}
   return{art:null,name:menu.n}}
- const fk=menu.d==='friedrice'&&extras.find(k=>img['fried_'+k]);
+ const fk=menu.d==='friedrice'&&picked(k=>img['fried_'+k]);
  if(fk)return{art:img['fried_'+fk],name:({curry:'카레',chunjang:'춘장',miso:'미소',sauce:'데미글라스',mayo:'마요',syrup:'시럽',butter:'버터',sesameoil:'참기름',tuna:'참치',potato:'감자',broth:'국물'})[fk]+' 볶음밥'};
- const ok=menu.d==='om'&&['mayo','berry','blueberry','muscat','soy','chunjang','miso','gochujang','wasabi','syrup','sesameoil','sugar'].find(k=>extras.includes(k));
+ const ok=menu.d==='om'&&picked(k=>['mayo','berry','blueberry','muscat','soy','chunjang','miso','gochujang','wasabi','syrup','sesameoil','sugar'].includes(k));
  if(ok)return{art:img['om_'+ok],name:(ok==='mayo'?'마요':NAME[ok]||'간장')+' 오므라이스'};
- const ck=menu.d==='cake'&&!['berry','blueberry','muscat'].some(f=>extras.includes(f))&&extras.find(k=>img['cake_'+k]);
+ const ck=menu.d==='cake'&&!['berry','blueberry','muscat'].some(f=>extras.includes(f))&&picked(k=>img['cake_'+k]);
  if(ck)return{art:img['cake_'+ck],name:({curry:'카레',soy:'간장',ketchup:'케첩',sauce:'데미글라스',syrup:'시럽',chunjang:'춘장',miso:'미소',gochujang:'고추장',sesameoil:'참기름',broth:'국물',mayo:'마요'})[ck]+' 케이크'};
- const cr=menu.d==='currydish'&&extras.find(k=>img['curry_'+k]);
+ const cr=menu.d==='currydish'&&picked(k=>img['curry_'+k]);
  if(cr)return{art:img['curry_'+cr],name:(({soy:'간장',sauce:'데미글라스',broth:'국물',mayo:'마요'})[cr]||NAME[cr])+' 카레라이스'};
- const nb=menu.d==='nabe'&&extras.find(k=>img['nabe_'+k]);
+ const nb=menu.d==='nabe'&&picked(k=>img['nabe_'+k]);
  if(nb)return{art:img['nabe_'+nb],name:(({sauce:'데미글라스',mayo:'마요',noodle:'파스타면',crumbs:'빵가루',chili:'매콤',ramenmen:'면사리'})[nb]||NAME[nb])+' 버섯전골'};
- const oc=menu.d==='ocha'&&extras.find(k=>img['ocha_'+k]);
+ const oc=menu.d==='ocha'&&picked(k=>img['ocha_'+k]);
  if(oc)return{art:img['ocha_'+oc],name:(({sauce:'데미글라스',mayo:'마요',noodle:'파스타면',crumbs:'빵가루',ramenmen:'면사리',soy:'간장'})[oc]||NAME[oc])+' '+menu.n};
- const st=menu.d==='steak'&&extras.find(k=>img['steak_'+k]);
+ const st=menu.d==='steak'&&picked(k=>img['steak_'+k]);
  if(st)return{art:img['steak_'+st],name:(({sauce:'데미글라스',mayo:'마요',noodle:'파스타면',crumbs:'빵가루',ramenmen:'면사리',soy:'간장',chili:'매콤'})[st]||NAME[st])+' '+menu.n};
- const oo=menu.d==='okono'&&extras.find(k=>img['okono_'+k]);
+ const oo=menu.d==='okono'&&picked(k=>img['okono_'+k]);
  if(oo)return{art:img['okono_'+oo],name:(({mayo:'마요',noodle:'파스타면',crumbs:'빵가루',ramenmen:'면사리',soy:'간장',chili:'매콤'})[oo]||NAME[oo])+' '+menu.n};
- const hm=menu.d==='hamburg'&&extras.find(k=>img['hamburg_'+k]);
+ const hm=menu.d==='hamburg'&&picked(k=>img['hamburg_'+k]);
  if(hm)return{art:img['hamburg_'+hm],name:(({mayo:'마요',noodle:'파스타면',ramenmen:'면사리',soy:'간장',chili:'매콤'})[hm]||NAME[hm])+' '+menu.n};
- const ps=menu.d==='pasta'&&extras.find(k=>img['pasta_'+k]);
+ const ps=menu.d==='pasta'&&picked(k=>img['pasta_'+k]);
  if(ps)return{art:img['pasta_'+ps],name:(({sauce:'데미글라스',mayo:'마요',soy:'간장',chili:'매콤'})[ps]||NAME[ps])+' '+menu.n};
+ const ox=menu.d==='sandwich'&&!ex.length&&picked(k=>img['sandx_'+k]);
+ if(ox)return{art:img['sandx_'+ox],name:NAME[ox]+' 샌드위치'};
  if(!ex.length)return{art:null,name:menu.n};
  const n=k=>ex.filter(x=>x===k).length,k=[...ex].reverse().sort((a,b)=>n(b)-n(a))[0];
  const special=dressed(k);if(special)return special;
@@ -645,7 +649,7 @@ function treat0(){
  if(menu.d==='sandwich'&&extras.includes('cheese')&&!extras.includes('cream'))return{art:img.cheesesand,name:'치즈 샌드위치'};
  const fill=menu.d==='sandwich'&&['shrimp','salmon'].find(x=>extras.includes(x));
  if(fill)return{art:img[fill+'sand'],name:NAME[fill]+' 샌드위치'};
- const own=menu.d==='sandwich'&&extras.find(k=>img['sandx_'+k]);
+ const own=menu.d==='sandwich'&&picked(k=>img['sandx_'+k]);
  if(own)return{art:img['sandx_'+own],name:NAME[own]+' 샌드위치'};
  if(menu.d==='tendon'&&extras.includes('salmon'))return{art:img.sakedon,name:'사케동'};
  if(menu.d==='tendon'&&extras.includes('meat'))return{art:img.gyudon,name:'규동'};
