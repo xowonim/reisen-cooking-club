@@ -531,9 +531,34 @@ function buchim(odd,burnt){
    for(let j=0;j<12;j++){q.fillStyle=j%3?'#ffd878':'#b8681c';q.fillRect(1+R(w+1),1+R(h+1),1+(j%4===0),1)}
    x.drawImage(p,a-2,b-2)})}
  return c}
+// any other result (special dish, Reisen dish, added toppings) is pressed flat and fried as it looks
+function jeonOf(src,burnt){
+ const mk=()=>{const c=document.createElement('canvas');c.width=48;c.height=32;return c},c=mk(),x=c.getContext('2d');
+ const oval=(col,cx,cy,rx,ry)=>{x.fillStyle=col;for(let j=Math.ceil(cy-ry);j<=cy+ry;j++){const w=rx*Math.sqrt(Math.max(0,1-((j-cy)/ry)**2)),l=Math.round(cx-w);x.fillRect(l,j,Math.round(cx+w)-l+1,1)}};
+ oval('#4a2e26',23.5,19.5,23.5,11.5);oval('#fffaf4',23.5,19.5,22.5,10.5);oval('#e4d8d0',23.5,20.5,18.5,7.5);
+ oval('#4a2e26',23.5,16,21.5,11.5);oval('#a2561a',23.5,16,20.5,10.5);oval('#eab45a',23.5,16,19,9);
+ // lift the food off its plate or bowl
+ const s=mk(),g=s.getContext('2d');g.drawImage(src,0,0,48,32);const d=g.getImageData(0,0,48,32),p=d.data;
+ const skip=['255,255,255','225,232,245','215,228,248','100,170,130','72,134,100','176,224,196'];
+ const rim={tendon:19,ocha:20,nabe:19,ramen:19,tteok:24,tteokguk:22,ozoni:22}[menu.d]||28,food=new Uint8Array(1536);
+ for(let j=0;j<rim;j++)for(let i=0;i<48;i++){const n=j*48+i,q=p[n*4]+','+p[n*4+1]+','+p[n*4+2];if(p[n*4+3]&&q!=='74,46,38'&&!skip.includes(q))food[n]=1}
+ let l=47,r=0,a=31,b=0;
+ for(let n=0;n<1536;n++){const i=n%48,j=n/48|0,near=[n-1,n+1,n-48,n+48].some(m=>food[m]);
+  if(food[n]){l=Math.min(l,i);r=Math.max(r,i);a=Math.min(a,j);b=Math.max(b,j)}
+  else if(!(p[n*4+3]&&near&&j<rim))p[n*4+3]=0}
+ g.putImageData(d,0,0);
+ if(r>=l){const f=mk(),h=f.getContext('2d');h.imageSmoothingEnabled=false;
+  h.drawImage(s,l,a,r-l+1,b-a+1,6,8,36,17);
+  h.globalCompositeOperation='source-atop';h.fillStyle=burnt?'rgba(80,32,8,.34)':'rgba(226,140,30,.22)';h.fillRect(0,0,48,32);
+  // keep it inside the batter
+  h.globalCompositeOperation='destination-in';h.fillStyle='#000';h.beginPath();h.ellipse(24,16.5,19,9,0,0,7);h.fill();x.drawImage(f,0,0)}
+ let n=menu.d.length*31+r;const R=m=>(n=(n*73+41)%9973)%m;
+ for(let k=0;k<22;k++){const t=R(628)/100,q=k<14?1:.6;x.fillStyle=k%3?'#b8701f':'#ffd878';x.fillRect(Math.round(23.5+18*q*Math.cos(t)),Math.round(16+8*q*Math.sin(t)),2,1)}
+ return c}
 function flipStart(){
  flip=null;if(who.id!=='atsushi'||art==='tower')return;
- flip={at:performance.now(),img:buchim([...new Set(eaten)],!good),name:$('msg').textContent+' 부침',step:0}}
+ const shown=good?art:fail.art||fail.dish,plain=!shown||$('msg').textContent===menu.n;
+ flip={at:performance.now(),img:plain?buchim([...new Set(eaten)],!good):jeonOf(typeof shown==='string'?img[shown]:shown,!good),name:$('msg').textContent+' 부침',step:0}}
 function flipDraw(put){
  const s=(performance.now()-flip.at)/1000,a=good?art:fail.art,p=Math.max(0,Math.min(1,(s-1)/1.2));
  const before=a?(typeof a==='string'?img[a]:a):img[good?menu.d:fail.dish];

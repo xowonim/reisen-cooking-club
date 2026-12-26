@@ -5,7 +5,7 @@ def _C(h,a=255):return tuple(int(h[i:i+2],16) for i in (0,2,4))+(a,)
 def _jeon(dish):
     R=random.Random(sum(map(ord,dish)));im=Image.new('RGBA',(48,32));d=ImageDraw.Draw(im)
     d.ellipse([0,8,47,31],fill=K);d.ellipse([1,9,46,30],fill=_C('fffaf4'));d.ellipse([5,13,42,28],fill=_C('e4d8d0'))
-    base={'friedrice':'f2c65c','om':'ffd23c','cake':'f6d9a0','currydish':'d98a1c','nabe':'e2a23e','ocha':'b9bc6a','steak':'9a4e2a','okono':'d9892f','hamburg':'86441f','pasta':'e2602c','carbo':'f7df8e','gimbap':'f7c948','pancake':'e9a447','gnocchi':'f1cf74','ramen':'efb84a','gingerbread':'b06a2c','siryu':'c9842e','tteok':'e04a28','roll':'f2c878','tteokguk':'f0d488','ozoni':'ecc878'}[dish]
+    base={'friedrice':'f2c65c','om':'ffd23c','cake':'f6d9a0','currydish':'d98a1c','nabe':'e2a23e','ocha':'b9bc6a','steak':'9a4e2a','okono':'d9892f','hamburg':'86441f','pasta':'e2602c','carbo':'f7df8e','gimbap':'f7c948','pancake':'e9a447','gnocchi':'f1cf74','ramen':'efb84a','gingerbread':'b06a2c','siryu':'c9842e','tteok':'e04a28','roll':'f2c878','tteokguk':'f0d488','ozoni':'ecc878','sandwich':'f0c474','tendon':'eab45a'}[dish]
     cake=Image.new('RGBA',(48,32));c=ImageDraw.Draw(cake)
     pts=[]
     for n in range(40):   # a slightly ragged edge, like batter in a pan
@@ -124,6 +124,17 @@ def _jeon(dish):
         for x,y in((28,9),(14,21)):t.chord([x,y,x+9,y+8],180,360,fill=_C('f0748c'));t.rectangle([x+1,y+4,x+8,y+5],fill=_C('ffffff'))
         for x,y in((23,11),(34,16)):t.ellipse([x,y,x+4,y+4],fill=_C('f07628'));t.point((x+2,y+2),fill=_C('ffd678'))
         dots('4e9844',10,3,2)
+    elif dish=='sandwich':   # two triangle halves dipped and fried flat
+        for pts in([(8,10),(8,23),(25,23)],[(20,9),(39,9),(39,22)]):
+            t.polygon(pts,fill=_C('fff0c8'),outline=_C('a8621e'))
+        for k,col in enumerate(('68b038','e8403a','ffc428','f49aa4')):
+            t.line([(10+k,11),(25,21-k)],fill=_C(col));t.line([(23+k*1,10),(38,21-k*1)],fill=_C(col))
+    elif dish=='tendon':   # shrimp tempura and rice pressed together
+        dots('fff4d0',45);dots('8a4a14',12,2,1)
+        for x,y in((9,12),(24,10),(18,19)):
+            t.line([(x,y+4),(x+11,y)],fill=_C('b8701c'),width=6);t.line([(x+1,y+4),(x+10,y+1)],fill=_C('ffc84c'),width=3)
+            t.polygon([(x+11,y),(x+15,y-3),(x+14,y+2)],fill=_C('e8402c'))
+        t.ellipse([31,17,38,22],fill=_C('8a5430'),outline=_C('4a2a18'));t.line([(33,20),(36,20)],fill=_C('f3ddb8'));leaf(10,19)
     elif dish=='tteok':
         for x,y,s in((9,14,1),(16,9,-1),(24,13,1),(30,9,-1),(17,19,-1),(29,19,1)):
             t.line([(x,y+(2 if s<0 else 0)),(x+8,y+(0 if s<0 else 2))],fill=_C('8e2010'),width=5);t.line([(x+1,y+(2 if s<0 else 0)),(x+7,y+(0 if s<0 else 2))],fill=_C('ff8a5a'),width=3)
@@ -138,5 +149,5 @@ def _jeon(dish):
     for _ in range(9):
         a=R.random()*6.28;x=int(23.5+17*math.cos(a));y=int(16+8*math.sin(a));c.line([(x,y),(x+1,y)],fill=_C('b8701f'))
     im.alpha_composite(outline(cake));return im
-_J=['friedrice','om','cake','currydish','nabe','ocha','steak','okono','hamburg','pasta','carbo','gimbap','pancake','gnocchi','ramen','gingerbread','tteok','siryu','roll','tteokguk','ozoni']
+_J=['friedrice','om','cake','currydish','nabe','ocha','steak','okono','hamburg','pasta','carbo','gimbap','pancake','gnocchi','ramen','gingerbread','tteok','siryu','roll','tteokguk','ozoni','sandwich','tendon']
 for _d in _J:A['bc_'+_d]=_jeon(_d)
