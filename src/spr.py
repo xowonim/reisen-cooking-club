@@ -458,6 +458,7 @@ _sx={};exec(open('sandx.py').read(),_sx);A.update({'sandx_'+k:_sx['sand'](k) for
 _fx={'uri':uri,'A':A};exec(open('friedx.py').read().replace("json.load(open('a.json'))['friedrice']","uri(A['friedrice'])"),_fx);A.update({'fried_'+k:_fx['fried'](k) for k in _fx['F']})
 _ox={'uri':uri,'A':A};exec(open('omx.py').read(),_ox)
 A.update({'om_'+k:_ox['fruit'](k) for k in ('berry','blueberry','muscat')});A['om_mayo']=_ox['mayo']();A.update({'om_'+k:_ox['om'](k) for k in _ox['S']})
+_ck={'uri':uri,'A':A};exec(open('cakex.py').read().replace("A=json.load(open('a.json'))",'').replace("A['cake']","uri(A['cake'])"),_ck);A.update({'cake_'+k:_ck['make'](k) for k in _ck['F']})
 json.dump({k:uri(v) for k,v in A.items()},open('a.json','w'))
 sheet=Image.new('RGBA',(52*10,52*4),(255,228,235,255))
 for n,(k,v) in enumerate(A.items()):sheet.alpha_composite(v,((n%10)*52+2,(n//10)*52+2))
