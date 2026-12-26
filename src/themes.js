@@ -51,7 +51,7 @@ school:{name:'낡은 교실',
 ramen:{name:'라멘 가게',
  wall(){R('#d9a86c',0,0,240,200);for(let x=0;x<240;x+=16){R('#c08f55',x,0,1,140);R('#e6bb82',x+1,0,1,140)}R('#3a2418',0,88,240,8);R('#5a3a28',0,89,240,2)},
  curtain(x){R(O,x+11,19,70,4);R('#8a5e3a',x+12,20,68,2);for(let i=0;i<4;i++){const a=x+13+i*16,h=23;box(a,22,17,h,'#c8332c','#7a1a16');R('#e0564c',a+2,24,2,h-5)}
-  text('라',x+37,33,14,'#fff4e0',true);text('멘',x+53,33,14,'#fff4e0',true)},
+  ['라','멘','라','멘'].forEach((c,i)=>text(c,x+21+i*16,33,14,'#fff4e0',true))},
  decor(x){
   /* menu boards */
   [['쇼유',84],['미소',121]].forEach(([s,a])=>{box(x+a,6,36,20,'#f4ead0','#5a3a28');text(s,x+a+18,16,15,'#3a2418',true)});
