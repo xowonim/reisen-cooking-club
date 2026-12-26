@@ -88,3 +88,30 @@ def chunjang():
     d.ellipse([6,2,11,6],fill=_C('2e180c'));d.line([(7,4),(9,3)],fill=_C('8a5c3c'))
     d.line([(11,4),(15,0)],fill=_C('b8bcc8'),width=2)
     return _out(im)
+
+def _rice(d,box,seed):
+    R=random.Random(seed);x0,y0,x1,y1=box
+    d.ellipse(box,fill=_C('fffaf0'));d.chord(box,20,160,fill=_C('ece0cc'))
+    cx,cy,rx,ry=(x0+x1)/2,(y0+y1)/2,(x1-x0)/2,(y1-y0)/2
+    for i in range(26):
+        x,y=int(cx+R.uniform(-.7,.7)*rx),int(cy+R.uniform(-.65,.5)*ry)
+        d.line([(x,y),(x+1,y)],fill=_C(R.choice(('ffffff','ffffff','dccbb0'))))
+def jjajangbap():   # white rice on one side, black bean sauce lapping against it
+    im=Image.new('RGBA',(48,32));d=ImageDraw.Draw(im)
+    d.ellipse([2,14,45,30],fill=_C('ffffff'));d.ellipse([5,16,42,28],fill=_C('e1e8f5'))
+    _rice(d,[7,7,27,26],4)
+    d.polygon([(22,13),(28,10),(35,12),(41,17),(42,22),(37,26),(28,27),(20,25),(23,21),(20,17)],fill=_C('1e0c04'))
+    d.polygon([(25,14),(30,12),(36,14),(39,19),(37,23),(30,24),(25,23),(26,19)],fill=_C('42200e'))
+    chunks(d,[(27,15),(33,16),(29,20),(35,21),(24,23),(31,13)],8)
+    d.line([(27,13),(31,12)],fill=_C('c08860'));d.point([(37,18),(26,21),(33,24)],fill=_C('fff4e0'))
+    cucumber(d,10,7)
+    return _out(im)
+def jjamppongbap():  # the same spicy soup with a mound of rice in the middle
+    im=jjamppong();d=ImageDraw.Draw(im)
+    _rice(d,[15,7,32,19],12)
+    d.arc([15,7,32,19],20,160,fill=_C('f07a28'),width=2)
+    d.arc([15,7,32,19],180,360,fill=_C('c8b49c'))
+    for x,y in((17,9),(27,15),(20,16)):
+        d.polygon([(x,y+2),(x+2,y),(x+5,y+1),(x+3,y+3)],fill=_C('8ccc50'));d.line([(x+1,y+2),(x+3,y+1)],fill=_C('eef8c8'))
+    d.point([(23,9),(29,11),(19,13),(25,14)],fill=_C('e4401c'))
+    return im
