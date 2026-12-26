@@ -461,6 +461,7 @@ A.update({'om_'+k:_ox['fruit'](k) for k in ('berry','blueberry','muscat')});A['o
 _ck={'uri':uri,'A':A};exec(open('cakex.py').read().replace("A=json.load(open('a.json'))",'').replace("A['cake']","uri(A['cake'])"),_ck);A.update({'cake_'+k:_ck['make'](k) for k in _ck['F']})
 _cu={'uri':uri,'A':A};exec(open('curryx.py').read(),_cu);A.update({'curry_'+k:_cu['make'](k) for k in _cu['F']})
 _nb={'uri':uri,'A':A};exec(open('nabex.py').read(),_nb);A.update({'nabe_'+k:_nb['make'](k) for k in _nb['F_ALL']})
+_oc={'uri':uri,'A':A};exec(open('ochax.py').read(),_oc);A.update({'ocha_'+k:_oc['make'](k) for k in _oc['F_ALL']})
 json.dump({k:uri(v) for k,v in A.items()},open('a.json','w'))
 sheet=Image.new('RGBA',(52*10,52*4),(255,228,235,255))
 for n,(k,v) in enumerate(A.items()):sheet.alpha_composite(v,((n%10)*52+2,(n//10)*52+2))
