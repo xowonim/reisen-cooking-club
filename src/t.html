@@ -211,7 +211,7 @@ pancake:'whisk muscat berry blueberry cream cheese salt tea ham',
 tteok:'chunjang sauce meat cheese egg onion cabbage garlic ham carrot ramenmen mush mayo sesameoil nori spinach potato rice curry milk cream'}).map(([d,v])=>[d,v.split(' ')]));
 const TOOLS=['knife','pan','oven','whisk','pot','kettle','tongs','spatula','mat'];
 const spare=k=>TOOLS.includes(k)&&!(menu.d==='sandwich'&&['pan','oven'].includes(k))&&!(k in menu.need)&&!(k==='whisk'&&menu.d==='pancake');
-const fits=k=>GOOD[menu.d].includes(k);
+const fits=k=>!(k in menu.need)&&GOOD[menu.d].includes(k);  // recipe ingredients are always counted
 const JUNK=['blueberry'];
 // failed versions drawn from the original dishes
 // signature disasters only come from what she actually ate
