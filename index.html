@@ -61,7 +61,7 @@ button:focus-visible{outline:3px solid #4a7dff;outline-offset:2px}
 #order img{display:block;width:72px;margin:0 auto;image-rendering:pixelated}
 #shelf{background:var(--card);border:3px solid var(--ink);border-radius:8px;box-shadow:0 4px 0 var(--ink);padding:8px;overflow:hidden}
 #shelf ul{display:flex;gap:4px;margin:0;padding:0 0 6px;list-style:none;overflow-x:auto;touch-action:pan-x}
-#shelf li{flex:0 0 84px;text-align:center;font-size:14px;line-height:17px;word-break:keep-all;touch-action:pan-x;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+#shelf li{flex:0 0 84px;text-align:center;font-size:14px;line-height:17px;word-break:keep-all;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
 #shelf li img{display:block;width:72px;margin:0 auto 4px;image-rendering:pixelated;pointer-events:none}
 #shelf li b{display:block;font-weight:400;color:#ff4f8b}
 #shelf p{margin:0;padding:24px 0;text-align:center;font-size:15px}
@@ -1096,14 +1096,22 @@ function shelf(){
  $('shelf').innerHTML=list.length?'<ul>'+list.map(([n,e],i)=>'<li data-i="'+i+'"><img src="'+e.src+'" alt="">'+n+'<b>x '+e.c+'</b></li>').join('')+'</ul>':'<p>아직 만들어 둔 요리가 없어요</p>';
  $('shelf').querySelectorAll('li').forEach(li=>dragDish(li,list[li.dataset.i][0]))}
 function dragDish(li,name){
- let from=null,ghost=null;
- const stop=()=>{from=null;if(ghost){ghost.remove();ghost=null}};
- li.onpointerdown=e=>{from=[e.clientX,e.clientY]};
+ // the page handles both gestures itself: a mostly sideways swipe scrolls the shelf (with a little glide),
+ // anything that leans upward picks the dish up, even at a slant from the far ends of the row
+ let from=null,ghost=null,mode=null,last=0,v=0;
+ const ul=li.parentNode,stop=()=>{from=mode=null;if(ghost){ghost.remove();ghost=null}};
+ li.onpointerdown=e=>{cancelAnimationFrame(ul.glide);stop();from=[e.clientX,e.clientY];last=e.clientX;v=0;li.setPointerCapture(e.pointerId)};
  li.onpointermove=e=>{if(!from)return;
   const dx=e.clientX-from[0],dy=e.clientY-from[1];
-  if(!ghost){if(dy>-8||Math.abs(dy)<Math.abs(dx))return;ghost=document.createElement('img');ghost.id='ghost';ghost.alt='';ghost.src=shop.stock[name].src;document.body.appendChild(ghost);li.setPointerCapture(e.pointerId)}
+  if(!mode){if(Math.hypot(dx,dy)<8)return;
+   mode=dy<0&&(-dy>Math.abs(dx)*.45||ul.scrollWidth<=ul.clientWidth)?'drag':'scroll';
+   if(mode==='drag'){ghost=document.createElement('img');ghost.id='ghost';ghost.alt='';ghost.src=shop.stock[name].src;document.body.appendChild(ghost)}}
+  if(mode==='scroll'){v=last-e.clientX;ul.scrollLeft+=v;last=e.clientX;return}
   ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px'};
- li.onpointerup=e=>{if(ghost){const r=$('stage').getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)serve(name)}stop()};
+ li.onpointerup=e=>{
+  if(mode==='drag'){const r=$('stage').getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)serve(name)}
+  else if(mode==='scroll'){const go=()=>{if(Math.abs(v)<1)return;ul.scrollLeft+=v;v*=.92;ul.glide=requestAnimationFrame(go)};go()}
+  stop()};
  li.onpointercancel=stop}
 function serve(name){
  const e=shop.stock[name];if(!guest||guest.mode!=='wait'||!e||e.c<1)return;
