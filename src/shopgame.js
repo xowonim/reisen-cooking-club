@@ -41,7 +41,7 @@ tasteDraw=put=>taste0((k,x,y,s)=>k==='table'&&using('table')!=='reisen'?tableNow
 const thumbs={};
 function thumb(t,p){const key=t+'.'+p;if(thumbs[key])return thumbs[key];
  g.save();const T=THEMES[t];let a;g.drawImage(wallOf(t),0,0);
- if(p==='wall')a=[84,4,60,60];
+ if(p==='wall')a=t==='art'?[0,0,60,60]:[84,4,60,60];
  else if(p==='curtain'){window_(0);T.curtain(0);a=[8,12,76,62]}
  else if(p==='decor'){T.decor(0);a=t==='yuta'?[66,0,110,130]:[80,2,84,100]}
  else if(p==='cab'){T.cab(0);T.cab(56);a=[0,134,66,36]}
