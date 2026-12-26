@@ -464,6 +464,7 @@ _nb={'uri':uri,'A':A};exec(open('nabex.py').read(),_nb);A.update({'nabe_'+k:_nb[
 _oc={'uri':uri,'A':A};exec(open('ochax.py').read(),_oc);A.update({'ocha_'+k:_oc['make'](k) for k in _oc['F_ALL']})
 _st={'uri':uri,'A':A};exec(open('steakx.py').read(),_st);A.update({'steak_'+k:_st['make'](k) for k in _st['F_ALL']})
 _ok={'uri':uri,'A':A};exec(open('okonox.py').read(),_ok);A.update({'okono_'+k:_ok['make'](k) for k in _ok['F_ALL']})
+_hm={'uri':uri,'A':A};exec(open('hamx.py').read(),_hm);A.update({'hamburg_'+k:_hm['make'](k) for k in _hm['F_ALL']})
 json.dump({k:uri(v) for k,v in A.items()},open('a.json','w'))
 sheet=Image.new('RGBA',(52*10,52*4),(255,228,235,255))
 for n,(k,v) in enumerate(A.items()):sheet.alpha_composite(v,((n%10)*52+2,(n//10)*52+2))

@@ -203,7 +203,7 @@ nabe:'rice onion carrot ham potato salmon shrimp tuna nori furikake rosemary bon
 ocha:'onion carrot ham potato shrimp tuna rosemary bonito crumbs noodle ramenmen tomato basil danmuji spinach ginger ricecake fishcake bread lettuce perilla flour sugar berry blueberry muscat tofu mush cabbage leek meat garlic curry chunjang miso sauce gochujang ketchup sesameoil syrup butter soy mayo barley oolong egg soy danmuji spinach mush leek sesameoil salt',
 steak:'rice onion carrot ham potato shrimp tuna nori furikake bonito crumbs noodle ramenmen tomato basil danmuji spinach ginger ricecake fishcake bread lettuce perilla flour sugar berry blueberry muscat mush cabbage leek tofu egg curry chunjang miso sauce gochujang chili ketchup soy sesameoil syrup wasabi mayo salmon onion mush potato tomato carrot basil sauce cheese wasabi mayo spinach',
 okono:'rice onion carrot ham potato salmon shrimp tuna nori furikake bonito crumbs noodle ramenmen tomato basil danmuji spinach ginger fishcake bread lettuce perilla sugar berry blueberry muscat mush leek garlic tofu curry chunjang miso gochujang chili ketchup soy sesameoil syrup wasabi mayo chili cheese fishcake onion leek salt ramenmen oil mush ricecake nori spinach ham',
-hamburg:'cheese mush garlic tomato butter ketchup potato mayo rice spinach carrot',
+hamburg:'rice carrot ham potato salmon shrimp tuna nori furikake bonito noodle ramenmen tomato basil danmuji spinach ginger ricecake fishcake bread lettuce perilla flour sugar berry blueberry muscat mush cabbage leek garlic tofu curry chunjang miso gochujang chili ketchup soy sesameoil syrup wasabi butter mayo cheese mush garlic tomato butter ketchup potato mayo rice spinach carrot',
 pasta:'shrimp salmon mush meat ham cheese pepper butter spinach egg chili cream milk gochujang fishcake',
 carbo:'bread shrimp salmon onion mush meat salt butter spinach oil basil cream leek chili tomato gochujang bonito nori',
 gimbap:'furikake cheese meat fishcake cabbage mayo salt salmon gochujang wasabi tofu mush chili',
@@ -605,6 +605,8 @@ function treat0(){
  if(st)return{art:img['steak_'+st],name:(({sauce:'데미글라스',mayo:'마요',noodle:'파스타면',crumbs:'빵가루',ramenmen:'면사리',soy:'간장',chili:'매콤'})[st]||NAME[st])+' '+menu.n};
  const oo=menu.d==='okono'&&extras.find(k=>img['okono_'+k]);
  if(oo)return{art:img['okono_'+oo],name:(({mayo:'마요',noodle:'파스타면',crumbs:'빵가루',ramenmen:'면사리',soy:'간장',chili:'매콤'})[oo]||NAME[oo])+' '+menu.n};
+ const hm=menu.d==='hamburg'&&extras.find(k=>img['hamburg_'+k]);
+ if(hm)return{art:img['hamburg_'+hm],name:(({mayo:'마요',noodle:'파스타면',ramenmen:'면사리',soy:'간장',chili:'매콤'})[hm]||NAME[hm])+' '+menu.n};
  if(!ex.length)return{art:null,name:menu.n};
  const n=k=>ex.filter(x=>x===k).length,k=[...ex].reverse().sort((a,b)=>n(b)-n(a))[0];
  const special=dressed(k);if(special)return special;
