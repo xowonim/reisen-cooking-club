@@ -1118,10 +1118,10 @@ function dragDish(li,name){
 function serve(name){
  const e=shop.stock[name];if(!guest||guest.mode!=='wait'||!e||e.c<1)return;
  const dish=new Image();dish.src=e.src;e.c--;
- const o=shop.order,[mode,line,pay]=o.g?VISITORS[o.g].react(name,e):fills(o,name,e)?['happy',name!==o.n?'오잉, 뭐지?<br>그래도 맛있다!':'맛있다!',o.v||SPECIALS.includes(name)?20:10]:['angry',reisen(name,e)?'끔찍해!!':'이게 뭐야!!',0];
+ const o=shop.order,[mode,line,pay]=o.g?VISITORS[o.g].react(name,e):fills(o,name,e)?['happy',name!==o.n?'오잉, 뭐지?<br>그래도 맛있다!':'맛있다!',o.v||SPECIALS.includes(name)?20:10]:reisen(name,e)?['gross','우욱..<br>끔찍해..!!',0]:['angry','이게 뭐야!!',0];
  shop.money+=pay;if(!e.c)delete shop.stock[name];
  shop.order=null;keepShop();
- guest={...guest,mode,t:0,dish};
+ guest={...guest,mode,t:0,dish,face:mode==='gross'?guest.face+'_x':guest.face};
  orderBubble(line+(pay?'<br>+ '+pay+'원':''));coins();shelf();
  if(pay){beep(988);beep(1319,.1,.08);beep(1568,.14,.16)}else{beep(220,.18);beep(165,.24,.18)}}
 function openTaste(){state='taste';art=null;flip=null;nextOrder();shelf();view()}
@@ -1131,10 +1131,12 @@ function tasteDraw(put){
  put(hk(who.pre,Math.floor(clock*5)),4-((img[who.pre+'hula0'].width||40)-40),GROUND-92,2);
  if(guest){guest.t+=dt;
   if(guest.mode==='come'){guest.x-=90*dt;if(guest.x<=142){guest.x=142;guest.mode='wait';ask()}}
-  else if(guest.mode!=='wait'&&guest.t>1.3){$('order').hidden=true;guest.x+=(guest.mode==='angry'?140:80)*dt}
+  else if(guest.mode!=='wait'&&guest.t>(guest.mode==='gross'?2:1.3)){$('order').hidden=true;guest.x+=(guest.mode==='angry'?140:guest.mode==='gross'?170:80)*dt}
+  else if(guest.mode==='gross')guest.x=142+Math.min(16,guest.t*40)+(Math.floor(clock*24)%2?2:-2);  // recoils and shudders
   const walking=guest.mode==='come'||guest.x>142,bob=walking?Math.floor(clock*9)%2*2:0,m=img[guest.face];
-  if(m.width){g.save();if(guest.x>142&&guest.mode!=='come'){g.translate(guest.x+96,0);g.scale(-1,1);g.drawImage(m,0,GROUND-92-bob,96,96)}else g.drawImage(m,Math.round(guest.x),GROUND-92-bob,96,96);g.restore()}
+  if(m.width){g.save();if(guest.x>142&&guest.mode!=='come'&&!(guest.mode==='gross'&&guest.t<=2)){g.translate(guest.x+96,0);g.scale(-1,1);g.drawImage(m,0,GROUND-92-bob,96,96)}else g.drawImage(m,Math.round(guest.x),GROUND-92-bob,96,96);g.restore()}
   if(guest.mode==='angry'){const x=Math.round(guest.x)+64,y=78+(Math.floor(clock*8)%2);for(const [a,b,w,h] of [[0,3,4,2],[3,0,2,5],[9,3,4,2],[8,0,2,5],[0,8,4,2],[3,8,2,5],[9,8,4,2],[8,8,2,5]])R('#e0303c',x+a,y+b,w,h)}
+  if(guest.mode==='gross')for(let i=0;i<3;i++){const x=Math.round(guest.x)+22+i*24,y=74-((clock*14+i*9)%18);R('#8fb83c',x,y,6,6);R('#c8e070',x+1,y+1,2,2)}
   if(guest.mode==='happy')for(let i=0;i<4;i++)heart(Math.round(guest.x)+20+i*17,96-((clock*24+i*11)%30),'#ff4f7b')}
  put('table',84,138);
  if(guest&&guest.dish&&guest.dish.width&&guest.mode!=='wait'){const d=guest.dish,h=d.height;g.drawImage(d,96,152-h,48,h)}

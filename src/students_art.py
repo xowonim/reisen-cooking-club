@@ -3,7 +3,7 @@ from PIL import Image,ImageDraw
 WH=(250,250,255,255);WHd=(204,208,224,255);VEST=(78,66,126,255);VD=(58,48,100,255)
 def _sleg(d,hip,foot):
     d.line([hip,foot],fill=(44,42,54,255),width=4);x,y=foot;d.rectangle([x-2,y,x+3,y+2],fill=(112,72,58,255))
-def student(n):   # classmates with faces of their own: the cast's eyes and hair detail, in quiet natural colours
+def student(n,yuck=False):   # classmates with faces of their own: the cast's eyes and hair detail, in quiet natural colours
     hair,hd,hl,eye,style,vest,mouth=[
      ((92,72,74),(68,52,56),(142,116,116),(112,84,92),'messy',True,'smile'),
      ((166,118,86),(128,88,64),(208,166,128),(140,98,60),'bob',False,'open'),
@@ -47,6 +47,18 @@ def student(n):   # classmates with faces of their own: the cast's eyes and hair
     if n==2:   # thin glasses on one of them
         for x in(16,25):d.rectangle([x,18,x+6,24],outline=(120,108,120,255))
         d.line([(22,20),(25,20)],fill=(120,108,120,255))
+    if yuck:   # horrified: pale forehead, gloom lines, shrunken pupils, a wobbling open mouth
+        px=head.load()
+        for y in range(15,23):
+            for x in range(15,33):
+                if px[x,y]==S:px[x,y]=(176,184,224,255) if y<19 else (206,200,228,255)
+        d=ImageDraw.Draw(head)
+        for x in(20,23,24):d.line([(x,14),(x,18 if x!=23 else 17)],fill=(92,96,168,255))
+        for x in(16,26):d.rectangle([x,18,x+5,24],fill=S)
+        d.line([(16,18),(20,21),(16,23)],fill=K);d.line([(31,18),(27,21),(31,23)],fill=K)     # eyes squeezed shut > <
+        d.rectangle([21,25,27,28],fill=(110,44,66,255));d.line([(21,25),(22,26),(23,25),(24,26),(25,25),(26,26),(27,25)],fill=K);d.line([(22,29),(26,29)],fill=K)
+        d.polygon([(31,15),(33,19),(31,20),(30,19)],fill=(150,208,250,255),outline=K)
+        for x in(15,29):d.line([(x,25),(x+1,24)],fill=(176,184,224,255))
     head=_bare(head,36,32)
     im=Image.new('RGBA',(48,48))
     if style in('ponytail','long'):im.alpha_composite(outline(back))
@@ -63,4 +75,4 @@ def table():
 def coin():
     c=Image.new('RGBA',(14,14));d=ImageDraw.Draw(c);d.ellipse([1,1,12,12],fill=(255,206,60,255));d.ellipse([4,4,9,9],outline=(214,150,20,255));d.point((5,3),fill=(255,246,190,255))
     return outline(c)
-A.update({'stu%d'%i:student(i) for i in range(6)});A['table']=table();A['coin']=coin()
+A.update({'stu%d'%i:student(i) for i in range(6)});A.update({'stu%d_x'%i:student(i,True) for i in range(6)});A['table']=table();A['coin']=coin()
