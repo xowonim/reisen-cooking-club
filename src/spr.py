@@ -451,7 +451,7 @@ _d={};exec(open('don.py').read(),_d);A.update({k:_d[k]() for k in('tendon','sake
 _c={};exec(open('chinese.py').read(),_c);A.update({k:_c[k]() for k in('jjajang','jjamppong','chunjang','jjajangbap','jjamppongbap')})
 _f={};exec(open('fruitroll.py').read(),_f);A.update({'roll_'+k:_f['fruitroll'](k) for k in('muscat','berry','blueberry')})
 _s={};exec(open('sushi.py').read(),_s);A.update({k:_s[k]() for k in('sushi','tuna')});A.update({'sushi_'+k:_s['row'](k) for k in('salmon','tuna','shrimp')});A.update({'sushi_egg':_s['egg2'](),'sushi_futo':_s['futo2']()})
-exec(open('students_art.py').read())
+exec(open('students_art.py').read());exec(open('guests_art.py').read())
 json.dump({k:uri(v) for k,v in A.items()},open('a.json','w'))
 sheet=Image.new('RGBA',(52*10,52*4),(255,228,235,255))
 for n,(k,v) in enumerate(A.items()):sheet.alpha_composite(v,((n%10)*52+2,(n//10)*52+2))
