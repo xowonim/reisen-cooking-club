@@ -201,7 +201,7 @@ ozoni:'mush salt pepper onion leek tofu cabbage egg nori',
 currydish:'soy syrup chunjang miso gochujang sesameoil berry blueberry muscat tuna mayo basil mush cheese egg tomato garlic cabbage spinach milk butter salt pepper broth fishcake ricecake chili danmuji ketchup sauce ramenmen',
 nabe:'rice onion carrot ham potato salmon shrimp tuna nori furikake rosemary bonito crumbs noodle ramenmen tomato basil danmuji spinach ginger ricecake fishcake bread lettuce perilla flour sugar berry blueberry muscat curry chunjang miso sauce gochujang chili ketchup sesameoil syrup butter wasabi mayo ricecake ramenmen spinach fishcake onion carrot potato egg salt pepper gochujang chili nori rice sesameoil',
 ocha:'onion carrot ham potato shrimp tuna rosemary bonito crumbs noodle ramenmen tomato basil danmuji spinach ginger ricecake fishcake bread lettuce perilla flour sugar berry blueberry muscat tofu mush cabbage leek meat garlic curry chunjang miso sauce gochujang ketchup sesameoil syrup butter soy mayo barley oolong egg soy danmuji spinach mush leek sesameoil salt',
-steak:'salmon onion mush potato tomato carrot basil sauce cheese wasabi mayo spinach',
+steak:'rice onion carrot ham potato shrimp tuna nori furikake bonito crumbs noodle ramenmen tomato basil danmuji spinach ginger ricecake fishcake bread lettuce perilla flour sugar berry blueberry muscat mush cabbage leek tofu egg curry chunjang miso sauce gochujang chili ketchup soy sesameoil syrup wasabi mayo salmon onion mush potato tomato carrot basil sauce cheese wasabi mayo spinach',
 okono:'chili cheese fishcake onion leek salt ramenmen oil mush ricecake nori spinach ham',
 hamburg:'cheese mush garlic tomato butter ketchup potato mayo rice spinach carrot',
 pasta:'shrimp salmon mush meat ham cheese pepper butter spinach egg chili cream milk gochujang fishcake',
@@ -601,6 +601,8 @@ function treat0(){
  if(nb)return{art:img['nabe_'+nb],name:(({sauce:'데미글라스',mayo:'마요',noodle:'파스타면',crumbs:'빵가루',chili:'매콤',ramenmen:'면사리'})[nb]||NAME[nb])+' 버섯전골'};
  const oc=menu.d==='ocha'&&extras.find(k=>img['ocha_'+k]);
  if(oc)return{art:img['ocha_'+oc],name:(({sauce:'데미글라스',mayo:'마요',noodle:'파스타면',crumbs:'빵가루',ramenmen:'면사리',soy:'간장'})[oc]||NAME[oc])+' '+menu.n};
+ const st=menu.d==='steak'&&extras.find(k=>img['steak_'+k]);
+ if(st)return{art:img['steak_'+st],name:(({sauce:'데미글라스',mayo:'마요',noodle:'파스타면',crumbs:'빵가루',ramenmen:'면사리',soy:'간장',chili:'매콤'})[st]||NAME[st])+' '+menu.n};
  if(!ex.length)return{art:null,name:menu.n};
  const n=k=>ex.filter(x=>x===k).length,k=[...ex].reverse().sort((a,b)=>n(b)-n(a))[0];
  const special=dressed(k);if(special)return special;
