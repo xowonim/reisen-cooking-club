@@ -110,7 +110,7 @@ function detail(t,p){
 function odds(){
  const line=(a,b)=>'<li><span>'+a+'</span><span>'+b+'</span></li>',pct=n=>+n.toFixed(2)+'%';
  const sect=(n,list,rate)=>'<h4><span class="s'+n+'">'+'★'.repeat(n)+'</span><span>'+Math.round(rate*100)+'%</span></h4><ul>'+list.map(t=>line(THEMES[t].name+' '+PARTS.length+'종','각 '+pct(rate*100/(list.length*PARTS.length)))).join('')+'</ul>';
- popup('<div class="odds"><h3>일반 뽑기 확률</h3>'+sect(4,FOUR,RATE4)+sect(3,THREE,1-RATE4)+'<p>10회 뽑기는 4성 이상 1개 확정<br>중복 파츠는 3성 '+BACK[3]+'원, 4성 '+BACK[4]+'원을 돌려줘요</p></div><div class="row"><button type="button" id="infox">닫기</button></div>')}
+ popup('<div class="odds"><h3>일반 뽑기 확률</h3><div class="scroll" tabindex="0">'+sect(4,FOUR,RATE4)+sect(3,THREE,1-RATE4)+'<p>10회 뽑기는 4성 이상 1개 확정<br>중복 파츠는 3성 '+BACK[3]+'원, 4성 '+BACK[4]+'원을 돌려줘요</p></div></div><div class="row"><button type="button" id="infox">닫기</button></div>')}
 function pull(n){
  const cost=n>1?TEN:PRICE;
  if(shop.money<cost){popup('<h3>돈이 모자라요</h3><p>'+cost+'원이 필요해요<br>시식 코너에서 요리를 팔면 모을 수 있어요</p><div class="row"><button type="button" id="infox">닫기</button></div>');return}
