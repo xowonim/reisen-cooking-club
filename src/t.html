@@ -194,7 +194,7 @@ sandwich:'curry blueberry shrimp salmon pan oven cheese cream berry muscat butte
 ramen:'soy miso salt mush spinach onion cabbage pepper sesameoil butter cheese fishcake carrot chili',
 gnocchi:'mush meat ham garlic basil pepper milk tomato spinach onion rosemary oil',
 friedrice:'tuna chunjang miso syrup broth shrimp furikake potato meat mush cheese garlic cabbage tofu salt pepper sesameoil butter sauce fishcake spinach salmon tomato gochujang chili ketchup nori danmuji mayo curry basil bonito',
-om:'furikake cheese mush meat garlic salt pepper tomato milk spinach potato leek oil cream basil curry sauce mayo chili gochujang fishcake',
+om:'soy chunjang miso wasabi syrup sesameoil sugar berry blueberry muscat furikake cheese mush meat garlic salt pepper tomato milk spinach potato leek oil cream basil curry sauce mayo chili gochujang fishcake',
 cake:'muscat blueberry syrup cheese tea',
 roll:'holly butter berry blueberry muscat syrup tea coffee',
 ozoni:'mush salt pepper onion leek tofu cabbage egg nori',
@@ -609,6 +609,8 @@ function treat0(){
  if(fill)return{art:img[fill+'sand'],name:NAME[fill]+' 샌드위치'};
  const fk=menu.d==='friedrice'&&extras.find(k=>img['fried_'+k]);
  if(fk)return{art:img['fried_'+fk],name:({curry:'카레',chunjang:'춘장',miso:'미소',sauce:'데미글라스',mayo:'마요',syrup:'시럽',butter:'버터',sesameoil:'참기름',tuna:'참치',potato:'감자',broth:'국물'})[fk]+' 볶음밥'};
+ const ok=menu.d==='om'&&['mayo','berry','blueberry','muscat','soy','chunjang','miso','gochujang','wasabi','syrup','sesameoil','sugar'].find(k=>extras.includes(k));
+ if(ok)return{art:img['om_'+ok],name:(ok==='mayo'?'마요':NAME[ok]||'간장')+' 오므라이스'};
  const own=menu.d==='sandwich'&&extras.find(k=>img['sandx_'+k]);
  if(own)return{art:img['sandx_'+own],name:NAME[own]+' 샌드위치'};
  if(menu.d==='tendon'&&extras.includes('salmon'))return{art:img.sakedon,name:'사케동'};
