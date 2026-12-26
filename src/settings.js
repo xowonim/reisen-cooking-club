@@ -49,4 +49,7 @@ function paste(){
   popup('<h3>불러올까요?</h3><p>지금 기록은 지워지고<br>코드의 기록으로 바뀌어요</p><div class="row"><button type="button" id="yes" class="main">불러오기</button><button type="button" id="infox">취소</button></div>');
   $('yes').onclick=()=>{try{write(d)}catch(e){flash('저장 공간이 부족해요');return}location.reload()}}}
 $('snd').onclick=open;
+// a little blip for every tap on something that can be pressed (the jump button has its own sound)
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,#toast,#shelf li');
+ if(!b||b.disabled||b.id==='ssfx'||b.id==='act'&&state==='run')return;audio();beep(1175,.05)},true);
 })();
