@@ -34,4 +34,4 @@ def make(k):
             for i,ch in enumerate(r):
                 if ch!='.' and p[x+i,y+j][3]:p[x+i,y+j]=C(pl[ch])
     return im
-F_ALL=[k for k in list(F)+list(P)+['mayo'] if k not in('cabbage','flour','egg','meat','ricecake','butter','sauce','rosemary')]
+F_ALL=[k for k in list(F)+list(P) if k not in('bonito','cabbage','flour','egg','meat','ricecake','butter','sauce','rosemary')]
