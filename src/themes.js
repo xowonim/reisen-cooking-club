@@ -30,8 +30,21 @@ const tc=new Map();const text=(s,x,y,px,c,base)=>{const key=s+px+c+(base?'b':'')
  if(!m){m=document.createElement('canvas');const f=px+'px '+getComputedStyle(base?document.body:document.querySelector('h1')).fontFamily;let q=m.getContext('2d');q.font=f;m.width=Math.ceil(q.measureText(s).width)+4;m.height=px+6;q=m.getContext('2d');q.font=f;q.fillStyle=c;q.textBaseline='middle';q.fillText(s,2,m.height/2);
   const d=q.getImageData(0,0,m.width,m.height);for(let k=3;k<d.data.length;k+=4)d.data[k]=d.data[k]>(base?90:100)?255:0;q.putImageData(d,0,0);tc.set(key,m)}
  g.drawImage(m,Math.round(x-m.width/2),Math.round(y-m.height/2))};
-// hung crooked without blur: rotating breaks pixel art, so every column is nudged by whole pixels instead
-const tilt=(cx,k,draw)=>{const r=R;R=(c,x,y,w,h)=>{x=Math.round(x);for(let i=0;i<w;i++)r(c,x+i,y+Math.round((x+i-cx)*k),1,h)};draw();R=r};
+// hung crooked without blur (RotSprite): draw straight, enlarge 8x keeping the pixel edges, turn, then pick one pixel
+// from the middle of every cell, so no colours get mixed
+const rc=new Map();
+const scale2x=([p,w,h])=>{const o=new Uint32Array(w*h*4),at=(x,y)=>x<0||y<0||x>=w||y>=h?0:p[y*w+x];
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const e=at(x,y),b=at(x,y-1),d=at(x-1,y),f=at(x+1,y),n=at(x,y+1),i=y*2*w*2+x*2,edge=b!==n&&d!==f;
+  o[i]=edge&&d===b?d:e;o[i+1]=edge&&b===f?f:e;o[i+w*2]=edge&&d===n?d:e;o[i+w*2+1]=edge&&n===f?f:e}
+ return[o,w*2,h*2]};
+const crooked=(key,cx,cy,ang,draw)=>{let m=rc.get(key);
+ if(!m){const W=80,H=64,keep=g.getImageData(0,0,W,H);g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);g.translate(W/2,H/2);draw();g.restore();
+  let big=[new Uint32Array(g.getImageData(0,0,W,H).data.buffer),W,H];g.putImageData(keep,0,0);for(let k=0;k<3;k++)big=scale2x(big);
+  m=document.createElement('canvas');m.width=W;m.height=H;const q=m.getContext('2d'),out=q.createImageData(W,H),px=new Uint32Array(out.data.buffer),C=Math.cos(ang),S=Math.sin(ang);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const dx=x+.5-W/2,dy=y+.5-H/2,u=Math.floor((dx*C+dy*S+W/2)*8),v=Math.floor((-dx*S+dy*C+H/2)*8);
+   if(u>=0&&v>=0&&u<big[1]&&v<big[2])px[y*W+x]=big[0][v*big[1]+u]}
+  q.putImageData(out,0,0);rc.set(key,m)}
+ g.drawImage(m,Math.round(cx)-40,cy-32)};
 // round animal faces
 const face=(x,y,kind)=>{const C={cat:['#ffc978','#ff9ec0'],bunny:['#ffffff','#ffb3cb'],bear:['#c99a6b','#f4ddc0'],gray:['#c4c0d4','#ff9ec0']}[kind];
  blob(x,y,17,17,(i,j)=>{const head=el(i,j,8,10.5,8,6.4);
@@ -48,7 +61,7 @@ const REISEN={name:'기본',
  floor(x){for(let r=0;r<3;r++)R((x/20+r)%2?'#fff0d9':'#ffb9c9',x,GROUND+r*10,20,10)},
  table(){put_('table',84,138)}};
 const put_=(k,x,y)=>{const m=img[k];if(m.complete&&m.width)g.drawImage(m,x,y)};
-window.clearThemeText=()=>tc.clear();
+window.clearThemeText=()=>(tc.clear(),rc.clear());
 window.THEMES={
 school:{name:'낡은 교실',
  wall(){R('#ece3c8',0,0,240,200);R('#9fc2a6',0,88,240,60);R('#7a9e82',0,86,240,3);for(const [a,b] of [[8,8],[206,78],[96,96],[160,2]]){R('#d8ccaa',a,b,9,2);R('#d8ccaa',a+3,b+2,4,3)}},
@@ -97,10 +110,12 @@ box:{name:'골판지',
   for(const a of [17,27,66,75]){R(O,x+a,19,3,6);R('#d9a35a',x+a+1,20,1,4)}},
  decor(x){
   /* a crayon drawing, hung crooked */
-  g.save();g.translate(x+108,44);tilt(0,-.1,()=>{box(-22,-20,44,36,'#fffdf4');disc(10,-9,4,'#ffb028');for(const [a,b] of [[-6,0],[6,0],[0,-6],[0,6]])R('#ffb028',10+a,-9+b,2,1);
-  R('#e85a4a',-15,-1,14,1);for(let k=0;k<7;k++){R('#e85a4a',-15+k,-1-k,1,1);R('#e85a4a',-2-k,-1-k,1,1)}R('#4a7ad8',-14,0,1,10);R('#4a7ad8',-3,0,1,10);R('#4a7ad8',-14,10,12,1);R('#5aa85a',-20,12,40,1);R('#ead9a8',-7,-24,14,7);});g.restore();
-  /* sign: each letter stays whole and steps down one pixel */
-  g.save();g.translate(x+132,76);tilt(0,.08,()=>box(-31,-12,62,24,'#dcb985','#7a5a34'));['요','리','부'].forEach((c,i)=>text(c,(i-1)*18,i*2-1,14,'#4a2e26'));g.restore();
+  crooked('paper',x+108,44,-.1,()=>{box(-22,-20,44,36,'#fffdf4');disc(10,-9,4,'#ffb028');for(const [a,b] of [[-6,0],[6,0],[0,-6],[0,6]])R('#ffb028',10+a,-9+b,2,1);
+  R('#e85a4a',-15,-1,14,1);for(let k=0;k<7;k++){R('#e85a4a',-15+k,-1-k,1,1);R('#e85a4a',-2-k,-1-k,1,1)}R('#4a7ad8',-14,0,1,10);R('#4a7ad8',-3,0,1,10);R('#4a7ad8',-14,10,12,1);R('#5aa85a',-20,12,40,1);R('#ead9a8',-7,-24,14,7)});
+  /* sign */
+  crooked('sign',x+132,76,.08,()=>{box(-30,-12,60,24,'#dcb985','#7a5a34');});
+  // the letters are stamped on afterwards, whole, each a step lower than the last
+  ['요','리','부'].forEach((c,i)=>text(c,x+132+(i-1)*17,76+i*2-1,14,'#4a2e26'));
   /* a clock that lost a hand */
   disc(x+146,22,11,O);disc(x+146,22,10,'#eee8da');R(O,x+146,15,1,8);R('#9a9488',x+139,22,1,1);R('#9a9488',x+153,22,1,1);R('#9a9488',x+146,30,1,1);R('#8a857a',x+141,16,1,4);R('#8a857a',x+142,20,3,1)},
  cab(x){R('#dcb985',x,136,56,4);R(O,x,135,56,1);R('#b08850',x,140,56,30);R(O,x,140,1,30);R('#8c6a3a',x+28,140,1,30);R('#ead9a8',x+10,140,8,12);R('#ead9a8',x+38,150,14,5);box(x+4,150,20,7,'#7a5a34','#5f4526')},
