@@ -167,7 +167,7 @@ const MENUS=[
 const GOOD=Object.fromEntries(Object.entries({
 gingerbread:'cutter salt milk cream cheese',
 tendon:'salmon meat onion potato nori leek pepper salt carrot fishcake spinach',
-sandwich:'pan oven cheese cream berry muscat butter meat onion cabbage pepper salt fishcake mush',
+sandwich:'shrimp salmon pan oven cheese cream berry muscat butter meat onion cabbage pepper salt fishcake mush',
 ramen:'soy miso salt mush spinach onion cabbage pepper sesameoil butter cheese fishcake carrot chili',
 gnocchi:'mush meat ham garlic basil pepper milk tomato spinach onion rosemary oil',
 friedrice:'furikake potato meat mush cheese garlic cabbage tofu salt pepper sesameoil butter sauce fishcake spinach salmon tomato gochujang chili ketchup nori danmuji mayo curry basil bonito',
@@ -360,6 +360,8 @@ function treat(){
  if(menu.d==='ozoni'&&extras.includes('egg')&&extras.includes('nori'))return{art:img.tteokguk,name:'떡국'};
  if(menu.d==='sandwich'&&extras.includes('cream')&&fruits.length)return{art:img.fruitsando,name:'후르츠산도'};
  if(menu.d==='sandwich'&&extras.includes('cheese')&&(extras.includes('pan')||extras.includes('oven')))return{art:img.hamtoast,name:'햄치즈토스트'};
+ const fill=menu.d==='sandwich'&&['shrimp','salmon'].find(x=>extras.includes(x));
+ if(fill)return{art:img[fill+'sand'],name:NAME[fill]+' 샌드위치'};
  if(menu.d==='tendon'&&extras.includes('salmon'))return{art:img.sakedon,name:'사케동'};
  if(menu.d==='tendon'&&extras.includes('meat'))return{art:img.gyudon,name:'규동'};
  if(menu.d==='tteok'&&extras.includes('sauce'))return{art:img.gungjung,name:'궁중 떡볶이'};
