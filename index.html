@@ -143,7 +143,7 @@ body.run #act{padding-block:30px;font-size:26px}
 #dex ul::-webkit-scrollbar,#cast ul::-webkit-scrollbar{display:none}
 #talk{position:absolute;left:4%;max-width:72%;padding:5px 10px;font-size:14px;line-height:18px;word-break:keep-all;background:var(--card);border:2px solid var(--ink);border-radius:12px;pointer-events:none}
 #talk::after{content:"";position:absolute;left:14%;bottom:-6px;width:8px;height:8px;background:var(--card);border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)}
-#talk.love{left:16%;color:#e83464;font-size:18px}
+#talk.love{left:16%;line-height:0;padding:6px 8px}#talk.love svg{display:block}
 #info .say:empty{min-width:36px;height:22px}
 </style>
 </head>
@@ -937,10 +937,12 @@ function abilities(dt){
   if(t>=nextGlint){const odd=i=>i.k!=='cookie'&&i.k!=='airi'&&!(i.k in menu.need)&&!fits(i.k)&&!spare(i.k),c=items.filter(i=>i.x>90&&i.x<230&&odd(i)).sort((a,b)=>a.x-b.x).slice(0,2);
    if(c.length){items=items.filter(i=>!c.includes(i));c.forEach(i=>pops.push({x:i.x,y:i.y,ok:true,a:.6}));beep(988,.08);beep(1319,.1,.07);nextGlint=t+6}}}
  if(who.id==='yuta'&&t>=nextAiri&&t<RUN&&!items.some(i=>i.x>215)){nextAiri=t+7;items.push({k:'airi',x:250,y:rnd(LV)})}}
+// dot-art heart for the bubble (a text heart turns into an emoji on phones)
+const LOVE='<svg viewBox="0 0 9 8" width="27" height="24" shape-rendering="crispEdges" aria-label="하트"><rect x="1" y="0" width="1" height="1" fill="#7a1838"/><rect x="2" y="0" width="1" height="1" fill="#7a1838"/><rect x="6" y="0" width="1" height="1" fill="#7a1838"/><rect x="7" y="0" width="1" height="1" fill="#7a1838"/><rect x="0" y="1" width="1" height="1" fill="#7a1838"/><rect x="1" y="1" width="1" height="1" fill="#ff4f7b"/><rect x="2" y="1" width="1" height="1" fill="#ff4f7b"/><rect x="3" y="1" width="1" height="1" fill="#7a1838"/><rect x="5" y="1" width="1" height="1" fill="#7a1838"/><rect x="6" y="1" width="1" height="1" fill="#ff4f7b"/><rect x="7" y="1" width="1" height="1" fill="#ff4f7b"/><rect x="8" y="1" width="1" height="1" fill="#7a1838"/><rect x="0" y="2" width="1" height="1" fill="#7a1838"/><rect x="1" y="2" width="1" height="1" fill="#ff4f7b"/><rect x="2" y="2" width="1" height="1" fill="#ffe0e8"/><rect x="3" y="2" width="1" height="1" fill="#ff4f7b"/><rect x="4" y="2" width="1" height="1" fill="#ff4f7b"/><rect x="5" y="2" width="1" height="1" fill="#ff4f7b"/><rect x="6" y="2" width="1" height="1" fill="#ff4f7b"/><rect x="7" y="2" width="1" height="1" fill="#d82c60"/><rect x="8" y="2" width="1" height="1" fill="#7a1838"/><rect x="0" y="3" width="1" height="1" fill="#7a1838"/><rect x="1" y="3" width="1" height="1" fill="#ff4f7b"/><rect x="2" y="3" width="1" height="1" fill="#ff4f7b"/><rect x="3" y="3" width="1" height="1" fill="#ff4f7b"/><rect x="4" y="3" width="1" height="1" fill="#ff4f7b"/><rect x="5" y="3" width="1" height="1" fill="#ff4f7b"/><rect x="6" y="3" width="1" height="1" fill="#d82c60"/><rect x="7" y="3" width="1" height="1" fill="#d82c60"/><rect x="8" y="3" width="1" height="1" fill="#7a1838"/><rect x="1" y="4" width="1" height="1" fill="#7a1838"/><rect x="2" y="4" width="1" height="1" fill="#ff4f7b"/><rect x="3" y="4" width="1" height="1" fill="#ff4f7b"/><rect x="4" y="4" width="1" height="1" fill="#ff4f7b"/><rect x="5" y="4" width="1" height="1" fill="#d82c60"/><rect x="6" y="4" width="1" height="1" fill="#d82c60"/><rect x="7" y="4" width="1" height="1" fill="#7a1838"/><rect x="2" y="5" width="1" height="1" fill="#7a1838"/><rect x="3" y="5" width="1" height="1" fill="#ff4f7b"/><rect x="4" y="5" width="1" height="1" fill="#d82c60"/><rect x="5" y="5" width="1" height="1" fill="#d82c60"/><rect x="6" y="5" width="1" height="1" fill="#7a1838"/><rect x="3" y="6" width="1" height="1" fill="#7a1838"/><rect x="4" y="6" width="1" height="1" fill="#d82c60"/><rect x="5" y="6" width="1" height="1" fill="#7a1838"/><rect x="4" y="7" width="1" height="1" fill="#7a1838"/></svg>';
 function meetAiri(){
  // she takes one odd item back off the list
  const k=eaten.pop();if(k){weird=Math.max(0,weird-1);if(k==='toad'&&!eaten.includes('toad'))poisoned=false}
- talk('♥',1.2,'love');beep(988);beep(1319,.1,.07);beep(1568,.14,.14)}
+ talk('',1.2,'love');$('talk').innerHTML=LOVE;beep(988);beep(1319,.1,.07);beep(1568,.14,.14)}
 function update(dt){
  clock+=dt;
  if(state!=='run'){if(!flip)$('talk').hidden=true;return}
