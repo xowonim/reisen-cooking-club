@@ -680,8 +680,14 @@ function draw(){
  const f=Math.floor(clock*(state==='run'?10:5));
  if(state==='run'){
   const want=who.hint?left():[];
-  for(const i of items){put(i.k,i.x-((img[i.k]&&img[i.k].width)||24)/2,i.y-12+Math.sin(clock*6+i.x/20)*1.5);
-   if(i.glint||want.includes(i.k))for(const [dx,dy,p] of [[-13,-12,0],[12,-9,2],[9,11,4]]){const s=1+((clock*7+p)|0)%3,x=i.x+dx,y=i.y+dy;R('#fff',x-s,y,s*2+1,1);R('#fff',x,y-s,1,s*2+1);R('#ffb400',x,y,1,1);R('#ffb400',x-s-1,y,1,1);R('#ffb400',x+s+1,y,1,1);R('#ffb400',x,y-s-1,1,1);R('#ffb400',x,y+s+1,1,1)}}
+  for(const i of items){const hot=i.glint||want.includes(i.k),iy=i.y+Math.sin(clock*6+i.x/20)*1.5;
+   // a needed item: a soft pastel glow behind it and a few gentle sparkles
+   const cy=Math.round(iy-12+((img[i.k]&&img[i.k].height)||24)/2);
+   if(hot){const r=14+Math.round(Math.sin(clock*4)),disc=(col,rad)=>{for(let j=-rad;j<=rad;j++){const w=Math.round(Math.sqrt(rad*rad-j*j+rad*.8));R(col,Math.round(i.x)-w,cy+j,w*2+1,1)}};
+    disc('rgba(255,150,180,.38)',r);disc('rgba(255,255,255,.75)',r-3)}
+   put(i.k,i.x-((img[i.k]&&img[i.k].width)||24)/2,iy-12);
+   if(hot)for(const [dx,dy,p] of [[-13,-12,0],[12,-9,2],[9,11,4]]){const s=1+((clock*5+p)|0)%3,x=Math.round(i.x)+dx,y=cy+dy;
+    R('#ff8fb0',x-s,y,s*2+1,1);R('#ff8fb0',x,y-s,1,s*2+1);R('#fff',x,y,1,1)}}
   if(goalX!==null){R('#4a2e26',goalX,90,3,80);for(let a=0;a<4;a++)for(let b=0;b<3;b++)R((a+b)%2?'#fff':'#ff7f9f',goalX+3+a*7,90+b*7,7,7)}
   R('rgba(74,46,38,.18)',36,GROUND-1,24,3);
   put(who.pre+(y>0?'jump'+(jumps>1?1:0):'run'+f%4),30,GROUND-46-y);
