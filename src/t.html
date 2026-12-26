@@ -598,10 +598,12 @@ function banner(){
  el.onclick=close;setTimeout(close,3800)}
 const trip=()=>menu.d==='steak'&&eaten.includes('perilla')&&eaten.includes('doenjang');
 const pesto=()=>menu.d==='pasta'&&!got.tomato&&got.basil>=3&&got.noodle>0&&cookies>0&&!poisoned&&weird<=cookies;
+// tteokbokki without a single rice cake is stir-fried fishcake
+const eomuk=()=>menu.d==='tteok'&&!got.ricecake&&got.fishcake>0&&got.gochujang>0&&cookies>0&&!poisoned&&weird<=cookies;
 function finish(){
  const had=CHARS.filter(open_);
- state='end';const miss4=left();const sig=who.sig&&who.sig[menu.d];good=!!sig||pesto()||!trip()&&!poisoned&&!miss4.length&&cookies>0&&weird<=cookies;view();$('act').textContent='다시 요리하기';
- if(good){const x=sig?sig():pesto()?{art:img.pesto,name:'바질 페스토 파스타'}:treat();art=x.art;$('msg').innerHTML='<b>'+x.name+'</b>'}
+ state='end';const miss4=left();const sig=who.sig&&who.sig[menu.d];good=!!sig||pesto()||eomuk()||!trip()&&!poisoned&&!miss4.length&&cookies>0&&weird<=cookies;view();$('act').textContent='다시 요리하기';
+ if(good){const x=sig?sig():pesto()?{art:img.pesto,name:'바질 페스토 파스타'}:eomuk()?{art:img.eomuk,name:'어묵볶이'}:treat();art=x.art;$('msg').innerHTML='<b>'+x.name+'</b>'}
  else{fail=ruin(miss4);
   $('msg').innerHTML='<b>'+fail.name+'</b>'}
   if(good){const n=$('msg').textContent;saved.wins++;
