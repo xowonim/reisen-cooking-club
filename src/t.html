@@ -199,7 +199,7 @@ cake:'curry soy ketchup sauce chunjang miso gochujang sesameoil broth mayo musca
 roll:'holly butter berry blueberry muscat syrup tea coffee',
 ozoni:'mush salt pepper onion leek tofu cabbage egg nori',
 currydish:'soy syrup chunjang miso gochujang sesameoil berry blueberry muscat tuna mayo basil mush cheese egg tomato garlic cabbage spinach milk butter salt pepper broth fishcake ricecake chili danmuji ketchup sauce ramenmen',
-nabe:'ricecake ramenmen spinach fishcake onion carrot potato egg salt pepper gochujang chili nori rice sesameoil',
+nabe:'rice onion carrot ham potato salmon shrimp tuna nori furikake rosemary bonito crumbs noodle ramenmen tomato basil danmuji spinach ginger ricecake fishcake bread lettuce perilla flour sugar berry blueberry muscat curry chunjang miso sauce gochujang chili ketchup sesameoil syrup butter wasabi mayo ricecake ramenmen spinach fishcake onion carrot potato egg salt pepper gochujang chili nori rice sesameoil',
 ocha:'barley oolong egg soy danmuji spinach mush leek sesameoil salt',
 steak:'salmon onion mush potato tomato carrot basil sauce cheese wasabi mayo spinach',
 okono:'chili cheese fishcake onion leek salt ramenmen oil mush ricecake nori spinach ham',
@@ -597,6 +597,8 @@ function treat0(){
  if(ck)return{art:img['cake_'+ck],name:({curry:'카레',soy:'간장',ketchup:'케첩',sauce:'데미글라스',syrup:'시럽',chunjang:'춘장',miso:'미소',gochujang:'고추장',sesameoil:'참기름',broth:'국물',mayo:'마요'})[ck]+' 케이크'};
  const cr=menu.d==='currydish'&&extras.find(k=>img['curry_'+k]);
  if(cr)return{art:img['curry_'+cr],name:(({soy:'간장',sauce:'데미글라스',broth:'국물',mayo:'마요'})[cr]||NAME[cr])+' 카레라이스'};
+ const nb=menu.d==='nabe'&&extras.find(k=>img['nabe_'+k]);
+ if(nb)return{art:img['nabe_'+nb],name:(({sauce:'데미글라스',mayo:'마요',noodle:'파스타면',crumbs:'빵가루',chili:'매콤',ramenmen:'면사리'})[nb]||NAME[nb])+' 버섯전골'};
  if(!ex.length)return{art:null,name:menu.n};
  const n=k=>ex.filter(x=>x===k).length,k=[...ex].reverse().sort((a,b)=>n(b)-n(a))[0];
  const special=dressed(k);if(special)return special;
