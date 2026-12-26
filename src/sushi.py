@@ -139,3 +139,33 @@ def futomaki():
         d.rectangle([x+3,y+5,x+5,y+6],fill=C('50a848'));d.rectangle([x+6,y+5,x+7,y+6],fill=C('d42c44'));d.rectangle([x+8,y+5,x+9,y+6],fill=C('ffe020'))
         im.alpha_composite(outline(l))
     return im
+
+def egg2():       # fluffy tamago draped thick over the rice, nori belt around both
+    im=tray()
+    for i in range(5):
+        x=1+i*8;y=8
+        l=Image.new('RGBA',(48,32));px=l.load()
+        top=['......yyyy.','....yyyyyyy','...yyyyyyyy','..yyyyyyyyd','.yyyyyyyydd','yyyyyyyyddd','yyyyyyydddd','ddddyyddd..','mmmddddd...','.mmmmdrrr..','..rrrrrss..','...ssss....']
+        for j,r in enumerate(top):
+            for a,ch in enumerate(r):
+                if ch=='.':continue
+                col={'y':'ffd238','d':'eaa41c','m':'ffe47c','r':'fffdf6','s':'ddd0bc'}[ch]
+                if ch=='y' and (a,j) in((7,1),(8,1),(6,2),(5,3),(4,4)):col='fff6bc'
+                if ch=='y' and (a,j) in((8,3),(9,2),(3,6),(4,6),(2,6)):col='f0a830'   # browned spots
+                if 8<=a+j<=10 and ch not in's':col='1c3424' if a+j!=8 else '2c5438'
+                px[x+a+1,y+j+1]=C(col)
+        im.alpha_composite(outline(l))
+    return garnish(im)
+def futo2():      # huge seafood rolls, filling heaped out of the top
+    im=tray()
+    def add(fn):
+        l=Image.new('RGBA',(48,32));fn(ImageDraw.Draw(l));im.alpha_composite(outline(l))
+    for x,y in((1,13),(32,13),(16,15)):
+        add(lambda d:(d.ellipse([x,y+5,x+14,y+13],fill=C('14241a')),d.rectangle([x,y+3,x+14,y+9],fill=C('1e3626')),d.line([(x+3,y+7),(x+3,y+11)],fill=C('3c5c44'))))
+        add(lambda d:(d.ellipse([x,y-1,x+14,y+7],fill=C('fffdf6')),[d.point(p,fill=C('ff7a20')) for p in((x+1,y+2),(x+2,y+5),(x+5,y+6),(x+9,y+6),(x+12,y+5),(x+13,y+2),(x+4,y),(x+10,y))]))
+        add(lambda d:d.polygon([(x+9,y),(x+9,y-6),(x+11,y-4),(x+13,y-6),(x+12,y+1)],fill=C('e0341c')))   # prawn tail
+        add(lambda d:(d.rectangle([x+3,y-3,x+6,y+2],fill=C('d42c44')),d.line([(x+3,y-3),(x+6,y-3)],fill=C('ff7888'))))
+        add(lambda d:(d.rectangle([x+8,y-1,x+11,y+3],fill=C('ffcc30')),d.line([(x+8,y-1),(x+11,y-1)],fill=C('fff0a0'))))
+        add(lambda d:(d.rectangle([x+5,y+1,x+8,y+4],fill=C('ff8848')),d.line([(x+5,y+3),(x+7,y+1)],fill=C('ffd4b4'))))
+        add(lambda d:(d.rectangle([x+2,y+2,x+4,y+4],fill=C('b8ec80')),d.line([(x+2,y+2),(x+4,y+2)],fill=C('388838'))))
+    return im
