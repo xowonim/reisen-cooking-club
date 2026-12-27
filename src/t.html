@@ -1230,7 +1230,7 @@ function serve(name){
   [mode,line,tip]=o.g?VISITORS[o.g].react(name,e):reisen(name,e)?['gross','우욱..<br>끔찍해..!!',0]:name===o.n?['happy','맛있다!',price]:near(o,name,e)&&Math.random()<.5?['happy','오잉, 뭐지?<br>그래도 맛있다!',price]:['angry','이게 뭐야!!',0];
  let pay=tip;
  // once in a while Hiro leaves a big tip, whatever he was handed
- if(o.g==='hiro'&&Math.random()<.03)pay=500;
+ if(o.g==='hiro'&&Math.random()<.01)pay=500;
  shop.money=Math.max(0,shop.money+pay);if(!e.c)delete shop.stock[name];
  shop.order=null;keepShop();
  guest={...guest,mode,t:0,dish,face:mode==='gross'?guest.face+'_x':guest.face};
