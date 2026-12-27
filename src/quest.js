@@ -24,8 +24,8 @@ function quests(){
   (day().got[i]?'<button type="button" disabled>완료</button>':'<button type="button" data-q="'+i+'"'+(ready(i)?' class="main"':' disabled')+'>받기</button>')+'</li>').join('')+
   '</ul><p><small>매일 아침 9시에 새로 바뀌어요</small></p><div class="row"><button type="button" id="infox">닫기</button></div>'}
 function gifts(){const n=nth(),got=gifted();
- return '<ol class="gifts">'+GIFT.map((v,i)=>'<li class="'+(i+1<n||got&&i+1===n?'done':i+1===n?'now':'')+'"><small>'+(i+1)+'일차</small><img src="'+A.coin+'" alt=""><b>+'+v+'원</b></li>').join('')+
-  '</ol><div class="row"><button type="button" id="take"'+(got?' disabled>받음':' class="main">받기')+'</button><button type="button" id="infox">닫기</button></div>'}
+ return '<ol class="gifts">'+GIFT.map((v,i)=>'<li'+(!got&&i+1===n?' id="take" role="button" tabindex="0"':'')+' class="'+(i+1<n||got&&i+1===n?'done':i+1===n?'now':'')+'"><small>'+(i+1)+'일차</small><img src="'+A.coin+'" alt=""><b>+'+v+'원</b></li>').join('')+
+  '</ol><div class="row"><button type="button" id="infox">닫기</button></div>'}
 function board(tab){
  popup('<div class="tabs" role="tablist">'+[['quest','오늘의 퀘스트'],['gift','데일리 기프트']].map(([k,t])=>'<button type="button" role="tab" data-tab="'+k+'" aria-selected="'+(k===tab)+'">'+t+'</button>').join('')+'</div>'+(tab==='gift'?gifts():quests()));
  $('info').querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>board(b.dataset.tab));
