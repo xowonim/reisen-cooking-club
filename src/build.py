@@ -4,6 +4,13 @@ from PIL import Image
 A=json.load(open('a.json'))
 # January's limited guests
 A.update({'g_'+k:'data:image/png;base64,'+base64.b64encode(open(f'guest_{k}.png','rb').read()).decode() for k in('hirashi','chiri','izumi')})
+# dishes with missing ingredients: one sprite per combination ('x_dish_mask'), plus the empty plate ('x_dish_e')
+from missart import RULES,draw,empty
+def uri(im):
+    f=io.BytesIO();im.save(f,'PNG');return 'data:image/png;base64,'+base64.b64encode(f.getvalue()).decode()
+for d,r in RULES.items():
+    A['x_%s_e'%d]=uri(empty(d))
+    for n in range(1,1<<len(r)):A['x_%s_%d'%(d,n)]=uri(draw(d,[k for i,k in enumerate(r) if n>>i&1]))
 ims={k:Image.open(io.BytesIO(base64.b64decode(v.split(',')[1]))).convert('RGBA') for k,v in A.items()}
 W=640;x=y=row=0;box={}
 for k,m in sorted(ims.items(),key=lambda kv:-kv[1].height):

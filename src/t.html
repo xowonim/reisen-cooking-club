@@ -628,6 +628,8 @@ function seaTop(base,k){
    if(j===all.length-1&&(i+n)%2)return; // noodles and rice lie across the bottom
    x.globalAlpha=j===all.length-1?.6:1;x.fillStyle=P[ch];x.fillRect(l+i,u+j,1,1);x.globalAlpha=1}))});
  return c}
+// ingredients that can be seen on each finished dish, in the order the sprites were built
+const MISSING={"friedrice":["egg","carrot","ham","leek"],"om":["ketchup"],"cake":["berry","cream"],"currydish":["rice","potato","carrot","meat"],"nabe":["mush","tofu","cabbage","meat","leek"],"ocha":["wasabi","salmon","nori","furikake","tea"],"steak":["rosemary","butter","garlic","meat"],"okono":["sauce","mayo","bonito"],"hamburg":["egg","sauce"],"pasta":["basil"],"carbo":["ham","pepper"],"gimbap":["danmuji","carrot","ham","spinach"],"pancake":["butter","syrup"],"gnocchi":["cream"],"ramen":["egg","meat","leek","nori"],"gingerbread":["sugar"],"tteok":["leek","fishcake","ricecake"],"roll":["cream"],"ozoni":["ricecake","fishcake","carrot","spinach"],"sandwich":["ham","egg","lettuce","tomato"],"tendon":["shrimp","mush","egg"],"jjajang":["chunjang","potato","meat"],"jjamppong":["shrimp","cabbage","chili"],"sushi":["tuna","salmon","egg","shrimp"]};
 function ruin(missing){
  // out of cookies: the set meal only if she had gathered less than half of the recipe
  const need=Object.entries(menu.need),have=need.reduce((s,[k,n])=>s+Math.min(got[k]||0,n),0),total=need.reduce((s,[,n])=>s+n,0);
@@ -641,7 +643,10 @@ function ruin(missing){
  if(key&&missing.includes(key)&&weird<=cookies&&cookies>0)return{dish:'fail2',name:'알룰로스 올리오'};
  // odd food: always cooked from whatever was eaten most
  if(top){const name=tag(top)+' '+menu.n;return menu.d==='friedrice'&&top==='blueberry'?{dish:'fail1',name}:{dish:menu.d,art:cook(menu.d,top),name}}
- return{dish:'bad',name:(missing[0]?NAME[missing[0]]+' 빠진 ':'탄 ')+menu.n}}
+ // the dish itself, drawn without what she never picked up (an empty plate if she picked up nothing)
+ const rule=MISSING[menu.d]||[],gone=rule.filter(k=>!got[k]),none=Object.keys(menu.need).every(k=>TOOLS.includes(k)||!got[k]),
+  mask=rule.reduce((m,k,i)=>got[k]?m:m|1<<i,0),lost=gone.find(k=>missing.includes(k))||missing[0];
+ return{dish:menu.d,art:img[none?'x_'+menu.d+'_e':mask?'x_'+menu.d+'_'+mask:menu.d],name:(lost?NAME[lost]+' 빠진 ':'탄 ')+menu.n}}
 // a successful dish with whatever nice extra she picked up along the way
 // an oven or a pan turns any sandwich into golden toast
 function toasted(src){
