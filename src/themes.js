@@ -64,7 +64,7 @@ const put_=(k,x,y)=>{const m=img[k];if(m.complete&&m.width)g.drawImage(m,x,y)};
 window.clearThemeText=()=>(tc.clear(),rc.clear());
 window.THEMES={
 school:{name:'낡은 교실',
- wall(){R('#ece3c8',0,0,240,200);R('#9fc2a6',0,88,240,60);R('#7a9e82',0,86,240,3);for(const [a,b] of [[8,8],[206,78],[96,96],[160,2]]){R('#d8ccaa',a,b,9,2);R('#d8ccaa',a+3,b+2,4,3)}},
+ wall(){R('#ece3c8',0,0,240,200);R('#9fc2a6',0,110,240,40);R('#7a9e82',0,108,240,3);for(const [a,b] of [[8,8],[206,100],[96,100],[160,2]]){R('#d8ccaa',a,b,9,2);R('#d8ccaa',a+3,b+2,4,3)}},
  curtain(x){R(O,x+12,20,68,3);for(const [a,w] of [[13,17],[66,13]]){box(x+a,22,w,45,'#d9c48e','#8a7448');for(let i=4;i<w-2;i+=5)R('#bda66e',x+a+i,24,2,41);R('#a89058',x+a+2,48,w-4,2)}},
  decor(x){box(x+80,26,82,50,'#a9774a');R('#35604c',x+83,29,76,42);text('떠든 사람',x+115,39,15,'#eef4ee',true);text('레이센',x+109,57,15,'#eef4ee',true);R('#eef4ee',x+91,66,36,1);
   disc(x+148,58,6,'#eef4ee');disc(x+148,58,5,'#35604c');R('#eef4ee',x+145,56,2,1);R('#eef4ee',x+150,56,2,1);R('#eef4ee',x+146,61,5,1);R('#fff',x+90,69,8,2);R('#ffd34f',x+101,69,6,2);R(O,x+85,72,72,2);
@@ -73,7 +73,7 @@ school:{name:'낡은 교실',
  floor(x){for(let r=0;r<3;r++)for(let k=0;k<2;k++){const d=((x/20)+r+k)%2;R(d?'#b98a58':'#a87a4a',x+k*10,GROUND+r*10,10,10);for(let i=2;i<10;i+=3)d?R('#9a6c40',x+k*10+i,GROUND+r*10,1,10):R('#946638',x+k*10,GROUND+r*10+i,10,1)}},
  table(){for(const lx of [89,148]){R(O,lx-1,154,5,25);R('#8a929c',lx,154,3,24)}R(O,92,168,56,3);R('#8a929c',92,169,56,1);box(84,145,72,9,'#d8aa6c');R('#b98550',92,149,20,1);R('#b98550',128,148,12,1);box(94,154,52,8,'#a9774a')}},
 ramen:{name:'라멘 가게',
- wall(){R('#d9a86c',0,0,240,200);for(let x=0;x<240;x+=16){R('#c08f55',x,0,1,140);R('#e6bb82',x+1,0,1,140)}R('#3a2418',0,88,240,8);R('#5a3a28',0,89,240,2)},
+ wall(){R('#d9a86c',0,0,240,200);for(let x=0;x<240;x+=16){R('#c08f55',x,0,1,140);R('#e6bb82',x+1,0,1,140)}R('#3a2418',0,112,240,8);R('#5a3a28',0,113,240,2)},
  curtain(x){R(O,x+11,19,70,4);R('#8a5e3a',x+12,20,68,2);for(let i=0;i<4;i++){const a=x+13+i*16,h=23;box(a,22,17,h,'#c8332c','#7a1a16');R('#e0564c',a+2,24,2,h-5)}
   ['라','멘','라','멘'].forEach((c,i)=>text(c,x+21+i*16,33,14,'#fff4e0',true))},
  decor(x){
@@ -88,7 +88,7 @@ ramen:{name:'라멘 가게',
  table(){for(const a of [92,143]){R(O,a-1,154,7,25);R('#3a3a40',a,154,5,24);R('#8a8a92',a+1,154,1,23)}box(84,145,72,11,'#c8332c','#7a1a16');R('#e0564c',86,147,68,2);
   box(143,133,10,13,'#f4f0e8');for(const a of [145,148,150])R('#c99060',a,126,1,8);R(O,88,134,5,12);R('#8a2a1a',89,137,3,8);R('#e8c050',89,135,3,2)}},
 konbini:{name:'편의점',
- wall(){R('#eef2f4',0,0,240,200);for(let x=0;x<240;x+=30)R('#dbe3e8',x,0,1,140);R('#3aa86a',0,90,240,6);R('#ffffff',0,96,240,2);R('#4a90d8',0,98,240,6)},
+ wall(){R('#eef2f4',0,0,240,200);for(let x=0;x<240;x+=30)R('#dbe3e8',x,0,1,140);R('#3aa86a',0,112,240,6);R('#ffffff',0,118,240,2);R('#4a90d8',0,120,240,6)},
  curtain(x){R(O,x+13,19,66,3);R('#c9d2d8',x+14,20,64,1);for(let j=22;j<40;j+=4){R('#f8fafc',x+15,j,62,3);R('#b8c4cc',x+15,j+3,62,1)}R('#8a98a2',x+72,22,1,30);disc(x+72,54,2,'#8a98a2')},
  decor(x){
   box(x+81,2,80,21,'#fff','#2a6a9a');R('#3aa86a',x+83,4,76,3);text('24시 편의점',x+121,15,14,'#2a6a9a',true);
@@ -100,9 +100,9 @@ konbini:{name:'편의점',
  table(){for(const a of [90,147]){R(O,a-1,154,5,25);R('#f4f4f0',a,154,3,24)}R(O,93,168,54,3);R('#d8d8d2',93,169,54,1);box(84,145,72,9,'#fafaf6','#8a98a2');
   box(96,156,20,14,'#e8505f');R('#fff',99,160,14,4);box(122,159,22,11,'#ffb028');R('#fff',126,162,14,3);box(146,135,8,11,'#f4ead0');R('#e8505f',147,139,6,3)}},
 box:{name:'골판지',
- wall(){R('#c9a26c',0,0,240,200);for(let x=0;x<240;x+=6)R('#bd955f',x,0,2,140);for(const y of [47,96]){R('#a57e4c',0,y,240,1);R('#dcb985',0,y+1,240,1)}
-  const tape=(x,y,w,h)=>{R('#ead9a8',x,y,w,h);for(let j=0;j<h;j+=2){R('#c9a26c',x,y+j,1,1);R('#c9a26c',x+w-1,y+j+1,1,1)}};tape(2,4,22,7);tape(212,86,26,7);tape(76,92,8,20);tape(166,2,9,22);
-  for(const [x,y] of [[6,88],[216,6]]){R('#7a5a34',x+5,y,2,12);R('#7a5a34',x+14,y,2,12);for(const a of [5,14]){R('#7a5a34',x+a-2,y+2,6,1);R('#7a5a34',x+a-1,y+1,4,1)}}},
+ wall(){R('#c9a26c',0,0,240,200);for(let x=0;x<240;x+=6)R('#bd955f',x,0,2,140);for(const y of [70,116]){R('#a57e4c',0,y,240,1);R('#dcb985',0,y+1,240,1)}
+  const tape=(x,y,w,h)=>{R('#ead9a8',x,y,w,h);for(let j=0;j<h;j+=2){R('#c9a26c',x,y+j,1,1);R('#c9a26c',x+w-1,y+j+1,1,1)}};tape(2,4,22,7);tape(212,108,26,7);tape(76,106,8,20);tape(166,2,9,22);
+  for(const [x,y] of [[6,108],[216,6]]){R('#7a5a34',x+5,y,2,12);R('#7a5a34',x+14,y,2,12);for(const a of [5,14]){R('#7a5a34',x+a-2,y+2,6,1);R('#7a5a34',x+a-1,y+1,4,1)}}},
  curtain(x){R('#7a5a34',x+13,21,66,2);
   /* left: an old newspaper, right: a towel that is too short */
   box(x+14,22,15,42,'#e8e4da','#8a857a');for(let j=27;j<60;j+=4)R('#aaa49a',x+17,j,9,1);R('#6a655c',x+17,24,8,2);
@@ -238,8 +238,8 @@ yuta:{name:'유타',
  table(){table('#fff','#ffb3cb','#f4e0e6',()=>{for(let i=0;i<9;i++)disc(90+i*8,167,4,'#fff');spr(HEART,110,154,{h:'#ff4f7b'},3)})}}};
 const flask=(x,y,c)=>{R(O,x+2,y,5,7);R('#eef8fb',x+3,y+1,3,6);for(let j=0;j<8;j++){const w=2+Math.round(j*.75);R(O,x+4-w-1,y+6+j,w*2+3,1);R(j>2?c:'#eef8fb',x+4-w,y+6+j,w*2+1,1)}R(O,x-3,y+14,15,1);R('#fff',x+2,y+10,1,2)};
 THEMES.lab={name:'과학실',
- wall(){R('#dfe8e2',0,0,240,200);for(let x=0;x<240;x+=24)R('#d3dfd8',x,0,1,136);R('#b9ccc2',0,90,240,3);
-  for(const [a,b] of [[6,6],[216,84],[78,96],[166,6],[2,74]]){disc(a+6,b+6,2,'#a9c4b6');for(const [p,q] of [[0,2],[12,1],[7,13]]){disc(a+p,b+q,1,'#a9c4b6');for(let k=1;k<4;k++)R('#bcd2c6',Math.round(a+6+(p-6)*k/4),Math.round(b+6+(q-6)*k/4),1,1)}}},
+ wall(){R('#dfe8e2',0,0,240,200);for(let x=0;x<240;x+=24)R('#d3dfd8',x,0,1,136);R('#b9ccc2',0,114,240,3);
+  for(const [a,b] of [[6,6],[216,86],[78,94],[166,6],[2,92],[150,94]]){disc(a+6,b+6,2,'#a9c4b6');for(const [p,q] of [[0,2],[12,1],[7,13]]){disc(a+p,b+q,1,'#a9c4b6');for(let k=1;k<4;k++)R('#bcd2c6',Math.round(a+6+(p-6)*k/4),Math.round(b+6+(q-6)*k/4),1,1)}}},
  curtain(x){R(O,x+11,19,70,4);R('#8a929c',x+12,20,68,2);for(const a of [13,66]){box(x+a,22,14,46,'#4a5058','#2a2e34');for(let i=3;i<12;i+=4)R('#3a3f46',x+a+i,24,2,42);R('#6a727c',x+a+1,23,1,43)}},
  decor(x){
   /* periodic table poster */
@@ -267,7 +267,7 @@ THEMES.studio={name:'연습실',
   R('#f1e7d6',0,0,240,200);for(let y=7;y<134;y+=8)for(let x=5;x<240;x+=8){R('#c8b496',x,y,2,2);R('#fffaf0',x,y+2,2,1)}
   for(let x=0;x<240;x+=48){R('#d8c7a8',x,0,1,136);R('#fffaf0',x+1,0,1,136)}
   /* the barre along the wall */
-  R('#8a5e3a',0,88,240,4);R('#c99a6b',0,89,240,2);for(let x=22;x<240;x+=48)R('#8a929c',x,92,2,8)},
+  R('#8a5e3a',0,102,240,4);R('#c99a6b',0,103,240,2);for(let x=22;x<240;x+=48)R('#8a929c',x,106,2,8)},
  curtain(x){R(O,x+11,19,70,4);R('#c9d2d8',x+12,20,68,2);for(let j=22;j<38;j+=4){R('#f8f8f6',x+15,j,62,3);R('#c4c8cc',x+15,j+3,62,1)}R('#9aa2ac',x+73,22,1,26);disc(x+73,49,2,'#9aa2ac')},
  decor(x){
   /* clock */
@@ -275,8 +275,8 @@ THEMES.studio={name:'연습실',
   /* practice timetable on a whiteboard */
   box(x+106,4,54,40,'#ffffff','#8a98a2');text('연습 일정',x+133,12,14,'#3a4a66',true);for(let j=0;j<3;j++){R('#c4c8cc',x+111,20+j*7,44,1);R(['#e8505f','#4a90d8','#5aa85a'][j],x+112,23+j*7,7,3);R('#6a727c',x+122,24+j*7,20-j*4,1)}R('#e8505f',x+118,42,8,2);R('#4a90d8',x+130,42,8,2);
   /* a towel and a gym bag on the barre */
-  box(x+88,86,14,22,'#ff9db5');R('#fffaf6',x+89,100,12,2);R('#fffaf6',x+89,104,12,1);
-  R(O,x+133,83,1,7);R(O,x+147,83,1,7);R(O,x+133,83,15,1);box(x+127,89,28,17,'#4a5a8a');R('#fffaf6',x+129,95,24,2);box(x+136,99,10,5,'#3a4670')},
+  g.save();g.translate(0,14);box(x+88,86,14,22,'#ff9db5');R('#fffaf6',x+89,100,12,2);R('#fffaf6',x+89,104,12,1);
+  R(O,x+133,83,1,7);R(O,x+147,83,1,7);R(O,x+133,83,15,1);box(x+127,89,28,17,'#4a5a8a');R('#fffaf6',x+129,95,24,2);box(x+136,99,10,5,'#3a4670');g.restore()},
  cab(x){R('#b8bec6',x,136,56,4);R(O,x,135,56,1);R('#dfe2e6',x,140,56,30);for(const a of [0,28]){R('#8a929c',x+a,140,1,30);R('#8a929c',x+a+9,144,10,1);R('#8a929c',x+a+9,147,10,1);R('#6a727c',x+a+21,154,2,6)}},
  floor(x){const i=x/20;for(let r=0;r<3;r++){R((i+r)%2?'#e0b880':'#d6ac72',x,GROUND+r*10,20,10);R('#b88c54',x,GROUND+r*10+9,20,1)}R('#b88c54',x+(i*7)%20,GROUND,1,9);R('#b88c54',x+(i*11+5)%20,GROUND+10,1,9);R('#b88c54',x+(i*3+9)%20,GROUND+20,1,9);if(i%4===1)R('#6fd0b0',x+3,GROUND+13,11,2)},
  table(){for(const a of [90,147]){R(O,a-1,154,5,25);R('#9aa2ac',a,154,3,24)}R(O,93,169,54,3);box(84,145,72,9,'#f4f4f0','#8a929c');
