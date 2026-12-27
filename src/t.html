@@ -630,7 +630,7 @@ function ruin(missing){
  if(top){const name=tag(top)+' '+menu.n;return menu.d==='friedrice'&&top==='blueberry'?{dish:'fail1',name}:{dish:menu.d,art:cook(menu.d,top),name}}
  return{dish:'bad',name:(missing[0]?NAME[missing[0]]+' 빠진 ':'탄 ')+menu.n}}
 // a successful dish with whatever nice extra she picked up along the way
-// an oven turns any sandwich into golden toast
+// an oven or a pan turns any sandwich into golden toast
 function toasted(src){
  const c=document.createElement('canvas');c.width=48;c.height=32;const x=c.getContext('2d');x.drawImage(src,0,0,48,32);
  const d=x.getImageData(0,0,48,32),p=d.data,MAP={'255,243,216':'e29a34','255,250,240':'e29a34','255,234,194':'ffc254','255,240,208':'ffc254','255,240,200':'ffc254','255,212,124':'ffc254','184,120,48':'8a4a0e','208,160,88':'8a4a0e'};
@@ -653,8 +653,10 @@ function melt(x,food){
   for(let k=0;k<len;k++){if(!low.has(i+','+(y+k)))continue;x.fillStyle=k===0?'#ffe878':k>=len-1?'#e09a18':'#ffcc30';x.fillRect(i,y+k,1,1)}
   if(low.has(i+','+(y+len))){x.fillStyle='#a8660c';x.fillRect(i,y+len,1,1)}
   if(i%7===3){x.fillStyle='#fff6b8';x.fillRect(i,y+1,2,1)}}}
+// an oven or a frying pan makes toast
+const heated=()=>extras.includes('oven')||extras.includes('pan');
 function treat(){
- const r=treat0(),oven=menu.d==='sandwich'&&extras.includes('oven');
+ const r=treat0(),oven=menu.d==='sandwich'&&heated();
  return oven?{art:toasted(r.art||img.sandwich),name:toastName(r.name)}:r}
 // an extra that suits the dish comes first; with none, whatever was eaten by mistake shows up
 const picked=f=>extras.find(f)||(extras.some(k=>GOOD[menu.d].includes(k)&&!TOOLS.includes(k))?undefined:eaten.find(f));
@@ -981,7 +983,7 @@ const trip=()=>menu.d==='steak'&&eaten.includes('perilla')&&eaten.includes('doen
 const pesto=()=>menu.d==='pasta'&&!got.tomato&&got.basil>=3&&got.noodle>0&&cookies>0&&!poisoned&&weird<=cookies;
 // tteokbokki without a single rice cake is stir-fried fishcake
 const eomuk=()=>menu.d==='tteok'&&!got.ricecake&&got.fishcake>0&&got.gochujang>0&&cookies>0&&!poisoned&&weird<=cookies;
-const hamToast=()=>menu.d==='sandwich'&&got.bread>0&&got.ham>0&&!got.egg&&!got.lettuce&&!got.tomato&&!got.mayo&&extras.includes('cheese')&&extras.includes('oven')&&extras.every(k=>k==='cheese'||k==='oven')&&cookies>0&&!poisoned&&weird<=cookies;
+const hamToast=()=>menu.d==='sandwich'&&got.bread>0&&got.ham>0&&!got.egg&&!got.lettuce&&!got.tomato&&!got.mayo&&extras.includes('cheese')&&heated()&&extras.every(k=>k==='cheese'||k==='oven'||k==='pan')&&cookies>0&&!poisoned&&weird<=cookies;
 // rice instead of (or along with) the noodles: 짜장밥 and 짬뽕밥
 const bap=()=>(menu.d==='jjajang'||menu.d==='jjamppong')&&extras.includes('rice')&&left().every(k=>k==='ramenmen')&&cookies>0&&!poisoned&&weird<=cookies;
 // sushi never fails for skipped ingredients: whichever topping she got most is served
@@ -995,7 +997,7 @@ function finish(){
  let sour=null;if(good&&!sig&&menu.d==='pasta'){const r=treat();if(r.name==='와사비 토마토 파스타'){good=false;sour={dish:menu.d,art:r.art,name:r.name}}}
  if(good){const x=sig?sig():pesto()?{art:img.pesto,name:'바질 페스토 파스타'}:eomuk()?{art:img.eomuk,name:'어묵볶이'}:hamToast()?{art:img.hamtoast,name:'햄치즈토스트'}:treat();art=x.art;$('msg').innerHTML='<b>'+x.name+'</b>'}
  else{fail=sour||ruin(miss4);
-  if(menu.d==='sandwich'&&extras.includes('oven'))fail={dish:fail.dish,art:toasted((typeof fail.art==='string'?img[fail.art]:fail.art)||img[fail.dish]),name:toastName(fail.name)};
+  if(menu.d==='sandwich'&&heated())fail={dish:fail.dish,art:toasted((typeof fail.art==='string'?img[fail.art]:fail.art)||img[fail.dish]),name:toastName(fail.name)};
   $('msg').innerHTML='<b>'+fail.name+'</b>'}
   if(good){const n=$('msg').textContent;saved.wins++;
   // Mamoru's count: successes of dishes from the book's first section, special ones left out
@@ -1153,7 +1155,7 @@ function dishInfo(r){
  let body;
  if(r.need)body='<p>재료</p>'+icons(Object.entries(r.need).map(([k,n])=>[k,NAME[k]+'<br>x '+n]));
  else if(r.add){const [d,...k]=r.add,base=MENUS.find(m=>m.d===d).n;
-  body='<p>'+base+' 재료를 모두 모으고<br>아래 재료를 더 먹으면 완성</p>'+icons(k.map(x=>[x]))+(r.n==='크리스마스 롤케이크'?'<p>열매는 크리스마스 이브와<br>당일에 자주 나와요</p>':r.n==='로제 파스타'?'<p>까르보나라에 토마토를 더해도 돼요</p>':r.n==='햄치즈토스트'?'<p>식빵, 햄, 치즈, 오븐만<br>먹어야 해요</p>':r.n==='후르츠산도'?'<p>딸기 대신 다른 과일도 돼요</p>':r.n==='후르츠 팬케이크'?'<p>과일은 두 가지 이상이면 돼요</p>':'')}
+  body='<p>'+base+' 재료를 모두 모으고<br>아래 재료를 더 먹으면 완성</p>'+icons(k.map(x=>[x]))+(r.n==='크리스마스 롤케이크'?'<p>열매는 크리스마스 이브와<br>당일에 자주 나와요</p>':r.n==='로제 파스타'?'<p>까르보나라에 토마토를 더해도 돼요</p>':r.n==='햄치즈토스트'?'<p>식빵, 햄, 치즈와 오븐이나<br>프라이팬만 먹어야 해요</p>':r.n==='후르츠산도'?'<p>딸기 대신 다른 과일도 돼요</p>':r.n==='후르츠 팬케이크'?'<p>과일은 두 가지 이상이면 돼요</p>':'')}
  else{const [why,...k]=r.why;body='<p>'+why+'</p>'+(k.length?icons(k.map(x=>[x])):'')}
  popup('<img class="big" src="'+r.src+'" alt=""><h3>'+r.n+'</h3><p class="made">(만든 횟수 : '+(saved.made[r.n]||0)+'번)</p>'+body+'<div class="row"><button type="button" id="infox">닫기</button></div>')}
 function charInfo(c){
