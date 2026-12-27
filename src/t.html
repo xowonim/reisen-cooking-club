@@ -87,7 +87,6 @@ body.run #act{padding-block:30px;font-size:26px}
 #cast li.shut img{opacity:.55}
 #cast li .q{display:grid;place-items:center;height:96px;font-size:30px;opacity:.35}
 #cast li button,#dex li button{display:block;width:100%;background:none;border:0;box-shadow:none;padding:0;font-size:14px;line-height:16px;word-break:keep-all}
-.peek img{height:1.3em;width:1.3em;vertical-align:middle;margin-right:4px;image-rendering:pixelated}
 #info{position:fixed;inset:0;z-index:6;overflow-y:auto;display:flex;padding:16px;background:rgba(74,46,38,.55)}
 #info>div{margin:auto;width:100%;max-width:320px;background:var(--card);border:3px solid var(--ink);border-radius:8px;padding:14px;text-align:center}
 #info .big{display:block;width:192px;height:128px;margin:0 auto;image-rendering:pixelated}
@@ -395,15 +394,14 @@ function peekOrder(){
  shop.peek=(shop.peek||0)+1;shop.peekAt=shop.peekAt||1+Math.floor(Math.random()*5);
  if(shop.peek<shop.peekAt){keepShop();return null}
  makeOrder();
- const o=shop.order,likes={sanae:x=>sweet(x.n,x),subaru:x=>x.n==='모둠 스시',hirashi:x=>/김밥|후토마키/.test(x.n),izumi:x=>hasRice(x.n,x),hiro:x=>!sweet(x.n,x)};
- let m,say;
- if(o.g){const list=MENUS.filter(x=>!offSeason(x.n)&&x.n!=='케첩 토마토 파스타'&&x.n!=='설탕 햄버그'&&(!likes[o.g]||likes[o.g](x)));m=list[Math.floor(Math.random()*list.length)];say=m&&m.n}
- else{const d=baseOf(o.n)||(o.n.endsWith(' 라멘')?'ramen':null);m=MENUS.find(x=>x.n===o.n)||MENUS.find(x=>x.d===d);say=o.n}
+ const o=shop.order;
+ if(o.g){keepShop();return null} // teachers don't ask for a dish: hold the turn for the next student
+ const d=baseOf(o.n)||(o.n.endsWith(' 라멘')?'ramen':null),m=MENUS.find(x=>x.n===o.n)||MENUS.find(x=>x.d===d);
  if(!m){keepShop();return null}
- shop.peek=0;shop.peekAt=0;keepShop();return{m,say,face:A[face(o)]}}
+ shop.peek=0;shop.peekAt=0;keepShop();return{m,say:o.n}}
 function intro(){
  audio();const p=peekOrder();menu=p?p.m:pickMenu();reset();state='intro';
- $('intro').innerHTML=(p?'<strong class="peek"><img src="'+p.face+'" alt="">손님의 주문~!</strong>':'<strong>오늘의 요리~!</strong>')+'<img class="dish" src="'+A[menu.d]+'" alt=""><div>'+(p?p.say:menu.n)+'</div><ul>'+Object.entries(menu.need).map(([k,n])=>'<li><img src="'+A[k]+'" alt="">'+NAME[k]+'<br>x '+n+'</li>').join('')+'</ul>';
+ $('intro').innerHTML='<strong>오늘의 요리~!</strong><img class="dish" src="'+A[menu.d]+'" alt=""><div>'+(p?p.say:menu.n)+'</div><ul>'+Object.entries(menu.need).map(([k,n])=>'<li><img src="'+A[k]+'" alt="">'+NAME[k]+'<br>x '+n+'</li>').join('')+'</ul>';
  $('act').textContent='달리기 시작';view();beep(659);beep(880,.15,.1)}
 function start(){audio();state='run';$('act').textContent='JUMP!';view()}
 function next(){state==='intro'?start():intro()}
