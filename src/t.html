@@ -366,11 +366,9 @@ addEventListener('pointerdown',audio);addEventListener('touchend',audio);addEven
 // joni is a New Year dish: often on January 1 and over the Seollal holiday, seldom otherwise
 const SEOLLAL=['2027-2-6','2027-2-7','2027-2-8','2027-2-9','2028-1-26','2028-1-27','2028-1-28','2029-2-12','2029-2-13','2029-2-14','2030-2-2','2030-2-3','2030-2-4','2030-2-5','2031-1-22','2031-1-23','2031-1-24','2032-2-10','2032-2-11','2032-2-12','2033-1-30','2033-1-31','2033-2-1','2033-2-2','2034-2-18','2034-2-19','2034-2-20','2034-2-21','2035-2-7','2035-2-8','2035-2-9','2036-1-27','2036-1-28','2036-1-29','2036-1-30','2037-2-14','2037-2-15','2037-2-16','2037-2-17','2038-2-3','2038-2-4','2038-2-5','2039-1-23','2039-1-24','2039-1-25','2039-1-26','2040-2-11','2040-2-12','2040-2-13','2040-2-14','2041-1-31','2041-2-1','2041-2-2','2042-1-21','2042-1-22','2042-1-23','2043-2-9','2043-2-10','2043-2-11','2044-1-29','2044-1-30','2044-1-31','2044-2-1','2045-2-16','2045-2-17','2045-2-18','2046-2-5','2046-2-6','2046-2-7','2047-1-25','2047-1-26','2047-1-27','2047-1-28','2048-2-13','2048-2-14','2048-2-15','2049-2-1','2049-2-2','2049-2-3','2050-1-22','2050-1-23','2050-1-24','2050-1-25'];
 const newYear=d=>d.getMonth()===0&&d.getDate()===1||SEOLLAL.includes(d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate());
-// how often a recipe comes up, by a star rank that is never shown in the game: 3★ 55%, 4★ 35%, 5★ 10%
-const RANK4=['cake','currydish','nabe','steak','hamburg','pasta','carbo','gnocchi','ramen','roll','tendon','jjajang','jjamppong','sushi'];
+// 조니 comes up about 7% of the time, about 21% at New Year
 function pickMenu(d=new Date()){
- const rank=m=>m.d==='ozoni'?5:RANK4.includes(m.d)?4:3,size=r=>MENUS.filter(m=>rank(m)===r).length;
- const list=MENUS.filter(m=>m!==menu),w=m=>({3:.55,4:.35,5:newYear(d)?.2:.1})[rank(m)]/size(rank(m));
+ const list=MENUS.filter(m=>m!==menu),w=m=>m.d==='ozoni'?(newYear(d)?6:1.7):1;
  let r=Math.random()*list.reduce((s,m)=>s+w(m),0);
  return list.find(m=>(r-=w(m))<0)||list[0]}
 function intro(){
