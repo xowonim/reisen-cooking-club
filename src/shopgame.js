@@ -14,10 +14,10 @@ let nyShown=false;
 function nyView(){const on=evOn(),h1=document.querySelector('h1'),st=$('stage');let m=$('nymini');
  if(!on||state!=='title'){if(m)m.hidden=true}
  else{if(!m){m=document.createElement('img');m.id='nymini';m.src='ny-mini.png';m.alt='기간 한정 새해 인사 1.1 ~ 1.31';st.appendChild(m)}
-  m.hidden=false;h1.style.top=innerHeight<=730?'22px':'56px';
-  m.style.height=Math.max(0,Math.min(96,st.getBoundingClientRect().top-h1.getBoundingClientRect().bottom-9))+'px'}
+  m.hidden=false;if(innerHeight<=730)h1.style.top='38px';
+  m.style.height=Math.max(0,Math.min(44,st.getBoundingClientRect().top-h1.getBoundingClientRect().bottom-9))+'px'}
  if(on&&state==='title'&&!nyShown&&!nySeen()){nyShown=true;const d=document.createElement('div');d.id='ny';d.setAttribute('role','dialog');d.setAttribute('aria-label','새해 인사 이벤트');
-  d.innerHTML='<img src="ny-banner.png" alt="새해 인사 기간 한정 이벤트 1.1 ~ 1.31"><button type="button">닫기</button>';
+  d.innerHTML='<div><img src="ny-banner.png" alt="새해 인사 기간 한정 이벤트 1.1 ~ 1.31"><button type="button">닫기</button></div>';
   d.querySelector('button').onclick=()=>{try{localStorage.setItem('ny27pop','1')}catch(e){}d.remove()};
   document.body.appendChild(d)}}
 window.nyView=nyView;
