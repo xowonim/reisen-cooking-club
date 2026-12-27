@@ -131,15 +131,13 @@ siryu:{name:'시류',
   grid(6,6,40,23,(x,y,i,j)=>{const k=K[(i+j)%3];spr(A[k],x+4,y+5,{f:C[k],e:'#6a5490',p:'#ffabc8'});R('#cdb8f0',x+23,y+17,2,2)})},
  curtain(x){curtainShape(x,'#b79af0','#9a7cd8','#d5c2fa','#ffd36b');rod(x,'#a586e4');for(const a of [14,70]){spr(['o.....o','oo...oo','olooolo','ooooooo'],x+a,16,{o:O,l:'#ff9ec0'})}for(let i=0;i<6;i++)disc(x+19+i*11,28,3,'#cdb6f8')},
  decor(x){
-  /* cat clock */
-  blob(x+101,6,41,38,(i,j)=>el(i,j,20,21,19,16)||(j>=1&&j<=16&&(Math.abs(i-7)<=(j-1)*.55||Math.abs(i-33)<=(j-1)*.55))?'#8f7ac8':null);
-  disc(x+121,27,13,O);disc(x+121,27,12,'#fffdf8');for(const [a,b] of [[0,-10],[10,0],[0,10],[-10,0]])R('#b79af0',x+121+a,27+b,2,2);R(O,x+121,19,2,9);R(O,x+122,27,7,2);disc(x+122,27,1,'#ff7fb0');R('#ffb3cb',x+108,9,2,4);R('#ffb3cb',x+133,9,2,4);
-  /* tail pendulum */
-  for(let j=0;j<20;j++){const w=Math.round(Math.sin(j/6)*5);R(O,x+119+w,44+j,6,1);R('#8f7ac8',x+120+w,44+j,4,1)}
+  /* paw print garland */
+   const sag=i=>Math.round(6+Math.sin((i/80)*Math.PI)*12);for(let i=0;i<81;i++)R(O,x+82+i,sag(i),1,1);
+   ['#ff9ec0','#fff0b8','#b79af0','#c9e9ff','#ff9ec0'].forEach((c,n)=>{const i=2+n*16,y=sag(i+7)+1;blob(x+82+i,y,15,19,(u,v)=>Math.abs(u-7)<=7-v*.4?c:null);spr(['.p.p.','p...p','.....','.ppp.','ppppp'],x+87+i,y+4,{p:n%2?'#c99a6b':'#ffffff'})});
   /* plush shelf */
   box(x+84,86,76,6,'#c9a6e8');for(const a of [90,148]){R(O,x+a,92,6,6);R('#c9a6e8',x+a+1,92,4,5)}
   for(const [a,k] of [[86,'bear'],[113,'bunny'],[140,'cat']]){face(x+a,64,k);const c={bear:'#c99a6b',bunny:'#fff',cat:'#ffc978'}[k];blob(x+a+3,80,11,6,(i,j)=>el(i,j,5,3,5,3.2)?c:null);spr(['r.r','rrr','r.r'],x+a+7,79,{r:'#ff7fb0'})}
-  spr(HEART,x+86,44,{h:'#ff9ec0'});spr(STAR,x+148,40,{y:'#ffd34f'});spr(STAR,x+92,22,{y:'#ffd34f'});spr(HEART,x+150,18,{h:'#ff9ec0'})},
+  spr(HEART,x+86,44,{h:'#ff9ec0'});spr(STAR,x+148,40,{y:'#ffd34f'})},
  cab(x){R('#f3ecff',x,136,56,4);R(O,x,135,56,1);R('#c7b0f2',x,140,56,30);R(O,x,140,1,30);box(x+6,144,44,22,'#d9c8fa','#8e74c4');spr(['.o.o.','ooooo','o.o.o','.ooo.'],x+26,152,{o:'#7a5cb4'})},
  floor(x){for(let r=0;r<3;r++){R((x/20+r)%2?'#f7f0ff':'#d6c4f6',x,GROUND+r*10,20,10);if((x/20+r)%2&&r===1)spr(PAW,x+7,GROUND+r*10+2,{p:'#c3aceb'})}},
  table(){table('#fffaff','#c7aef4','#e8d8c0',()=>{for(let i=0;i<8;i++)disc(91+i*8,167,3,'#c7aef4');spr(BUNNY,115,155,{o:'#6a4c9c',w:'#fff',p:'#ff9ec0'})})}},
