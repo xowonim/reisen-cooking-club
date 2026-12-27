@@ -691,12 +691,14 @@ function treat0(){
  if(oo)return{art:img['okono_'+oo],name:(({mayo:'마요',noodle:'파스타면',crumbs:'빵가루',ramenmen:'면사리',soy:'간장',chili:'매콤'})[oo]||NAME[oo])+' '+menu.n};
  const hm=menu.d==='hamburg'&&picked(k=>img['hamburg_'+k]);
  if(hm)return{art:img['hamburg_'+hm],name:(({mayo:'마요',noodle:'파스타면',ramenmen:'면사리',soy:'간장',chili:'매콤'})[hm]||NAME[hm])+' '+menu.n};
- const ps=menu.d==='pasta'&&picked(k=>img['pasta_'+k]);
+ const ps=menu.d==='pasta'&&picked(k=>k!=='ketchup'&&img['pasta_'+k]);
  if(ps)return{art:img['pasta_'+ps],name:(({sauce:'데미글라스',mayo:'마요',soy:'간장',chili:'매콤'})[ps]||NAME[ps])+' '+menu.n};
  const ox=menu.d==='sandwich'&&!ex.length&&picked(k=>img['sandx_'+k]);
  if(ox)return{art:img['sandx_'+ox],name:NAME[ox]+' 샌드위치'};
  if(!ex.length)return{art:null,name:menu.n};
- const n=k=>ex.filter(x=>x===k).length,k=[...ex].reverse().sort((a,b)=>n(b)-n(a))[0];
+ // it is tomato pasta already, so ketchup never names it
+ const named=menu.d==='pasta'?ex.filter(x=>x!=='ketchup'):ex;if(!named.length)return{art:null,name:menu.n};
+ const n=k=>named.filter(x=>x===k).length,k=[...named].reverse().sort((a,b)=>n(b)-n(a))[0];
  const special=dressed(k);if(special)return special;
  if(menu.d==='pancake'&&extras.includes('whisk'))return{art:img.souffle,name:'수플레 팬케이크'};
  if(menu.d==='gingerbread'&&extras.includes('cutter'))return{art:img.siryu,name:'시류 표 쿠키'};
@@ -1172,7 +1174,7 @@ function variants(){const v={'쇼유 라멘':A.ramen_shoyu,'미소 라멘':A.ram
  for(const [a,n] of Object.values(SUSHI))v[n]=A[a];
  for(const [n,e] of Object.entries(shop.stock))if(!reisen(n,e)&&!n.endsWith(' 부침')&&!MENUS.some(m=>m.n===n))v[n]=e.src;
  for(const [a,n] of specialDishes())v[n]=typeof a==='string'?A[a]:a.src||a.toDataURL();
- Object.assign(v,shop.seen);for(const n in v)if(offSeason(n))delete v[n];return v}
+ Object.assign(v,shop.seen);delete v['케첩 토마토 파스타'];for(const n in v)if(offSeason(n))delete v[n];return v}
 // holiday dishes are only asked for on their own day
 const offSeason=(n,d=new Date())=>n==='크리스마스 롤케이크'?!(d.getMonth()===11&&(d.getDate()===24||d.getDate()===25)):n==='떡국'&&!newYear(d);
 // three visitors drop in now and then (one visit in five); they take whatever they are handed
@@ -1192,7 +1194,7 @@ const face=o=>o.g?'g_'+o.g:'stu'+o.s;
 function coins(){$('coin').innerHTML='<img src="'+A.coin+'" alt="돈"><span>'+shop.money+'</span>'}
 let guest=null;
 function nextOrder(){
- if(shop.order&&shop.order.n&&offSeason(shop.order.n))shop.order=null;
+ if(shop.order&&shop.order.n&&(offSeason(shop.order.n)||shop.order.n==='케첩 토마토 파스타'))shop.order=null;
  if(!shop.order){const s=Math.floor(Math.random()*6);
   if(Math.random()<.2)shop.order={g:rnd(Object.keys(VISITORS))};
   else if(Math.random()<.35){const v=variants(),n=rnd(Object.keys(v));shop.order={n,s,src:v[n],v:1}}
