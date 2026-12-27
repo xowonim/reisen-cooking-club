@@ -398,10 +398,10 @@ function peekOrder(){
  if(o.g){keepShop();return null} // teachers don't ask for a dish: hold the turn for the next student
  const d=baseOf(o.n)||(o.n.endsWith(' 라멘')?'ramen':null),m=MENUS.find(x=>x.n===o.n)||MENUS.find(x=>x.d===d);
  if(!m){keepShop();return null}
- shop.peek=0;shop.peekAt=0;keepShop();return{m,say:o.n}}
+ shop.peek=0;shop.peekAt=0;keepShop();return{m}} // variants and specials come up as their base dish, under its own name
 function intro(){
  audio();const p=peekOrder();menu=p?p.m:pickMenu();reset();state='intro';
- $('intro').innerHTML='<strong>오늘의 요리~!</strong><img class="dish" src="'+A[menu.d]+'" alt=""><div>'+(p?p.say:menu.n)+'</div><ul>'+Object.entries(menu.need).map(([k,n])=>'<li><img src="'+A[k]+'" alt="">'+NAME[k]+'<br>x '+n+'</li>').join('')+'</ul>';
+ $('intro').innerHTML='<strong>오늘의 요리~!</strong><img class="dish" src="'+A[menu.d]+'" alt=""><div>'+menu.n+'</div><ul>'+Object.entries(menu.need).map(([k,n])=>'<li><img src="'+A[k]+'" alt="">'+NAME[k]+'<br>x '+n+'</li>').join('')+'</ul>';
  $('act').textContent='달리기 시작';view();beep(659);beep(880,.15,.1)}
 function start(){audio();state='run';$('act').textContent='JUMP!';view()}
 function next(){state==='intro'?start():intro()}
