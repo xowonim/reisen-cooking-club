@@ -6,7 +6,7 @@ def wave(y0,y1,x0,x1,amp,freq,ph=0):
     return [(x0+(x1-x0)*(y-y0)/(y1-y0)+amp*math.sin(y*freq+ph),y) for y in range(y0,y1+1)]
 def guest(who,hy=0):
     WH=(250,250,255,255)
-    hair,hd,hl={'sanae':((244,238,232),(206,194,192),(255,255,255)),'subaru':((104,80,70),(76,56,48),(146,116,100)),'hiro':((104,100,108),(76,72,80),(144,140,150))}[who]
+    hair,hd,hl={'sanae':((244,238,232),(206,194,192),(255,255,255)),'subaru':((104,80,70),(76,56,48),(146,116,100)),'hiro':((52,48,58),(36,33,42),(98,92,108))}[who]
     hair,hd,hl=[c+(255,) for c in(hair,hd,hl)]
     back=Image.new('RGBA',(48,48));d=ImageDraw.Draw(back)
     if who=='sanae':   # long side ponytail
