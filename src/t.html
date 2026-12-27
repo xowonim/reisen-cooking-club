@@ -314,7 +314,7 @@ const $=id=>document.getElementById(id),g=$('c').getContext('2d');g.imageSmoothi
 let offered=0,deck=[];let LIMIT=5;const RUN=45,GROUND=170,LV=[158,110,62],SPEED=96,EVERY=.54;
 // odd items mostly come along the floor and middle, where they actually get in the way
 const oddLane=()=>{const r=Math.random();return LV[r<.55?0:r<.85?1:2]};
-let extras,art,poisoned,fail,eaten,state='title',menu=MENUS[0],got,cookies,weird,nextCookie,junkWait=0,items,t,y,vy,jumps,spawn,goalX,scroll=0,pops,good,dishName,last,clock=0,ac,mute=false,bgmOff=false;
+let extras,art,poisoned,fail,eaten,state='title',menu=MENUS[0],got,cookies,weird,nextCookie,junkWait=0,heatN=0,items,t,y,vy,jumps,spawn,goalX,scroll=0,pops,good,dishName,last,clock=0,ac,mute=false,bgmOff=false;
 // playable characters; each one has its own run0-3, jump0-1 and hula0-3 sprites under its prefix
 const CHARS=[
  {id:'reisen',n:'레이센',pre:'',full:'이토 레이센',tag:'1-B / FIEND',about:'아이돌 그룹 FIEND의 멤버!<br>그리고.. 1학년 대표 사고뭉치인데다가<br>요리부의 감초이다.',get:'기본 지급',say:'어허이~'},
@@ -348,7 +348,7 @@ function beep(f,d=.08,when=0){if(mute||!ac)return;const o=ac.createOscillator(),
 function hud(){
  $('menu').textContent=menu.n;$('cookies').innerHTML=Array.from({length:Math.max(who.start||LIMIT,cookies)},(_,i)=>'<img src="'+A.cookie+'" alt=""'+(i<cookies?'':' class="gone"')+'>').join('');$('cookies').setAttribute('aria-label','쿠키 '+cookies+'개');$('weird').innerHTML=[...new Set(eaten)].map(k=>'<img src="'+A[k]+'" alt="'+NAME[k]+'" title="'+NAME[k]+'">').join('');
  $('slots').innerHTML=Object.entries(menu.need).map(([k,n])=>'<div class="slot'+((got[k]||0)>=n?' on':'')+'"><img src="'+A[k]+'" alt=""><div>'+NAME[k]+'</div><div>'+((got[k]||0)>n?'<b class="over">'+got[k]+'/'+n+'</b>':Math.min(got[k]||0,n)+'/'+n)+'</div></div>').join('')}
-function reset(){offered=0;deck=[];flip=null;talkFor=0;nextTaunt=3;nextGlint=2;nextAiri=4;LIMIT=who.max||who.life||5;got={};eaten=[];extras=[];art=null;poisoned=false;cookies=who.start||LIMIT;weird=0;nextCookie=6;junkWait=0;items=[];pops=[];t=0;y=0;vy=0;jumps=0;spawn=.3;goalX=null;hud()}
+function reset(){offered=0;deck=[];flip=null;talkFor=0;nextTaunt=3;nextGlint=2;nextAiri=4;LIMIT=who.max||who.life||5;got={};eaten=[];extras=[];art=null;poisoned=false;cookies=who.start||LIMIT;weird=0;nextCookie=6;heatN=0;junkWait=0;items=[];pops=[];t=0;y=0;vy=0;jumps=0;spawn=.3;goalX=null;hud()}
 const TITLE=document.querySelector('h1').textContent;
 function view(){document.body.classList.toggle('run',state==='run');setTimeout(()=>window.nyView&&nyView(),0);document.body.classList.toggle('home',state==='title');document.body.classList.toggle('run',state==='run');const lobby=state==='title'||state==='intro';document.body.classList.toggle('lobby',lobby);document.body.classList.toggle('rest',['title','intro','taste','store','deco'].includes(state));document.querySelector('h1').style.top=lobby?'var(--drop,80px)':'';document.querySelector('h1').style.visibility=state==='title'?'':'hidden';document.querySelector('.card').style.visibility=lobby||state==='taste'?'hidden':'';$('intro').hidden=state!=='intro';$('snd').hidden=$('menus').hidden=state!=='title';$('home').hidden=state!=='intro'&&state!=='end'&&state!=='taste';
  const taste=state==='taste';$('act').hidden=taste;$('tbtn').hidden=state!=='title';$('coin').hidden=state!=='title'&&!taste;$('shelf').hidden=!taste;if(!taste)$('order').hidden=true;if(!$('coin').hidden)coins();
@@ -1068,7 +1068,10 @@ function update(dt){
   if(nice.length&&Math.random()<(menu.d==='okono'?.25:.15))others=nice;
   let k=null;
   if(offered<due){if(!deck.length){deck=Object.entries(menu.need).flatMap(([x,n])=>Array(n).fill(x));for(let i=deck.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[deck[i],deck[j]]=[deck[j],deck[i]]}}k=deck.pop();offered++}
-  if(!k){if(t>=nextCookie){k='cookie';nextCookie=t+7}else if(junkWait<=0)k=menu.d==='sushi'&&Math.random()<.04?rnd(Object.keys(SUSHI)):rnd(others)}
+  if(!k){if(t>=nextCookie){k='cookie';nextCookie=t+7}
+    // sandwiches: the oven and the frying pan each show up twice every run, on a fixed timetable
+    else if(menu.d==='sandwich'&&heatN<4&&t>=RUN*(.1+.2*heatN)){k=heatN%2?'oven':'pan';heatN++}
+    else if(junkWait<=0)k=menu.d==='sushi'&&Math.random()<.04?rnd(Object.keys(SUSHI)):rnd(others)}
   if(menu.d==='roll'&&k&&k!=='cookie'&&!(k in menu.need)){const d=new Date(),xmas=d.getMonth()===11&&(d.getDate()===24||d.getDate()===25);if(Math.random()<(xmas?.15:.004))k='holly'}
   // after an odd item on the floor comes a clear slot, so it can always be jumped
   const odd=k&&k!=='cookie'&&!(k in menu.need)&&!fits(k)&&!spare(k);const lane=odd?oddLane():rnd(LV);junkWait=odd&&lane===LV[0]?1:junkWait-1;
