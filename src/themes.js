@@ -150,7 +150,7 @@ siryu:{name:'시류',
  table(){table('#fffaff','#c7aef4','#e8d8c0',()=>{for(let i=0;i<8;i++)disc(91+i*8,167,3,'#c7aef4');spr(BUNNY,115,155,{o:'#6a4c9c',w:'#fff',p:'#ff9ec0'})})}},
 
 atsushi:{name:'아츠시',
- wall(){R('#2f2a36',0,0,240,200);for(let x=0;x<240;x+=20)R('#36303f',x,0,10,140);grid(7,4,40,30,(x,y,i,j)=>{if((i+j)%3===0)spr(BOLT,x+6,y+6,{y:'#ffd34f'});else if((i+j)%3===1)spr(NOTE,x+4,y+10,{n:'#ff5668'});else spr(STAR,x+8,y+14,{y:'#6a6280'})})},
+ wall(){R('#2f2a36',0,0,240,200);for(let x=0;x<240;x+=20)R('#36303f',x,0,10,140);grid(7,5,40,27,(x,y,i,j)=>{if((i+j)%3===0)spr(BOLT,x+6,y+6,{y:'#ffd34f'});else if((i+j)%3===1)spr(NOTE,x+4,y+10,{n:'#ff5668'});else spr(STAR,x+8,y+14,{y:'#6a6280'})})},
  curtain(x){curtainShape(x,'#c8283c','#8e1426','#f0525e','#ffd34f');rod(x,'#1d1a22');for(let i=0;i<8;i++){R('#e8e8f0',x+15+i*8,22,3,3);R('#8a8a98',x+16+i*8,23,2,2)}},
  decor(x){
   box(x+86,3,70,37,'#17141c','#ff4fa0');R('#ff9ccb',x+89,6,64,1);R('#ff9ccb',x+89,36,64,1);text('ROCK AND',x+121,15,14,'#ffe45a');text('ROLL!',x+121,29,14,'#5ae0ff');
@@ -170,7 +170,7 @@ atsushi:{name:'아츠시',
 
 mamoru:{name:'마모루',
  wall(){const sky=['#9fd2f7','#aedaf9','#bde3fb','#cbebfc','#d9f2fd'];sky.forEach((c,i)=>R(c,0,i*28,240,28));R('#d9f2fd',0,140,240,60);
-  const cloud=(x,y)=>{disc(x+7,y+4,4,'#fff');disc(x+15,y+2,6,'#fff');disc(x+23,y+4,4,'#fff');R('#fff',x+4,y+5,22,4)};for(const [a,b] of [[78,4],[196,6],[-6,82],[92,88],[170,86],[40,4]])cloud(a,b);
+  const cloud=(x,y)=>{disc(x+7,y+4,4,'#fff');disc(x+15,y+2,6,'#fff');disc(x+23,y+4,4,'#fff');R('#fff',x+4,y+5,22,4)};for(const [a,b] of [[78,4],[196,6],[-6,82],[92,88],[170,86],[40,4],[14,110],[66,122],[138,108],[204,118]])cloud(a,b);
   },
  curtain(x){curtainShape(x,'#ffffff','#cfe6fb','#eef7ff','#ffd34f');rod(x,'#7fb8ea');for(const a of [18,32,46,60]){disc(x+a+6,24,3,'#fff')}},
  decor(x){
@@ -202,7 +202,7 @@ art:{name:'아트',
    for(const [dx,len] of drips){R(m,x+dx,y+r-2,2,len);disc(x+dx+1,y+r+len-2,1,m)}
    disc(x-(r>>1),y-(r>>1),Math.max(1,r>>3),l);R(l,x-(r>>1)+3,y-(r>>1)-1,2,1)};
   splat(7,12,11,'r',[[-5,16],[3,9]]);splat(232,20,10,'b',[[-3,13],[4,22]]);splat(86,8,9,'y',[[-4,10]]);splat(160,58,11,'g',[[-6,12],[2,20]]);
-  splat(79,66,8,'p',[[1,14]]);splat(12,86,9,'y',[[-2,8]]);splat(222,96,10,'p',[]);splat(52,94,6,'o',[]);splat(140,2,7,'o',[[2,9]]);splat(188,104,6,'b',[]);splat(104,96,5,'r',[]);splat(68,28,4,'b',[[0,11]])},
+  splat(79,66,8,'p',[[1,14]]);splat(12,86,9,'y',[[-2,8]]);splat(222,96,10,'p',[]);splat(52,94,6,'o',[]);splat(140,2,7,'o',[[2,9]]);splat(188,104,6,'b',[]);splat(104,96,5,'r',[]);splat(68,28,4,'b',[[0,11]]);splat(30,118,7,'g',[]);splat(68,112,5,'o',[[1,8]]);splat(108,122,8,'y',[]);splat(146,110,6,'p',[[-2,9]]);splat(176,124,7,'r',[]);splat(212,116,5,'b',[]);splat(4,126,5,'p',[])},
  curtain(x){curtainShape(x,'#8a9a7a','#6d7c60','#aab99a','#e0a35a');rod(x,'#a9744a');for(const [a,b,c] of [[18,34,'#ff6b81'],[22,60,'#ffcc3f'],[70,40,'#5aa8ff'],[68,58,'#fff']]){R(c,x+a,b,3,3);R(c,x+a+3,b+2,1,2)}},
  decor(x){
   const hang=(fx,fy,w,h,f)=>{const cx=fx+(w>>1);for(let k=0;k<7;k++){R(O,cx-k-1,fy-7+k,1,1);R(O,cx+k,fy-7+k,1,1)}R('#8a8a98',cx-1,fy-9,3,3);
