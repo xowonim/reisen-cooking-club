@@ -26,7 +26,7 @@ button:focus-visible{outline:3px solid #4a7dff;outline-offset:2px}
  [hidden]{display:none!important}
 #stage{position:relative}
 /* browser tabs are shorter than the home screen app: close up the empty space above the stage so the buttons fit */
-@media (max-height:730px){body.lobby{--drop:48px}body.lobby .card{box-sizing:border-box;height:66px;overflow:hidden}}
+@media (max-height:730px){body.lobby{--drop:48px}body.rest .card{box-sizing:border-box;height:66px;overflow:hidden}#martui .grid{max-height:126px}}
 #intro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:4px;padding:4px;background:var(--card);border:3px solid var(--ink);border-radius:8px;text-align:center;overflow:auto}
 #intro strong{font-family:'PixelFull13',sans-serif;font-weight:400;font-size:20px;line-height:24px}#intro>div{font-size:19px;line-height:22px}
 #intro .dish{width:96px;image-rendering:pixelated}
@@ -334,7 +334,7 @@ function hud(){
  $('slots').innerHTML=Object.entries(menu.need).map(([k,n])=>'<div class="slot'+((got[k]||0)>=n?' on':'')+'"><img src="'+A[k]+'" alt=""><div>'+NAME[k]+'</div><div>'+(menu.d==='sushi'&&(got[k]||0)>n?'<b class="over">'+got[k]+'/'+n+'</b>':Math.min(got[k]||0,n)+'/'+n)+'</div></div>').join('')}
 function reset(){flip=null;talkFor=0;nextTaunt=3;nextGlint=2;nextAiri=4;LIMIT=who.max||who.life||5;got={};eaten=[];extras=[];art=null;poisoned=false;cookies=who.start||LIMIT;weird=0;nextCookie=6;junkWait=0;items=[];pops=[];t=0;y=0;vy=0;jumps=0;spawn=.3;goalX=null;hud()}
 const TITLE=document.querySelector('h1').textContent;
-function view(){document.body.classList.toggle('home',state==='title');document.body.classList.toggle('run',state==='run');const lobby=state==='title'||state==='intro';document.body.classList.toggle('lobby',lobby);document.querySelector('h1').style.top=lobby?'var(--drop,80px)':'';document.querySelector('h1').style.visibility=state==='title'?'':'hidden';document.querySelector('.card').style.visibility=lobby||state==='taste'?'hidden':'';$('intro').hidden=state!=='intro';$('snd').hidden=$('menus').hidden=state!=='title';$('home').hidden=state!=='intro'&&state!=='end'&&state!=='taste';
+function view(){document.body.classList.toggle('home',state==='title');document.body.classList.toggle('run',state==='run');const lobby=state==='title'||state==='intro';document.body.classList.toggle('lobby',lobby);document.body.classList.toggle('rest',['title','intro','taste','store','deco'].includes(state));document.querySelector('h1').style.top=lobby?'var(--drop,80px)':'';document.querySelector('h1').style.visibility=state==='title'?'':'hidden';document.querySelector('.card').style.visibility=lobby||state==='taste'?'hidden':'';$('intro').hidden=state!=='intro';$('snd').hidden=$('menus').hidden=state!=='title';$('home').hidden=state!=='intro'&&state!=='end'&&state!=='taste';
  const taste=state==='taste';$('act').hidden=taste;$('tbtn').hidden=state!=='title';$('coin').hidden=state!=='title'&&!taste;$('shelf').hidden=!taste;if(!taste)$('order').hidden=true;if(!$('coin').hidden)coins();
  if(taste){const h=document.querySelector('h1');h.style.top='80px';h.style.visibility='';}document.querySelector('h1').textContent=taste?'시식 코너':TITLE;$('msg').hidden=state!=='end';music()}
 // main screen music; 'playback' lets it sound with the iPhone silent switch on, so only the in-game button mutes
