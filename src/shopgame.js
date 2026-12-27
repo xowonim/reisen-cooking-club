@@ -8,6 +8,21 @@ const FOUR=['siryu','atsushi','mamoru','art','yuta'],THREE=['box','school','rame
 const PRICE=100,TEN=1000,RATE4=.15,BACK={3:10,4:20,5:30};
 const FIVE=['shrine','chiri'],LIM={5:.01,4:.33},now_=()=>new Date();
 const evOn=()=>{const d=now_();return d>=new Date(2027,0,1,9)&&d<new Date(2027,1,1)};window.evOn=evOn;
+// January's banners: a popup the first time the game is open during the event, and a small one over the title screen
+const nySeen=()=>{try{return !!localStorage.getItem('ny27pop')}catch(e){return false}};
+let nyShown=false;
+function nyView(){const on=evOn(),h1=document.querySelector('h1'),st=$('stage');let m=$('nymini');
+ if(!on||state!=='title'){if(m)m.hidden=true}
+ else{if(!m){m=document.createElement('img');m.id='nymini';m.src='ny-mini.png';m.alt='기간 한정 새해 인사 1.1 ~ 1.31';st.appendChild(m)}
+  m.hidden=false;h1.style.top=innerHeight<=730?'22px':'56px';
+  m.style.height=Math.max(0,Math.min(96,st.getBoundingClientRect().top-h1.getBoundingClientRect().bottom-9))+'px'}
+ if(on&&state==='title'&&!nyShown&&!nySeen()){nyShown=true;const d=document.createElement('div');d.id='ny';d.setAttribute('role','dialog');d.setAttribute('aria-label','새해 인사 이벤트');
+  d.innerHTML='<img src="ny-banner.png" alt="새해 인사 기간 한정 이벤트 1.1 ~ 1.31"><button type="button">닫기</button>';
+  d.querySelector('button').onclick=()=>{try{localStorage.setItem('ny27pop','1')}catch(e){}d.remove()};
+  document.body.appendChild(d)}}
+window.nyView=nyView;
+// an app left open across 9 o'clock still gets them
+addEventListener('resize',nyView);document.addEventListener('visibilitychange',()=>{if(!document.hidden)nyView()});setInterval(()=>{if(state==='title')nyView()},20000);
 let lim=false;
 const stars=t=>['shrine','chiri'].includes(t)?5:FOUR.includes(t)?4:3;
 const deco={own:{},use:{}};
