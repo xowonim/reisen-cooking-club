@@ -280,7 +280,7 @@ okono:'chili cheese fishcake onion leek salt ramenmen oil mush ricecake nori spi
 hamburg:'cheese mush garlic tomato butter ketchup potato mayo rice spinach carrot',
 pasta:'shrimp salmon mush meat ham cheese pepper butter spinach egg chili cream milk gochujang fishcake',
 carbo:'bread shrimp salmon onion mush meat salt butter spinach oil basil cream leek chili tomato gochujang bonito nori',
-gimbap:'furikake cheese meat fishcake cabbage mayo salt salmon gochujang wasabi tofu mush chili',
+gimbap:'butter furikake cheese meat fishcake cabbage mayo salt salmon gochujang wasabi tofu mush chili',
 pancake:'whisk muscat berry blueberry cream cheese salt tea ham',
 tteok:'chunjang sauce meat cheese egg onion cabbage garlic ham carrot ramenmen mush mayo sesameoil nori spinach potato rice curry milk cream'}).map(([d,v])=>[d,v.split(' ')]));
 const TOOLS=['knife','pan','oven','whisk','pot','kettle','tongs','spatula','mat'];
@@ -728,6 +728,8 @@ function treat0(){
   if(fruits.length>1)return{art:topped('pancake',fruits),name:'후르츠 팬케이크'};
   if(fruits.length||extras.includes('cream')){const f=fruits[0]||'cream';return{art:topped('pancake',[f]),name:NAME[f]+' 팬케이크'}}}
  if(menu.d==='gimbap'&&extras.includes('salmon'))return{art:salmonRoll(),name:'연어 김밥'};
+ // not in the recipe book: butter soaked into the rice
+ if(menu.d==='gimbap'&&extras.includes('butter'))return{art:butterRoll(),name:'버터 김밥'};
  if(menu.d==='roll'&&fruits.includes(k))return{art:img['roll_'+k],name:NAME[k]+' 롤케이크'};
  const d=menu.d;
  // names the way they would read on a menu
@@ -840,6 +842,14 @@ function topped(dish,kinds){
  else if(kinds[0]==='blueberry')for(const [i,j] of [[17,8],[23,6],[29,8],[20,11],[26,11],[14,10],[32,10],[23,13],[35,22],[11,23]])blue(i,j);
  else if(kinds[0]==='muscat')for(const [i,j] of [[15,8],[21,6],[28,8],[19,12],[25,12]])muscat(i,j);
  else{cream(21,5);cream(15,9);cream(27,9)}
+ return c}
+function butterRoll(){const c=document.createElement('canvas');c.width=48;c.height=32;const x=c.getContext('2d');x.drawImage(img.gimbap,0,0);
+ const d=x.getImageData(0,0,48,32).data,at=(i,j)=>{const q=(j*48+i)*4;return[d[q],d[q+1],d[q+2],d[q+3]]},px=(col,i,j,w=1,h=1)=>{x.fillStyle=col;x.fillRect(i,j,w,h)};
+ const dark=(i,j)=>{const [r,g,b,o]=at(i,j);return o&&g>r&&g<110};
+ const inRoll=(i,j)=>[[-1,0],[1,0],[0,-1],[0,1]].some(([a,e])=>[1,2,3].some(t=>{const u=i+a*t,v=j+e*t;return u>=0&&u<48&&v>=0&&v<32&&dark(u,v)}));
+ for(let j=4;j<27;j++)for(let i=8;i<40;i++){const [r,g,b,o]=at(i,j);if(o&&r>245&&g>245&&b>240&&inRoll(i,j))px('#ffef9e',i,j)}
+ for(const [i,j] of [[15,10],[25,10],[10,18],[20,20],[30,18]]){px('#fffbe0',i,j,2,1);px('#fffbe0',i,j+1)}
+ for(let j=23;j<31;j++)for(let i=4;i<44;i++){const [r,g,b,o]=at(i,j);if(o&&((r>245&&g>245&&b>245)||(r===225&&g===232))&&((i-24)/17)**2+((j-25.5)/3.2)**2<=1&&!inRoll(i,j))px('#ffd95a',i,j)}
  return c}
 function salmonRoll(){
  const c=document.createElement('canvas');c.width=48;c.height=32;const x=c.getContext('2d');x.drawImage(img.gimbap,0,0);
