@@ -2,6 +2,8 @@ import base64,subprocess
 import json,io
 from PIL import Image
 A=json.load(open('a.json'))
+# January's limited guests
+A.update({'g_'+k:'data:image/png;base64,'+base64.b64encode(open(f'guest_{k}.png','rb').read()).decode() for k in('hirashi','chiri','izumi')})
 ims={k:Image.open(io.BytesIO(base64.b64decode(v.split(',')[1]))).convert('RGBA') for k,v in A.items()}
 W=640;x=y=row=0;box={}
 for k,m in sorted(ims.items(),key=lambda kv:-kv[1].height):

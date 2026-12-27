@@ -165,6 +165,9 @@ body.run #act{padding-block:30px;font-size:26px}
 #gres .cards.one{grid-template-columns:120px;justify-content:center;margin-top:10px}
 #gres .gc{border:3px solid var(--ink);border-radius:8px;padding:3px 2px;font-size:11px;line-height:13px;word-break:keep-all}
 #gres .gc.s4{background:#fff3cf;border-color:#d8a02c}
+#gres .gc.s5{background:#ffe4ee;border-color:#d8709c}
+#gres .gc.s5 i{color:#d8709c;letter-spacing:-1px}
+#info .odds h4 .s5{color:#d8709c}
 #gres .gc img{display:block;width:100%;height:36px;object-fit:contain;image-rendering:pixelated}
 #gres .one img{height:90px}
 #gres .gc i{display:block;font-style:normal;font-size:12px;color:#8a7a74}
@@ -1197,7 +1200,13 @@ const reisen=n=>BADS.includes(n);
 const VISITORS={
  sanae:{hi:'우와~ 여기가<br>맛있는 거 판다는 곳인가요?',react:(n,e)=>n.endsWith(' 부침')?['happy','아츠시가 만든 거구나..!<br>맛있게 먹을게요!',100]:reisen(n,e)?['sad','앗.. 으앗..! ㅜㅜ',0]:sweet(n,e)?['happy','정말 맛있어요,<br>최고예요..!',100]:['ok','감사히 잘 먹을게요..!',30]},
  subaru:{hi:'뒤지고 싶냐? 안 치워?!',react:(n,e)=>n==='시류 표 쿠키'?['happy','⋯⋯.',100]:n==='모둠 스시'||n.includes('참치')||e&&e.tuna?['ok','어, 참치다..',30]:['angry','너네 반은 깜지 100장이야!!',-50]},
+ hirashi:{hi:'......',react:(n,e)=>reisen(n,e)?['sad','하......',0]:/김밥|후토마키/.test(n)?['happy','오.',500]:['ok','뭐야.',100]},
+ chiri:{hi:'학교에서 장사를<br>해도 되는 건가요~',react:(n,e)=>reisen(n,e)?['ok','에~ 사나기<br>줘야겠다.',0]:['ok','반 애들이랑<br>나눠 먹을게요.',30]},
+ izumi:{hi:'와, 맛있겠다!',react:(n,e)=>reisen(n,e)?['sad','음..',0]:hasRice(n,e)?['happy','오오, 맛있다!',50]:['happy','오, 맛있다!',30]},
  hiro:{hi:'나도 하나<br>먹어 보고 싶은데~',react:(n,e)=>reisen(n,e)?['happy','집에 가져가서 먹을게~',100]:sweet(n,e)?['sad','이런 걸 만드는 거였구나..',0]:['ok','고마워~',30]}};
+// January's limited guests
+const LIMITED=['hirashi','chiri','izumi'],limOn=()=>!!(window.evOn&&window.evOn());
+const hasRice=(n,e)=>{const m=MENUS.find(m=>m.d===(e&&e.d||baseOf(n)));return !!(m&&m.need.rice)||/밥|초밥|덮밥|스시|후토마키/.test(n)};
 // which base recipe a dish name belongs to
 function baseOf(n){const m=MENUS.find(m=>m.n===n);if(m)return m.d;
  const i=specialDishes().findIndex(v=>v[1]===n);if(i>=0)return SPECIAL[i][0];
@@ -1208,9 +1217,10 @@ const face=o=>o.g?'g_'+o.g:'stu'+o.s;
 function coins(){$('coin').innerHTML='<img src="'+A.coin+'" alt="돈"><span>'+shop.money+'</span>'}
 let guest=null;
 function nextOrder(){
+ if(shop.order&&LIMITED.includes(shop.order.g)&&!limOn())shop.order=null;
  if(shop.order&&shop.order.n&&(offSeason(shop.order.n)||shop.order.n==='케첩 토마토 파스타'||shop.order.n==='설탕 햄버그'))shop.order=null;
  if(!shop.order){const s=Math.floor(Math.random()*6);
-  if(Math.random()<.2)shop.order={g:rnd(Object.keys(VISITORS))};
+  if(Math.random()<.2)shop.order={g:rnd(Object.keys(VISITORS).filter(k=>limOn()||!LIMITED.includes(k)))};
   else if(Math.random()<.35){const v=variants(),n=rnd(Object.keys(v));shop.order={n,s,src:v[n],v:1}}
   else shop.order={n:pickMenu().n,s};keepShop()}
  guest={x:250,mode:'come',t:0,dish:null,face:face(shop.order)}}
