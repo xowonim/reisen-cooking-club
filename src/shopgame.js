@@ -34,7 +34,7 @@ bg=()=>{
  loop(0,150,.3,x=>D.decor(x));
  loop(0,56,.6,x=>B.cab(x));
  loop(0,20,1,(x,i)=>{g.save();g.translate(Math.round(x)-i*20,0);F.floor(i*20);g.restore()});
- R(O,0,GROUND,240,2)};
+ R(F.line||O,0,GROUND,240,2)};
 const tableNow=()=>{const t=using('table');t==='reisen'?THEMES.reisen.table():THEMES[t].table()};
 const taste0=tasteDraw;
 tasteDraw=put=>taste0((k,x,y,s)=>k==='table'&&using('table')!=='reisen'?tableNow():put(k,x,y,s));

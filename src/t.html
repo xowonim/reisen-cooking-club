@@ -993,8 +993,8 @@ const solo=()=>{if(menu.d!=='sushi'||!left().length)return;const h=Object.keys(S
 function finish(){
  const had=CHARS.filter(open_);
  state='end';const miss4=left();const sig=who.sig&&who.sig[menu.d];good=!(menu.d==='om'&&eaten.some(k=>['berry','blueberry','muscat'].includes(k)))&&(!!sig||pesto()||eomuk()||hamToast()||bap()||solo()!==undefined&&cookies>0&&!poisoned&&weird<=cookies||!trip()&&!poisoned&&!miss4.length&&cookies>0&&weird<=cookies);view();$('act').textContent='다시 요리하기';
- // wasabi in a tomato pasta is never a success
- let sour=null;if(good&&!sig&&menu.d==='pasta'){const r=treat();if(r.name==='와사비 토마토 파스타'){good=false;sour={dish:menu.d,art:r.art,name:r.name}}}
+ // wasabi in a tomato pasta, or ketchup over ochazuke, is never a success
+ let sour=null;if(good&&!sig&&(menu.d==='pasta'||menu.d==='ocha')){const r=treat();if(r.name==='와사비 토마토 파스타'||/케첩.*오차즈케/.test(r.name)){good=false;sour={dish:menu.d,art:r.art,name:r.name}}}
  if(good){const x=sig?sig():pesto()?{art:img.pesto,name:'바질 페스토 파스타'}:eomuk()?{art:img.eomuk,name:'어묵볶이'}:hamToast()?{art:img.hamtoast,name:'햄치즈토스트'}:treat();art=x.art;$('msg').innerHTML='<b>'+x.name+'</b>'}
  else{fail=sour||ruin(miss4);
   if(menu.d==='sandwich'&&heated())fail={dish:fail.dish,art:toasted((typeof fail.art==='string'?img[fail.art]:fail.art)||img[fail.dish]),name:toastName(fail.name)};
@@ -1188,7 +1188,7 @@ function variants(){const v={'쇼유 라멘':A.ramen_shoyu,'미소 라멘':A.ram
  for(const [a,n] of Object.values(SUSHI))v[n]=A[a];
  for(const [n,e] of Object.entries(shop.stock))if(!e.bad&&!reisen(n)&&!n.endsWith(' 부침')&&!MENUS.some(m=>m.n===n))v[n]=e.src;
  for(const [a,n] of specialDishes())v[n]=typeof a==='string'?A[a]:a.src||a.toDataURL();
- Object.assign(v,shop.seen);delete v['케첩 토마토 파스타'];delete v['설탕 햄버그'];delete v['와사비 토마토 파스타'];for(const n in v)if(offSeason(n))delete v[n];return v}
+ Object.assign(v,shop.seen);delete v['케첩 토마토 파스타'];delete v['설탕 햄버그'];delete v['와사비 토마토 파스타'];for(const n in v)if(offSeason(n)||/케첩.*오차즈케/.test(n))delete v[n];return v}
 // holiday dishes are only asked for on their own day
 const offSeason=(n,d=new Date())=>n==='크리스마스 롤케이크'?!(d.getMonth()===11&&(d.getDate()===24||d.getDate()===25)):n==='떡국'&&!newYear(d);
 // three visitors drop in now and then (one visit in five); they take whatever they are handed
