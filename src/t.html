@@ -17,6 +17,7 @@ h1{font-family:'PixelFull13',sans-serif;position:relative;margin:0;font-size:min
 .slot{text-align:center;border:2px dashed #d9b8b0;border-radius:6px;padding:1px 0;font-size:15px;line-height:13px;letter-spacing:-1px;white-space:nowrap;display:flex;flex-direction:column;align-items:center}
 .slot img{width:auto;height:22px;image-rendering:pixelated;opacity:.35;filter:grayscale(1)}
 .slot.on{border:2px solid var(--ink);background:var(--mint)}.slot.on img{opacity:1;filter:none}
+body.run{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 canvas{box-sizing:border-box;width:100%;display:block;image-rendering:pixelated;border:3px solid var(--ink);border-radius:8px;touch-action:none}
 button{font-family:var(--font);font-weight:400;color:var(--ink);background:var(--pink);border:3px solid var(--ink);border-radius:8px;box-shadow:0 4px 0 var(--ink);cursor:pointer;touch-action:manipulation}
 button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
@@ -349,7 +350,7 @@ function hud(){
  $('slots').innerHTML=Object.entries(menu.need).map(([k,n])=>'<div class="slot'+((got[k]||0)>=n?' on':'')+'"><img src="'+A[k]+'" alt=""><div>'+NAME[k]+'</div><div>'+((got[k]||0)>n?'<b class="over">'+got[k]+'/'+n+'</b>':Math.min(got[k]||0,n)+'/'+n)+'</div></div>').join('')}
 function reset(){offered=0;deck=[];flip=null;talkFor=0;nextTaunt=3;nextGlint=2;nextAiri=4;LIMIT=who.max||who.life||5;got={};eaten=[];extras=[];art=null;poisoned=false;cookies=who.start||LIMIT;weird=0;nextCookie=6;junkWait=0;items=[];pops=[];t=0;y=0;vy=0;jumps=0;spawn=.3;goalX=null;hud()}
 const TITLE=document.querySelector('h1').textContent;
-function view(){setTimeout(()=>window.nyView&&nyView(),0);document.body.classList.toggle('home',state==='title');document.body.classList.toggle('run',state==='run');const lobby=state==='title'||state==='intro';document.body.classList.toggle('lobby',lobby);document.body.classList.toggle('rest',['title','intro','taste','store','deco'].includes(state));document.querySelector('h1').style.top=lobby?'var(--drop,80px)':'';document.querySelector('h1').style.visibility=state==='title'?'':'hidden';document.querySelector('.card').style.visibility=lobby||state==='taste'?'hidden':'';$('intro').hidden=state!=='intro';$('snd').hidden=$('menus').hidden=state!=='title';$('home').hidden=state!=='intro'&&state!=='end'&&state!=='taste';
+function view(){document.body.classList.toggle('run',state==='run');setTimeout(()=>window.nyView&&nyView(),0);document.body.classList.toggle('home',state==='title');document.body.classList.toggle('run',state==='run');const lobby=state==='title'||state==='intro';document.body.classList.toggle('lobby',lobby);document.body.classList.toggle('rest',['title','intro','taste','store','deco'].includes(state));document.querySelector('h1').style.top=lobby?'var(--drop,80px)':'';document.querySelector('h1').style.visibility=state==='title'?'':'hidden';document.querySelector('.card').style.visibility=lobby||state==='taste'?'hidden':'';$('intro').hidden=state!=='intro';$('snd').hidden=$('menus').hidden=state!=='title';$('home').hidden=state!=='intro'&&state!=='end'&&state!=='taste';
  const taste=state==='taste';$('act').hidden=taste;$('tbtn').hidden=state!=='title';$('coin').hidden=state!=='title'&&!taste;$('shelf').hidden=!taste;if(!taste)$('order').hidden=true;if(!$('coin').hidden)coins();
  if(taste){const h=document.querySelector('h1');h.style.top='80px';h.style.visibility='';}document.querySelector('h1').textContent=taste?'시식 코너':TITLE;$('msg').hidden=state!=='end';music()}
 // main screen music; 'playback' lets it sound with the iPhone silent switch on, so only the in-game button mutes
@@ -392,7 +393,8 @@ function intro(){
  $('act').textContent='달리기 시작';view();beep(659);beep(880,.15,.1)}
 function start(){audio();state='run';$('act').textContent='JUMP!';view()}
 function next(){state==='intro'?start():intro()}
-function jump(){if(state!=='run'||jumps>=(who.jumps||2))return;vy=219;jumps++;beep(jumps>1?660:440)}
+let queued=0; // a tap just before landing is kept and used on touchdown
+function jump(){if(state!=='run')return;if(jumps>=(who.jumps||2)){queued=performance.now();return}queued=0;vy=219;jumps++;beep(jumps>1?660:440)}
 // failed dishes: the wrong thing is cooked INTO the food, never placed on top whole
 const POWDER={furikake:'#2c4c38',sugar:'#ffffff',salt:'#ffffff',pepper:'#4a3428',flour:'#fffdf4',crumbs:'#e2b274',chili:'#d8262c',curry:'#d99a12'};
 const LIQUID={miso:'#b8843c',barley:'#c8801c',coffee:'#6a3c1c',oolong:'#c86c28',doenjang:'#a86c20',blacktea:'#a83418',soy:'#3a1f16',chunjang:'#2e180c',ketchup:'#e0303c',mayo:'#fff1bc',sauce:'#5a2a18',syrup:'#c4701c',oil:'#e8d23c',milk:'#ffffff',cream:'#fff8ee',broth:'#d69a4a',sesameoil:'#9a5a14',gochujang:'#b01c24',tea:'#8cb43c',butter:'#ffe16a'};
@@ -1004,8 +1006,8 @@ const solo=()=>{if(menu.d!=='sushi'||!left().length)return;const h=Object.keys(S
 function finish(){
  const had=CHARS.filter(open_);
  state='end';const miss4=left();const sig=who.sig&&who.sig[menu.d];good=!(menu.d==='om'&&eaten.some(k=>['berry','blueberry','muscat'].includes(k)))&&(!!sig||pesto()||eomuk()||hamToast()||bap()||solo()!==undefined&&cookies>0&&!poisoned&&weird<=cookies||!trip()&&!poisoned&&!miss4.length&&cookies>0&&weird<=cookies);view();$('act').textContent='다시 요리하기';
- // wasabi in a tomato pasta, or ketchup over ochazuke, is never a success
- let sour=null;if(good&&!sig&&(menu.d==='pasta'||menu.d==='ocha')){const r=treat();if(r.name==='와사비 토마토 파스타'||/케첩.*오차즈케/.test(r.name)){good=false;sour={dish:menu.d,art:r.art,name:r.name}}}
+ // wasabi in a tomato pasta, or ketchup / blueberries over ochazuke, is never a success
+ let sour=null;if(good&&!sig&&(menu.d==='pasta'||menu.d==='ocha')){const r=treat();if(r.name==='와사비 토마토 파스타'||/(케첩|블루베리).*오차즈케/.test(r.name)){good=false;sour={dish:menu.d,art:r.art,name:r.name}}}
  if(good){const x=sig?sig():pesto()?{art:img.pesto,name:'바질 페스토 파스타'}:eomuk()?{art:img.eomuk,name:'어묵볶이'}:hamToast()?{art:img.hamtoast,name:'햄치즈토스트'}:treat();art=x.art;$('msg').innerHTML='<b>'+x.name+'</b>'}
  else{fail=sour||ruin(miss4);
   if(menu.d==='sandwich'&&heated())fail={dish:fail.dish,art:toasted((typeof fail.art==='string'?img[fail.art]:fail.art)||img[fail.dish]),name:toastName(fail.name)};
@@ -1055,7 +1057,7 @@ function update(dt){
  clock+=dt;
  if(state!=='run'){if(!flip)$('talk').hidden=true;return}
  const V=SPEED*(who.speed||1);t+=dt;scroll+=V*dt;abilities(dt);
- vy-=600*dt;y+=vy*dt;if(y<=0){y=0;vy=0;jumps=0}
+ vy-=600*dt;y+=vy*dt;if(y<=0){y=0;vy=0;jumps=0;if(queued){if(performance.now()-queued<170)jump();queued=0}}
  spawn-=dt;
  if(spawn<=0&&t<RUN){
   spawn=EVERY;
@@ -1124,9 +1126,9 @@ function draw(){
   for(let i=0;i<6;i++){const x=130+i*15,yy=90-((clock*20+i*13)%50);good?heart(x,yy,'#ff4f7b'):R('#8056a0',x,yy,4,4)}}}
 function frame(ts){const dt=Math.min(.033,(ts-(last||ts))/1000);last=ts;update(dt);pops=pops.filter(p=>(p.a-=dt)>0);draw();requestAnimationFrame(frame)}
 function press(e){e.preventDefault();if(['taste','store','deco'].includes(state))return;state==='run'?jump():next()}
-$('act').addEventListener('pointerdown',e=>{if(state==='run')press(e)});
+// while running, a tap anywhere jumps (the other buttons keep their own job)
+document.addEventListener('pointerdown',e=>{if(state!=='run')return;const b=e.target.closest('button,input,textarea');if(b&&b.id!=='act')return;e.preventDefault();jump()});
 $('act').addEventListener('click',e=>{if(state!=='run')next();else if(e.detail===0)jump()});
-$('c').addEventListener('pointerdown',e=>{e.preventDefault();jump()});
 addEventListener('keydown',e=>{const open=[$('info'),$('dex'),$('cast')].find(p=>!p.hidden);if(open){if(e.code==='Escape')open.hidden=true;return}if((e.code==='Space'||e.code==='ArrowUp')&&e.target.id!=='snd'){e.preventDefault();if(!e.repeat)press(e)}});
 // recipe book: every dish drawn by the same code the end screen uses; the hidden one stays dark until she makes it
 let found=false;try{found=localStorage.getItem('mochi2')==='1'}catch(e){}
