@@ -81,11 +81,14 @@ button:focus-visible{outline:3px solid #4a7dff;outline-offset:2px}
 body.run #act{padding-block:30px;font-size:26px}
 #dex header,#cast header{font-family:'PixelFull13',sans-serif;display:flex;justify-content:space-between;align-items:center;font-size:22px}
 #dex header button,#cast header button{font-size:16px;padding:5px 12px;background:var(--card);box-shadow:none}
-#dex .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0 10px}
-#dex .tabs button{font-size:14px;line-height:18px;padding:7px 2px;background:var(--card);box-shadow:none;word-break:keep-all}
-#dex .tabs button small{display:block;font-size:12px;opacity:.7}
+#dex .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:12px 0 10px}
+#dex .tabs button{font-size:14px;line-height:18px;padding:6px 2px;white-space:nowrap;background:var(--card);box-shadow:none;word-break:keep-all}
+#dex .tabs button small{font-size:12px;opacity:.7;margin-left:5px}
 #dex .tabs button[aria-selected=true]{background:var(--ink);color:var(--card)}
 #dex ul[hidden]{display:none}
+#dex ul.stuff{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+#dex .stuff li{font-size:12px;line-height:14px;padding:6px 1px}
+#dex .stuff li img{width:36px;height:36px;object-fit:contain;margin:0 auto 4px}
 #dex h2,#cast h2{font-weight:400;font-size:18px;margin:14px 0 6px}
 #dex ul,#cast ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0;padding:0;list-style:none}
 #dex li,#cast li{background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:4px 2px 6px;text-align:center;font-size:14px;line-height:16px;word-break:keep-all}
@@ -228,7 +231,7 @@ body.run #act{padding-block:30px;font-size:26px}
 <div id="loading"><style>#loading{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#ffe4eb;transition:opacity .25s}#loading.done{opacity:0;pointer-events:none}#loading svg{width:86px;height:14px;fill:#4a2e26}#loading p{margin:0;width:220px;height:22px;padding:3px;box-sizing:border-box;background:#fffaf6;border:3px solid #4a2e26;border-radius:8px}#loading i{display:block;height:100%;background:#ff7f9f;border-radius:3px;transform-origin:left;transform:scaleX(.05);animation:ld 5s cubic-bezier(.1,.7,.3,1) forwards}#loading.done i{animation:none;transform:scaleX(1)}@keyframes ld{to{transform:scaleX(.92)}}</style>
 </head>
 <body>
-<script>window.VER='c18eaaf3f9a8'</script><svg viewBox="0 0 43 7" shape-rendering="crispEdges" role="img" aria-label="LOADING"><path d="M0 0h1v1h-1zM0 1h1v1h-1zM0 2h1v1h-1zM0 3h1v1h-1zM0 4h1v1h-1zM0 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM6 3h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM12 1h1v1h-1zM16 1h1v1h-1zM12 2h1v1h-1zM16 2h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM12 4h1v1h-1zM16 4h1v1h-1zM12 5h1v1h-1zM16 5h1v1h-1zM12 6h1v1h-1zM16 6h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM18 1h1v1h-1zM22 1h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM18 3h1v1h-1zM22 3h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM18 5h1v1h-1zM22 5h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM25 1h1v1h-1zM25 2h1v1h-1zM25 3h1v1h-1zM25 4h1v1h-1zM25 5h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM28 0h1v1h-1zM32 0h1v1h-1zM28 1h1v1h-1zM29 1h1v1h-1zM32 1h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM32 2h1v1h-1zM28 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM28 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM28 5h1v1h-1zM31 5h1v1h-1zM32 5h1v1h-1zM28 6h1v1h-1zM32 6h1v1h-1zM35 0h1v1h-1zM36 0h1v1h-1zM37 0h1v1h-1zM38 0h1v1h-1zM34 1h1v1h-1zM34 2h1v1h-1zM34 3h1v1h-1zM36 3h1v1h-1zM37 3h1v1h-1zM38 3h1v1h-1zM34 4h1v1h-1zM38 4h1v1h-1zM34 5h1v1h-1zM38 5h1v1h-1zM35 6h1v1h-1zM36 6h1v1h-1zM37 6h1v1h-1zM40 6h1v1h-1zM42 6h1v1h-1z"/></svg><p><i></i></p></div>
+<script>window.VER='b8c2b5bad4d9'</script><svg viewBox="0 0 43 7" shape-rendering="crispEdges" role="img" aria-label="LOADING"><path d="M0 0h1v1h-1zM0 1h1v1h-1zM0 2h1v1h-1zM0 3h1v1h-1zM0 4h1v1h-1zM0 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM6 3h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM12 1h1v1h-1zM16 1h1v1h-1zM12 2h1v1h-1zM16 2h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM12 4h1v1h-1zM16 4h1v1h-1zM12 5h1v1h-1zM16 5h1v1h-1zM12 6h1v1h-1zM16 6h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM18 1h1v1h-1zM22 1h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM18 3h1v1h-1zM22 3h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM18 5h1v1h-1zM22 5h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM25 1h1v1h-1zM25 2h1v1h-1zM25 3h1v1h-1zM25 4h1v1h-1zM25 5h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM28 0h1v1h-1zM32 0h1v1h-1zM28 1h1v1h-1zM29 1h1v1h-1zM32 1h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM32 2h1v1h-1zM28 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM28 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM28 5h1v1h-1zM31 5h1v1h-1zM32 5h1v1h-1zM28 6h1v1h-1zM32 6h1v1h-1zM35 0h1v1h-1zM36 0h1v1h-1zM37 0h1v1h-1zM38 0h1v1h-1zM34 1h1v1h-1zM34 2h1v1h-1zM34 3h1v1h-1zM36 3h1v1h-1zM37 3h1v1h-1zM38 3h1v1h-1zM34 4h1v1h-1zM38 4h1v1h-1zM34 5h1v1h-1zM38 5h1v1h-1zM35 6h1v1h-1zM36 6h1v1h-1zM37 6h1v1h-1zM40 6h1v1h-1zM42 6h1v1h-1z"/></svg><p><i></i></p></div>
 <main>
 <h1>레이센의 두근두근 요리부 생활 ♡</h1>
 <div class="card">
@@ -1058,7 +1061,7 @@ function abilities(dt){
  else $('talk').style.bottom=((200-GROUND+48+y)/2)+'%';
  if(who.id==='art'){
   if(t>=nextTaunt){nextTaunt=t+8;lastTaunt=rnd(TAUNTS.filter(x=>x!==lastTaunt));talk(lastTaunt,3)}
-  if(t>=nextGlint){const odd=i=>i.k!=='cookie'&&i.k!=='airi'&&!(i.k in menu.need)&&!fits(i.k)&&!spare(i.k),c=items.filter(i=>i.x>90&&i.x<230&&odd(i)).sort((a,b)=>a.x-b.x).slice(0,2);
+  if(t>=nextGlint){const odd=i=>i.k!=='cookie'&&i.k!=='airi'&&!(i.k in menu.need),c=items.filter(i=>i.x>90&&i.x<230&&odd(i)).sort((a,b)=>a.x-b.x).slice(0,2);
    if(c.length){items=items.filter(i=>!c.includes(i));c.forEach(i=>pops.push({x:i.x,y:i.y,k:i.k,poof:true,a:.4}));poof();nextGlint=t+6}}}
  if(who.id==='yuta'&&t>=nextAiri&&t<RUN&&!items.some(i=>i.x>215)){nextAiri=t+9;items.push({k:'airi',x:250,y:rnd(LV)})}}
 // dot-art heart for the bubble (a text heart turns into an emoji on phones)
@@ -1154,6 +1157,12 @@ function specialDishes(){
  const extra=(d,...k)=>{menu=MENUS.find(m=>m.d===d);extras=k;const r=treat();return[r.art||d,r.name]};
  const special=[extra('okono','ricecake'),extra('tteok','ramenmen'),extra('pasta','cream'),extra('pancake','whisk'),extra('gingerbread','cutter'),extra('pancake','berry'),extra('pancake','blueberry'),extra('pancake','berry','blueberry','muscat'),extra('cake','blueberry'),extra('cake','muscat'),extra('gimbap','salmon'),extra('ramen','soy'),extra('ramen','miso'),extra('ramen','salt'),[mochi(),'모찌치즈 오코노미야끼'],extra('ocha','barley'),extra('ocha','oolong'),extra('roll','holly'),extra('ozoni','egg','nori'),extra('tteok','sauce'),extra('sandwich','cream','berry'),extra('sandwich','cream','blueberry'),['hamtoast','햄치즈토스트'],extra('tendon','salmon'),extra('tendon','meat'),extra('tteok','chunjang'),extra('steak','salmon'),extra('sandwich','curry')];
  [menu,extras]=keep;return special}
+// every ingredient that turns up on the run, grains first and the kitchen tools last
+const STUFF=('rice bread flour noodle ramenmen ricecake crumbs nori egg meat ham salmon tuna shrimp fishcake bonito '
+ +'onion carrot potato leek garlic cabbage lettuce tomato spinach perilla basil rosemary ginger mush toad tofu danmuji '
+ +'milk butter cream cheese berry blueberry muscat holly sugar syrup ice salt pepper soy miso doenjang gochujang chunjang '
+ +'chili curry wasabi ketchup mayo sauce oil sesameoil broth furikake tea barley oolong blacktea coffee '
+ +'pan pot oven whisk spatula tongs mat kettle cutter').split(' ');
 function openDex(){
  const keep=[menu,extras],url=a=>typeof a==='string'?A[a]:a.src||a.toDataURL();
  const extra=(d,...k)=>{menu=MENUS.find(m=>m.d===d);extras=k;const r=treat();return[r.art||d,r.name]};
@@ -1165,9 +1174,10 @@ function openDex(){
  let at=0;const cards=(count)=>rows.slice(at,at+=count).map((r,i)=>'<li'+(known(r.n)?'':' class="locked"')+'><button type="button" data-i="'+(at-count+i)+'"><img src="'+r.src+'" alt="">'+(known(r.n)?r.n:'???')+'</button></li>').join('');
  // one page per kind, switched by the tabs; each tab shows how many of its dishes have been made
  const pages=[['요리',MENUS.length],['특별 요리',special.length],['레이센표 요리',bad.length]];let from=0;
- const tabs=pages.map(([t,n],i)=>{const done=rows.slice(from,from+=n).filter(r=>known(r.n)).length;return '<button type="button" role="tab" data-tab="'+i+'">'+t+'<small>'+done+'/'+n+'</small></button>'}).join('');
+ const tabs=pages.map(([t,n],i)=>{const done=rows.slice(from,from+=n).filter(r=>known(r.n)).length;return '<button type="button" role="tab" data-tab="'+i+'">'+t+'<small>('+done+'/'+n+')</small></button>'}).join('')+'<button type="button" role="tab" data-tab="3">재료 리스트</button>';
  $('dex').innerHTML='<div><header>요리 도감<button type="button" id="close">닫기</button></header><div class="tabs" role="tablist">'+tabs+'</div>'
-  +pages.map(([,n],i)=>'<ul data-page="'+i+'">'+cards(n)+'</ul>').join('')+'</div>';
+  +pages.map(([,n],i)=>'<ul data-page="'+i+'">'+cards(n)+'</ul>').join('')
+  +'<ul class="stuff" data-page="3">'+STUFF.map(k=>'<li><img src="'+A[k]+'" alt="">'+NAME[k]+'</li>').join('')+'</ul></div>';
  const page=i=>{dexTab=i;$('dex').querySelectorAll('[data-page]').forEach(u=>u.hidden=+u.dataset.page!==i);$('dex').querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',+b.dataset.tab===i));$('dex').scrollTop=0};
  $('dex').querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>page(+b.dataset.tab));
  [menu,extras]=keep;$('dex').hidden=false;page(dexTab);$('close').onclick=()=>{$('dex').hidden=true};

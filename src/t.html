@@ -65,11 +65,14 @@ button:focus-visible{outline:3px solid #4a7dff;outline-offset:2px}
 body.run #act{padding-block:30px;font-size:26px}
 #dex header,#cast header{font-family:'PixelFull13',sans-serif;display:flex;justify-content:space-between;align-items:center;font-size:22px}
 #dex header button,#cast header button{font-size:16px;padding:5px 12px;background:var(--card);box-shadow:none}
-#dex .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0 10px}
-#dex .tabs button{font-size:14px;line-height:18px;padding:7px 2px;background:var(--card);box-shadow:none;word-break:keep-all}
-#dex .tabs button small{display:block;font-size:12px;opacity:.7}
+#dex .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:12px 0 10px}
+#dex .tabs button{font-size:14px;line-height:18px;padding:6px 2px;white-space:nowrap;background:var(--card);box-shadow:none;word-break:keep-all}
+#dex .tabs button small{font-size:12px;opacity:.7;margin-left:5px}
 #dex .tabs button[aria-selected=true]{background:var(--ink);color:var(--card)}
 #dex ul[hidden]{display:none}
+#dex ul.stuff{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+#dex .stuff li{font-size:12px;line-height:14px;padding:6px 1px}
+#dex .stuff li img{width:36px;height:36px;object-fit:contain;margin:0 auto 4px}
 #dex h2,#cast h2{font-weight:400;font-size:18px;margin:14px 0 6px}
 #dex ul,#cast ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0;padding:0;list-style:none}
 #dex li,#cast li{background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:4px 2px 6px;text-align:center;font-size:14px;line-height:16px;word-break:keep-all}
@@ -1039,7 +1042,7 @@ function abilities(dt){
  else $('talk').style.bottom=((200-GROUND+48+y)/2)+'%';
  if(who.id==='art'){
   if(t>=nextTaunt){nextTaunt=t+8;lastTaunt=rnd(TAUNTS.filter(x=>x!==lastTaunt));talk(lastTaunt,3)}
-  if(t>=nextGlint){const odd=i=>i.k!=='cookie'&&i.k!=='airi'&&!(i.k in menu.need)&&!fits(i.k)&&!spare(i.k),c=items.filter(i=>i.x>90&&i.x<230&&odd(i)).sort((a,b)=>a.x-b.x).slice(0,2);
+  if(t>=nextGlint){const odd=i=>i.k!=='cookie'&&i.k!=='airi'&&!(i.k in menu.need),c=items.filter(i=>i.x>90&&i.x<230&&odd(i)).sort((a,b)=>a.x-b.x).slice(0,2);
    if(c.length){items=items.filter(i=>!c.includes(i));c.forEach(i=>pops.push({x:i.x,y:i.y,k:i.k,poof:true,a:.4}));poof();nextGlint=t+6}}}
  if(who.id==='yuta'&&t>=nextAiri&&t<RUN&&!items.some(i=>i.x>215)){nextAiri=t+9;items.push({k:'airi',x:250,y:rnd(LV)})}}
 // dot-art heart for the bubble (a text heart turns into an emoji on phones)
@@ -1135,6 +1138,12 @@ function specialDishes(){
  const extra=(d,...k)=>{menu=MENUS.find(m=>m.d===d);extras=k;const r=treat();return[r.art||d,r.name]};
  const special=[extra('okono','ricecake'),extra('tteok','ramenmen'),extra('pasta','cream'),extra('pancake','whisk'),extra('gingerbread','cutter'),extra('pancake','berry'),extra('pancake','blueberry'),extra('pancake','berry','blueberry','muscat'),extra('cake','blueberry'),extra('cake','muscat'),extra('gimbap','salmon'),extra('ramen','soy'),extra('ramen','miso'),extra('ramen','salt'),[mochi(),'모찌치즈 오코노미야끼'],extra('ocha','barley'),extra('ocha','oolong'),extra('roll','holly'),extra('ozoni','egg','nori'),extra('tteok','sauce'),extra('sandwich','cream','berry'),extra('sandwich','cream','blueberry'),['hamtoast','햄치즈토스트'],extra('tendon','salmon'),extra('tendon','meat'),extra('tteok','chunjang'),extra('steak','salmon'),extra('sandwich','curry')];
  [menu,extras]=keep;return special}
+// every ingredient that turns up on the run, grains first and the kitchen tools last
+const STUFF=('rice bread flour noodle ramenmen ricecake crumbs nori egg meat ham salmon tuna shrimp fishcake bonito '
+ +'onion carrot potato leek garlic cabbage lettuce tomato spinach perilla basil rosemary ginger mush toad tofu danmuji '
+ +'milk butter cream cheese berry blueberry muscat holly sugar syrup ice salt pepper soy miso doenjang gochujang chunjang '
+ +'chili curry wasabi ketchup mayo sauce oil sesameoil broth furikake tea barley oolong blacktea coffee '
+ +'pan pot oven whisk spatula tongs mat kettle cutter').split(' ');
 function openDex(){
  const keep=[menu,extras],url=a=>typeof a==='string'?A[a]:a.src||a.toDataURL();
  const extra=(d,...k)=>{menu=MENUS.find(m=>m.d===d);extras=k;const r=treat();return[r.art||d,r.name]};
@@ -1146,9 +1155,10 @@ function openDex(){
  let at=0;const cards=(count)=>rows.slice(at,at+=count).map((r,i)=>'<li'+(known(r.n)?'':' class="locked"')+'><button type="button" data-i="'+(at-count+i)+'"><img src="'+r.src+'" alt="">'+(known(r.n)?r.n:'???')+'</button></li>').join('');
  // one page per kind, switched by the tabs; each tab shows how many of its dishes have been made
  const pages=[['요리',MENUS.length],['특별 요리',special.length],['레이센표 요리',bad.length]];let from=0;
- const tabs=pages.map(([t,n],i)=>{const done=rows.slice(from,from+=n).filter(r=>known(r.n)).length;return '<button type="button" role="tab" data-tab="'+i+'">'+t+'<small>'+done+'/'+n+'</small></button>'}).join('');
+ const tabs=pages.map(([t,n],i)=>{const done=rows.slice(from,from+=n).filter(r=>known(r.n)).length;return '<button type="button" role="tab" data-tab="'+i+'">'+t+'<small>('+done+'/'+n+')</small></button>'}).join('')+'<button type="button" role="tab" data-tab="3">재료 리스트</button>';
  $('dex').innerHTML='<div><header>요리 도감<button type="button" id="close">닫기</button></header><div class="tabs" role="tablist">'+tabs+'</div>'
-  +pages.map(([,n],i)=>'<ul data-page="'+i+'">'+cards(n)+'</ul>').join('')+'</div>';
+  +pages.map(([,n],i)=>'<ul data-page="'+i+'">'+cards(n)+'</ul>').join('')
+  +'<ul class="stuff" data-page="3">'+STUFF.map(k=>'<li><img src="'+A[k]+'" alt="">'+NAME[k]+'</li>').join('')+'</ul></div>';
  const page=i=>{dexTab=i;$('dex').querySelectorAll('[data-page]').forEach(u=>u.hidden=+u.dataset.page!==i);$('dex').querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',+b.dataset.tab===i));$('dex').scrollTop=0};
  $('dex').querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>page(+b.dataset.tab));
  [menu,extras]=keep;$('dex').hidden=false;page(dexTab);$('close').onclick=()=>{$('dex').hidden=true};
