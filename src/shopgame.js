@@ -6,7 +6,7 @@ const box=(x,y,w,h,c,o=O)=>{R(o,x+1,y,w-2,h);R(o,x,y+1,w,h-2);R(c,x+1,y+1,w-2,h-
 const PARTS=['wall','floor','table','decor','curtain','cab'],PNAME={wall:'벽지',floor:'바닥재',table:'테이블',decor:'벽장식',curtain:'커튼',cab:'서랍'};
 const FOUR=['siryu','atsushi','mamoru','art','yuta'],THREE=['box','school','ramen','konbini','lab','studio'],SETS=['reisen','shrine','chiri',...FOUR,...THREE];
 const PRICE=100,TEN=1000,RATE4=.15,BACK={3:10,4:20,5:30};
-const FIVE=['shrine','chiri'],LIM={5:.01,4:.33},now_=()=>new Date();
+const FIVE=['shrine','chiri'],LIM={5:.03,4:.27},now_=()=>new Date();
 const evOn=()=>{const d=now_();return d>=new Date(2027,0,1,9)&&d<new Date(2027,1,1)};window.evOn=evOn;
 // January's banners: a popup the first time the game is open during the event, and a small one over the title screen
 const nySeen=()=>{try{return !!localStorage.getItem('ny27pop')}catch(e){return false}};
