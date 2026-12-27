@@ -163,8 +163,9 @@ function pull(n){
  if(shop.money<cost){popup('<h3>돈이 모자라요</h3><p>'+cost+'원이 필요해요<br>시식 코너에서 요리를 팔면 모을 수 있어요</p><div class="row"><button type="button" id="infox">닫기</button></div>');return}
  shop.money-=cost;
  const ev=lim&&evOn();
- const draw1=(high)=>{const r=Math.random(),s=ev?(r<LIM[5]?5:r<LIM[5]+LIM[4]||high?4:3):(high||r<RATE4?4:3),list=s===5?FIVE:s===4?FOUR:THREE,t=list[Math.random()*list.length|0],p=PARTS[Math.random()*PARTS.length|0];return{t,p,s}};
- const got=Array.from({length:n},()=>draw1(false));
+ // our own rule, not written anywhere in the game: every 50th limited pull is a 5-star part (repeats allowed)
+ const draw1=(high,sure)=>{const r=Math.random(),s=ev?(sure||r<LIM[5]?5:r<LIM[5]+LIM[4]||high?4:3):(high||r<RATE4?4:3),list=s===5?FIVE:s===4?FOUR:THREE,t=list[Math.random()*list.length|0],p=PARTS[Math.random()*PARTS.length|0];return{t,p,s}};
+ const got=Array.from({length:n},()=>{if(ev)deco.n5=(deco.n5||0)+1;return draw1(false,ev&&deco.n5%50===0)});
  if(n>=10&&!got.some(r=>r.s>=4))got[n-1]=draw1(true);
  // everything is saved before it is shown, so leaving midway loses nothing
  for(const r of got){r.dup=has(r.t,r.p);if(r.dup)shop.money+=BACK[r.s];else deco.own[r.t+'.'+r.p]=1}
