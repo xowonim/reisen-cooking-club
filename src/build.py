@@ -3,7 +3,7 @@ import json,io
 from PIL import Image
 A=json.load(open('a.json'))
 # January's limited guests
-A.update({'g_'+k:'data:image/png;base64,'+base64.b64encode(open(f'guest_{k}.png','rb').read()).decode() for k in('hirashi','chiri','izumi')})
+A.update({'g_'+k:'data:image/png;base64,'+base64.b64encode(open(f'guest_{k}.png','rb').read()).decode() for k in('hirashi','chiri','izumi','hirashi_b','chiri_b','izumi_b')})
 # dishes with missing ingredients: one sprite per combination ('x_dish_mask'), plus the empty plate ('x_dish_e')
 from missart import RULES,draw,empty
 def uri(im):

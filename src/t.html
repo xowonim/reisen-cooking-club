@@ -1309,7 +1309,7 @@ function tasteDraw(put){
   if(guest.mode==='come'){guest.x-=90*dt;if(guest.x<=142){guest.x=142;guest.mode='wait';ask()}}
   else if(guest.mode!=='wait'&&guest.t>(guest.mode==='gross'?2:1.3)){$('order').hidden=true;guest.x+=(guest.mode==='angry'?140:guest.mode==='gross'?170:80)*dt}
   else if(guest.mode==='gross')guest.x=142+Math.min(16,guest.t*40)+(Math.floor(clock*24)%2?2:-2);  // recoils and shudders
-  const walking=guest.mode==='come'||guest.x>142,bob=walking?Math.floor(clock*9)%2*2:0,m=img[guest.face];
+  const walking=guest.mode==='come'||guest.x>142,bob=walking?Math.floor(clock*9)%2*2:0,m=img[guest.face+(!walking&&Math.floor(performance.now()/200)%2?'_b':'')];
   if(m.width){g.save();if(guest.x>142&&guest.mode!=='come'&&!(guest.mode==='gross'&&guest.t<=2)){g.translate(guest.x+96,0);g.scale(-1,1);g.drawImage(m,0,GROUND-92-bob,96,96)}else g.drawImage(m,Math.round(guest.x),GROUND-92-bob,96,96);g.restore()}
   if(guest.mode==='angry'){const x=Math.round(guest.x)+64,y=78+(Math.floor(clock*8)%2);for(const [a,b,w,h] of [[0,3,4,2],[3,0,2,5],[9,3,4,2],[8,0,2,5],[0,8,4,2],[3,8,2,5],[9,8,4,2],[8,8,2,5]])R('#e0303c',x+a,y+b,w,h)}
   if(guest.mode==='gross')for(let i=0;i<3;i++){const x=Math.round(guest.x)+22+i*24,y=74-((clock*14+i*9)%18);R('#8fb83c',x,y,6,6);R('#c8e070',x+1,y+1,2,2)}

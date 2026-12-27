@@ -3,7 +3,7 @@ from PIL import Image,ImageDraw
 WH=(250,250,255,255);WHd=(204,208,224,255);VEST=(78,66,126,255);VD=(58,48,100,255)
 def _sleg(d,hip,foot):
     d.line([hip,foot],fill=(44,42,54,255),width=4);x,y=foot;d.rectangle([x-2,y,x+3,y+2],fill=(112,72,58,255))
-def student(n,yuck=False):   # classmates with faces of their own: the cast's eyes and hair detail, in quiet natural colours
+def student(n,yuck=False,hy=0):   # classmates with faces of their own: the cast's eyes and hair detail, in quiet natural colours
     hair,hd,hl,eye,style,vest,mouth=[
      ((92,72,74),(68,52,56),(142,116,116),(112,84,92),'messy',True,'smile'),
      ((166,118,86),(128,88,64),(208,166,128),(140,98,60),'bob',False,'open'),
@@ -62,8 +62,8 @@ def student(n,yuck=False):   # classmates with faces of their own: the cast's ey
         for x in(15,29):d.line([(x,25),(x+1,24)],fill=(176,184,224,255))
     head=_bare(head,36,32)
     im=Image.new('RGBA',(48,48))
-    if style in('ponytail','long'):im.alpha_composite(outline(back))
-    im.alpha_composite(outline(far));im.alpha_composite(outline(body));im.alpha_composite(head,(0,0))
+    if style in('ponytail','long'):im.alpha_composite(outline(back),(0,hy))
+    im.alpha_composite(outline(far));im.alpha_composite(outline(body));im.alpha_composite(head,(0,hy))
     return im.transpose(Image.FLIP_LEFT_RIGHT)   # they walk in from the right, facing left
 
 def table():
@@ -76,4 +76,4 @@ def table():
 def coin():
     c=Image.new('RGBA',(14,14));d=ImageDraw.Draw(c);d.ellipse([1,1,12,12],fill=(255,206,60,255));d.ellipse([4,4,9,9],outline=(214,150,20,255));d.point((5,3),fill=(255,246,190,255))
     return outline(c)
-A.update({'stu%d'%i:student(i) for i in range(6)});A.update({'stu%d_x'%i:student(i,True) for i in range(6)});A['table']=table();A['coin']=coin()
+A.update({'stu%d'%i:student(i) for i in range(6)});A.update({'stu%d_x'%i:student(i,True) for i in range(6)});A.update({'stu%d_b'%i:student(i,hy=1) for i in range(6)});A.update({'stu%d_x_b'%i:student(i,True,1) for i in range(6)});A['table']=table();A['coin']=coin()

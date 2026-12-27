@@ -4,7 +4,7 @@ import math
 V=[1]
 def wave(y0,y1,x0,x1,amp,freq,ph=0):
     return [(x0+(x1-x0)*(y-y0)/(y1-y0)+amp*math.sin(y*freq+ph),y) for y in range(y0,y1+1)]
-def guest(who):
+def guest(who,hy=0):
     WH=(250,250,255,255)
     hair,hd,hl={'sanae':((244,238,232),(206,194,192),(255,255,255)),'subaru':((104,80,70),(76,56,48),(146,116,100)),'hiro':((104,100,108),(76,72,80),(144,140,150))}[who]
     hair,hd,hl=[c+(255,) for c in(hair,hd,hl)]
@@ -61,7 +61,8 @@ def guest(who):
         d.line([(23,26),(24,26)],fill=K);d.point([(22,25),(25,25)],fill=(170,110,104,255));d.point((17,25),fill=K)
     head=_bare(head,36,32)
     im=Image.new('RGBA',(48,48))
-    if who=='sanae':im.alpha_composite(outline(back))
-    im.alpha_composite(outline(body));im.alpha_composite(head,(0,0))
+    if who=='sanae':im.alpha_composite(outline(back),(0,hy))
+    im.alpha_composite(outline(body));im.alpha_composite(head,(0,hy))
     return im.transpose(Image.FLIP_LEFT_RIGHT)
 A.update({'g_'+k:guest(k) for k in('sanae','subaru','hiro')})
+A.update({'g_'+k+'_b':guest(k,1) for k in('sanae','subaru','hiro')})

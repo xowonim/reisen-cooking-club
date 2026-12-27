@@ -38,7 +38,7 @@ def izumi_head():
                 p[x,y]=tuple(round(a[i]+(b[i]-a[i])*t) for i in range(3))+(255,)
     d.rectangle([15,24,19,26],fill=(255,255,255,255),outline=(150,130,136,255));d.point((17,25),fill=(212,212,224,255))
     return h
-def guest(who):
+def guest(who,hy=0):
     skin=(232,190,156,255) if who=='izumi' else S
     hair,hd,hl={'hirashi':c4((52,48,58),(36,33,42),(98,92,108)),'chiri':c4((246,246,250),(200,200,216),(255,255,255)),'izumi':c4((48,44,56),(30,28,38),(104,100,120))}[who]
     navy,navyd=c4((56,70,128),(42,52,100))
@@ -112,13 +112,13 @@ def guest(who):
         d.rectangle([18,11,28,16],fill=white,outline=edge);d.rectangle([21,13,25,14],fill=(232,232,240,255))
         d.rectangle([15,24,19,25],fill=white);d.point([(14,24),(14,25),(20,24),(20,25)],fill=edge);d.point([(17,24),(17,25)],fill=(212,212,224,255))
     head=izumi_head() if who=='izumi' else _bare(head,36,32)
-    im=Image.new('RGBA',(48,48));im.alpha_composite(outline(far));im.alpha_composite(outline(body));im.alpha_composite(head,(0,0))
+    im=Image.new('RGBA',(48,48));im.alpha_composite(outline(far));im.alpha_composite(outline(body));im.alpha_composite(head,(0,hy))
     return im.transpose(Image.FLIP_LEFT_RIGHT)
 if __name__=='__main__':
     W=(('hirashi','카게노 히라시'),('chiri','도코 치리'),('izumi','히루가미 이즈미'))
     s=Image.new('RGBA',(3*420,480),(255,240,244,255));d=ImageDraw.Draw(s)
     f=ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc',34,index=1)
     for i,(k,n) in enumerate(W):
-        im=guest(k);im.save(f'guest_{k}.png')
+        im=guest(k);im.save(f'guest_{k}.png');guest(k,1).save(f'guest_{k}_b.png')
         s.alpha_composite(im.resize((384,384),0),(i*420+18,10));d.text((i*420+210,436),n,font=f,fill=(74,46,38),anchor='mm')
     s.convert('RGB').save('newguests.png')
