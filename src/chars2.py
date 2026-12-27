@@ -73,15 +73,18 @@ def _frame2(who,kind,i=0,bub=0,paint=9):
         for a,b in legs[i]:leg(bd,a,b)
         _torso2(who,bd);ax=[(9,33),(14,35),(27,32),(22,35)][i]
         bd.line([(18,29),ax],fill=_WHd,width=4);hand(bd,*ax)
+        fa,fd=new(*(48, 48));fx=[(29,33),(24,35),(8,32),(14,35)][i];fd.line([(20,29),fx],fill=_WHd,width=4);hand(fd,*fx);far=outline(fa)
     elif kind=='jump':
         leg(bd,(21,36),(27,40));leg(bd,(15,36),(9,41));_torso2(who,bd)
         bd.line([(16,29),(7,24+i*3)],fill=_WHd,width=4);hand(bd,7,24+i*3)
-        bd.line([(21,30),(29,27)],fill=_WHd,width=4);hand(bd,30,27)
+        fa,fd=new(*(48, 48));fd.line([(21,30),(30,27)],fill=_WHd,width=4);hand(fd,31,27);far=outline(fa)
     else:
         leg(bd,(15,37),(13,44));leg(bd,(21,37),(23,44));_torso2(who,bd)
         if who=='m':
             for sx,hx_ in((14,10),(22,26)):bd.line([(sx,29),(hx_,35+hy)],fill=_WHd,width=3);hand(bd,hx_,35+hy)
-    body=outline(body);im.alpha_composite(body)
+    body=outline(body)
+    if kind!='hula':im.alpha_composite(far)
+    im.alpha_composite(body)
     if who=='m':
         l=Image.new('RGBA',(48,48));l.paste(hd,(0,hy));im.alpha_composite(l.transform(l.size,Image.AFFINE,(1,0,2,0,1,0),Image.NEAREST))
     else:im.alpha_composite(hd,(0,hy))

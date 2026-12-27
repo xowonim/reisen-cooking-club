@@ -58,10 +58,11 @@ def frame(kind,i=0):
         torso(bd);hy=[0,1,0,1][i]
         ax=[(9,33),(14,35),(27,32),(22,35)][i]
         bd.line([(18,29),ax],fill=Jd,width=4);hand(bd,*ax)
+        fa,fd=new(*(40, 48));fx=[(29,33),(24,35),(8,32),(14,35)][i];fd.line([(20,29),fx],fill=Jd,width=4);hand(fd,*fx);far=outline(fa)
     elif kind=='jump':
         leg(bd,(21,36),(27,40));leg(bd,(15,36),(9,41));torso(bd)
         bd.line([(16,29),(7,24+i*3)],fill=Jd,width=4);hand(bd,7,24+i*3)
-        bd.line([(21,30),(29,27)],fill=Jd,width=4);hand(bd,30,27)
+        fa,fd=new(*(40, 48));fd.line([(21,30),(30,27)],fill=Jd,width=4);hand(fd,31,27);far=outline(fa)
     else: # hula
         s=[-3,0,3,0][i];dx=0
         leg(bd,(16+s,37),(13,44));leg(bd,(20+s,37),(23,44))
@@ -71,7 +72,9 @@ def frame(kind,i=0):
         for k,(x,y) in enumerate(((18+side*12,28+up),(18+side*15,33-up))):
             bd.line([(16 if side<0 else 20,29+k*2),(x,y)],fill=Jd,width=3);hand(bd,x,y)
         hy=[0,1,0,1][i]
-    body=outline(body);im.alpha_composite(body)
+    body=outline(body)
+    if kind!='hula':im.alpha_composite(far)
+    im.alpha_composite(body)
     im.alpha_composite(hd,(0,hy if kind!='hula' else hy))
     return im
 def item(fn):

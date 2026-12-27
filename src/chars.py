@@ -80,17 +80,20 @@ def _frame(who,kind,i=0):
         for a,b in legs[i]:leg(bd,a,b)
         torso_(bd);ax=[(9,33),(14,35),(27,32),(22,35)][i]
         bd.line([(18,29),ax],fill=sleeve,width=4);hand(bd,*ax)
+        fa,fd=new(*(48, 48));fx=[(29,33),(24,35),(8,32),(14,35)][i];fd.line([(20,29),fx],fill=sleeve,width=4);hand(fd,*fx);far=outline(fa)
     elif kind=='jump':
         leg(bd,(21,36),(27,40));leg(bd,(15,36),(9,41));torso_(bd)
         bd.line([(16,29),(7,24+i*3)],fill=sleeve,width=4);hand(bd,7,24+i*3)
-        bd.line([(21,30),(29,27)],fill=sleeve,width=4);hand(bd,30,27)
+        fa,fd=new(*(48, 48));fd.line([(21,30),(30,27)],fill=sleeve,width=4);hand(fd,31,27);far=outline(fa)
     elif who=='s':
         leg(bd,(15,37),(13,44));leg(bd,(21,37),(23,44));torso_(bd)
     else: # low wide rock stance, stomping
         a,b=[((5,44),(31,44)),((7,44),(29,43)),((4,44),(32,44)),((8,42),(30,44))][i]
         leg(bd,(15,36),a);leg(bd,(21,36),b);torso_(bd)
         hy=[0,3,-1,2][i];hx=[0,2,-2,1][i]
-    body=outline(body);im.alpha_composite(body);im.alpha_composite(hd,(hx,hy) if hx>=0 else (0,hy),(0,0) if hx>=0 else (-hx,0))
+    body=outline(body)
+    if kind!='hula':im.alpha_composite(far)
+    im.alpha_composite(body);im.alpha_composite(hd,(hx,hy) if hx>=0 else (0,hy),(0,0) if hx>=0 else (-hx,0))
     if kind=='hula':
         def layer(fn):
             l=Image.new('RGBA',(W_,48));fn(ImageDraw.Draw(l));im.alpha_composite(outline(l))
