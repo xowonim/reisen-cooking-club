@@ -1011,8 +1011,7 @@ const solo=()=>{if(menu.d!=='sushi'||!left().length)return;const h=Object.keys(S
  return h[0][1]?(h[0][1]>h[1][1]?h[0][0]:null):undefined};
 function finish(){
  const had=CHARS.filter(open_);
- state='end';const miss4=left().filter(k=>!TOOLS.includes(k)); // forgetting a tool never spoils a dish
- const sig=who.sig&&who.sig[menu.d];good=!(menu.d==='om'&&eaten.some(k=>['berry','blueberry','muscat'].includes(k)))&&(!!sig||pesto()||eomuk()||hamToast()||bap()||solo()!==undefined&&cookies>0&&!poisoned&&weird<=cookies||!trip()&&!poisoned&&!miss4.length&&cookies>0&&weird<=cookies);view();$('act').textContent='다시 요리하기';
+ state='end';const miss4=left();const sig=who.sig&&who.sig[menu.d];good=!(menu.d==='om'&&eaten.some(k=>['berry','blueberry','muscat'].includes(k)))&&(!!sig||pesto()||eomuk()||hamToast()||bap()||solo()!==undefined&&cookies>0&&!poisoned&&weird<=cookies||!trip()&&!poisoned&&!miss4.length&&cookies>0&&weird<=cookies);view();$('act').textContent='다시 요리하기';
  // wasabi in a tomato pasta, or ketchup / blueberries over ochazuke, is never a success
  let sour=null;if(good&&!sig&&(menu.d==='pasta'||menu.d==='ocha')){const r=treat();if(r.name==='와사비 토마토 파스타'||/(케첩|블루베리).*오차즈케/.test(r.name)){good=false;sour={dish:menu.d,art:r.art,name:r.name}}}
  // neither is fruit in a curry
