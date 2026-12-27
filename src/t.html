@@ -87,7 +87,7 @@ body.run #act{padding-block:30px;font-size:26px}
 #cast li.shut img{opacity:.55}
 #cast li .q{display:grid;place-items:center;height:96px;font-size:30px;opacity:.35}
 #cast li button,#dex li button{display:block;width:100%;background:none;border:0;box-shadow:none;padding:0;font-size:14px;line-height:16px;word-break:keep-all}
-.peek{display:flex;align-items:center;justify-content:center;gap:6px}.peek img{width:56px;height:56px;image-rendering:pixelated}
+.peek img{height:1.3em;width:1.3em;vertical-align:middle;margin-right:4px;image-rendering:pixelated}
 #info{position:fixed;inset:0;z-index:6;overflow-y:auto;display:flex;padding:16px;background:rgba(74,46,38,.55)}
 #info>div{margin:auto;width:100%;max-width:320px;background:var(--card);border:3px solid var(--ink);border-radius:8px;padding:14px;text-align:center}
 #info .big{display:block;width:192px;height:128px;margin:0 auto;image-rendering:pixelated}
@@ -403,7 +403,7 @@ function peekOrder(){
  shop.peek=0;shop.peekAt=0;keepShop();return{m,say,face:A[face(o)]}}
 function intro(){
  audio();const p=peekOrder();menu=p?p.m:pickMenu();reset();state='intro';
- $('intro').innerHTML=(p?'<strong>손님의 주문~!</strong><div class="peek"><img src="'+p.face+'" alt=""><span>'+p.say+' 주세요!</span></div>':'<strong>오늘의 요리~!</strong>')+'<img class="dish" src="'+A[menu.d]+'" alt=""><div>'+menu.n+'</div><ul>'+Object.entries(menu.need).map(([k,n])=>'<li><img src="'+A[k]+'" alt="">'+NAME[k]+'<br>x '+n+'</li>').join('')+'</ul>';
+ $('intro').innerHTML=(p?'<strong class="peek"><img src="'+p.face+'" alt="">손님의 주문~!</strong>':'<strong>오늘의 요리~!</strong>')+'<img class="dish" src="'+A[menu.d]+'" alt=""><div>'+(p?p.say:menu.n)+'</div><ul>'+Object.entries(menu.need).map(([k,n])=>'<li><img src="'+A[k]+'" alt="">'+NAME[k]+'<br>x '+n+'</li>').join('')+'</ul>';
  $('act').textContent='달리기 시작';view();beep(659);beep(880,.15,.1)}
 function start(){audio();state='run';$('act').textContent='JUMP!';view()}
 function next(){state==='intro'?start():intro()}
