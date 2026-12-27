@@ -1,7 +1,7 @@
 // daily quests: three small jobs that pay coins, rolled anew at 9 in the morning, when school starts
 (()=>{
 const REWARD=[100,100,200];
-const today=()=>{const d=new Date(Date.now()-9*36e5);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const today=()=>{const d=new Date(Date.now()-9*36e5);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()+'@9'}; // the mark drops records saved under the old midnight rule
 let q=null;try{q=JSON.parse(localStorage.getItem('daily1')||'null')}catch(e){}
 const save=()=>{try{localStorage.setItem('daily1',JSON.stringify(q))}catch(e){}};
 function day(){
