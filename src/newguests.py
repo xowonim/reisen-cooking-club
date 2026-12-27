@@ -53,7 +53,8 @@ def guest(who):
     else:
         bd.line([(20,28),(20,32)],fill=TIE,width=2);bd.point((20,30),fill=K)
     def hand(x,y):bd.ellipse([x-2,y-2,x+2,y+2],fill=skin)
-    bd.line([(15,29),(14,34)],fill=WHd,width=3);hand(14,35);bd.line([(22,29),(24,34)],fill=WHd,width=3);hand(24,35)
+    bd.line([(15,29),(14,34)],fill=WHd,width=3);hand(14,35)
+    far=Image.new('RGBA',(48,48));fd=ImageDraw.Draw(far);fd.line([(22,29),(26,34)],fill=WHd,width=3);fd.ellipse([24,33,28,37],fill=skin)
     head=Image.new('RGBA',(36,32));d=ImageDraw.Draw(head)
     if who=='hirashi':   # soft mushroom cut with thin strands down to the neck
         d.chord([7,3,32,27],150,390,fill=hair);d.polygon([(8,18),(10,22),(13,25),(15,19),(15,13)],fill=hair)
@@ -111,7 +112,7 @@ def guest(who):
         d.rectangle([18,11,28,16],fill=white,outline=edge);d.rectangle([21,13,25,14],fill=(232,232,240,255))
         d.rectangle([15,24,19,25],fill=white);d.point([(14,24),(14,25),(20,24),(20,25)],fill=edge);d.point([(17,24),(17,25)],fill=(212,212,224,255))
     head=izumi_head() if who=='izumi' else _bare(head,36,32)
-    im=Image.new('RGBA',(48,48));im.alpha_composite(outline(body));im.alpha_composite(head,(0,0))
+    im=Image.new('RGBA',(48,48));im.alpha_composite(outline(far));im.alpha_composite(outline(body));im.alpha_composite(head,(0,0))
     return im.transpose(Image.FLIP_LEFT_RIGHT)
 if __name__=='__main__':
     W=(('hirashi','카게노 히라시'),('chiri','도코 치리'),('izumi','히루가미 이즈미'))

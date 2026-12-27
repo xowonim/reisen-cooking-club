@@ -18,7 +18,8 @@ def student(n,yuck=False):   # classmates with faces of their own: the cast's ey
         bd.polygon([(13,27),(17,27),(20,33),(23,27),(24,27),(25,37),(11,37)],fill=VEST);bd.line([(12,36),(24,36)],fill=VD)
     else:bd.line([(12,36),(24,36)],fill=(44,42,54,255),width=2)
     bd.line([(20,28),(20,32)],fill=(156,130,184,255),width=2);bd.point((20,30),fill=K)
-    bd.line([(15,29),(14,34)],fill=WHd,width=3);hand(bd,14,35);bd.line([(22,29),(24,34)],fill=WHd,width=3);hand(bd,24,35)
+    bd.line([(15,29),(14,34)],fill=WHd,width=3);hand(bd,14,35)
+    far,fd=new(48,48);fd.line([(22,29),(26,34)],fill=WHd,width=3);hand(fd,26,35)
     back=Image.new('RGBA',(48,48));d=ImageDraw.Draw(back)
     if style=='ponytail':d.polygon([(12,18),(7,19),(4,24),(5,31),(8,29),(10,33),(12,26),(15,22)],fill=hair);d.line([(8,22),(7,28)],fill=hd)
     if style=='long':d.polygon([(10,16),(28,18),(26,32),(22,30),(19,36),(15,32),(10,35),(8,26)],fill=hair);d.line([(13,26),(12,32)],fill=hd)
@@ -62,7 +63,7 @@ def student(n,yuck=False):   # classmates with faces of their own: the cast's ey
     head=_bare(head,36,32)
     im=Image.new('RGBA',(48,48))
     if style in('ponytail','long'):im.alpha_composite(outline(back))
-    im.alpha_composite(outline(body));im.alpha_composite(head,(0,0))
+    im.alpha_composite(outline(far));im.alpha_composite(outline(body));im.alpha_composite(head,(0,0))
     return im.transpose(Image.FLIP_LEFT_RIGHT)   # they walk in from the right, facing left
 
 def table():
