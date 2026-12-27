@@ -136,7 +136,14 @@ siryu:{name:'시류',
    ['#ff9ec0','#fff0b8','#b79af0','#c9e9ff','#ff9ec0'].forEach((c,n)=>{const i=2+n*16,y=sag(i+7)+1;blob(x+82+i,y,15,19,(u,v)=>Math.abs(u-7)<=7-v*.4?c:null);spr(['.p.p.','p...p','.....','.ppp.','ppppp'],x+87+i,y+4,{p:n%2?'#c99a6b':'#ffffff'})});
   /* plush shelf */
   box(x+84,86,76,6,'#c9a6e8');for(const a of [90,148]){R(O,x+a,92,6,6);R('#c9a6e8',x+a+1,92,4,5)}
-  for(const [a,k] of [[86,'bear'],[113,'bunny'],[140,'cat']]){face(x+a,64,k);const c={bear:'#c99a6b',bunny:'#fff',cat:'#ffc978'}[k];blob(x+a+3,80,11,6,(i,j)=>el(i,j,5,3,5,3.2)?c:null);spr(['r.r','rrr','r.r'],x+a+7,79,{r:'#ff7fb0'})}
+  /* sitting plushies */
+   for(const [a,k] of [[86,'bear'],[113,'bunny'],[140,'cat']]){const [c,l]={bear:['#d6a878','#f6e2c6'],bunny:['#ffffff','#ffd6e4'],cat:['#ffd08a','#fff1d6']}[k],X=x+a;
+    const ears=(i,j)=>k==='bunny'?el(i,j,4.5,3.5,2,4.5)||el(i,j,11.5,3.5,2,4.5):k==='bear'?el(i,j,3,6,2.8,2.8)||el(i,j,13,6,2.8,2.8):j>=3&&j<=9&&(Math.abs(i-3)<=(j-3)*.7||Math.abs(i-13)<=(j-3)*.7);
+    const inner=(i,j)=>k==='bunny'&&(el(i,j,4.5,3.5,.8,3)||el(i,j,11.5,3.5,.8,3));
+     blob(X+3,78,11,8,(i,j)=>el(i,j,5,3,4.5,4.5)?(el(i,j,5,4,2,2)?l:c):null);
+     blob(X,64,17,17,(i,j)=>el(i,j,8,10.5,8,6)||ears(i,j)?(inner(i,j)?'#ffb3cb':c):null);
+     for(const e of [5,10])R(O,X+e,73,2,2);R('#ff9ec0',X+2,76,2,1);R('#ff9ec0',X+13,76,2,1);R(O,X+8,76,1,1);
+     for(const e of [2,11]){R(O,X+e,83,4,3);R(l,X+e+1,84,2,1)}}
   spr(HEART,x+86,44,{h:'#ff9ec0'});spr(STAR,x+148,40,{y:'#ffd34f'})},
  cab(x){R('#f3ecff',x,136,56,4);R(O,x,135,56,1);R('#c7b0f2',x,140,56,30);R(O,x,140,1,30);box(x+6,144,44,22,'#d9c8fa','#8e74c4');spr(['.o.o.','ooooo','o.o.o','.ooo.'],x+26,152,{o:'#7a5cb4'})},
  floor(x){for(let r=0;r<3;r++){R((x/20+r)%2?'#f7f0ff':'#d6c4f6',x,GROUND+r*10,20,10);if((x/20+r)%2&&r===1)spr(PAW,x+7,GROUND+r*10+2,{p:'#c3aceb'})}},

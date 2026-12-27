@@ -12,7 +12,8 @@ try{Object.assign(deco,JSON.parse(localStorage.getItem('deco1')||'{}'))}catch(e)
 const keep=()=>{try{localStorage.setItem('deco1',JSON.stringify(deco))}catch(e){}};
 const has=(t,p)=>t==='reisen'||!!deco.own[t+'.'+p];
 const using=p=>deco.use[p]&&has(deco.use[p],p)&&THEMES[deco.use[p]]?deco.use[p]:'reisen';
-const partName=(t,p)=>THEMES[t].name+' '+PNAME[p];
+const themeName=t=>THEMES[t].name+(/^(연습실|과학실|라멘 가게|편의점)$/.test(THEMES[t].name)?'':' 테마');
+const partName=(t,p)=>themeName(t)+' '+PNAME[p];
 
 // ---- the room, drawn from whichever parts are in use ----
 const walls={};
@@ -100,7 +101,7 @@ function ui(){
  else if(state==='deco'){
   const scroller=box_.querySelector('.grid'),at=scroller?scroller.scrollTop:0;
   box_.innerHTML='<div class="tabs">'+PARTS.map(p=>'<button type="button" data-p="'+p+'" aria-selected="'+(p===tab)+'">'+PNAME[p]+'</button>').join('')+'</div><div class="grid'+(['wall','floor'].includes(tab)?'':' whole')+'">'+SETS.map(t=>{const mine=has(t,tab),on=using(tab)===t;
-   return '<button type="button" data-t="'+t+'" class="'+(on?'on':'')+'">'+(mine?'<img src="'+thumb(t,tab)+'" alt="">'+THEMES[t].name+(on?' (사용 중)':''):'<em>'+lock+'</em>???')+'</button>'}).join('')+'</div>'+btn('back','돌아가기','big');
+   return '<button type="button" data-t="'+t+'" class="'+(on?'on':'')+'">'+(mine?'<img src="'+thumb(t,tab)+'" alt="">'+themeName(t)+(on?' (사용 중)':''):'<em>'+lock+'</em>???')+'</button>'}).join('')+'</div>'+btn('back','돌아가기','big');
   box_.querySelector('.grid').scrollTop=at;
   box_.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{tab=b.dataset.p;box_.querySelector('.grid').scrollTop=0;ui()});
   box_.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>detail(b.dataset.t,tab));
@@ -111,7 +112,7 @@ function detail(t,p){
  if(mine&&!on)$('use').onclick=()=>{deco.use[p]=t;keep();$('info').hidden=true;beep(988);beep(1319,.1,.08);ui()}}
 function odds(){
  const line=(a,b)=>'<li><span>'+a+'</span><span>'+b+'</span></li>',pct=n=>+n.toFixed(2)+'%';
- const sect=(n,list,rate)=>'<h4><span class="s'+n+'">'+'★'.repeat(n)+'</span><span>'+Math.round(rate*100)+'%</span></h4><ul>'+list.map(t=>line(THEMES[t].name+(n===4||t==='box'?' 테마':''),'각 '+pct(rate*100/(list.length*PARTS.length)))).join('')+'</ul>';
+ const sect=(n,list,rate)=>'<h4><span class="s'+n+'">'+'★'.repeat(n)+'</span><span>'+Math.round(rate*100)+'%</span></h4><ul>'+list.map(t=>line(themeName(t),'각 '+pct(rate*100/(list.length*PARTS.length)))).join('')+'</ul>';
  popup('<div class="odds"><h3>일반 뽑기 확률</h3><div class="scroll" tabindex="0">'+sect(4,FOUR,RATE4)+sect(3,THREE,1-RATE4)+'<p>10회 뽑기는 4성 이상 1개 확정<br>중복 파츠는 3성 '+BACK[3]+'원, 4성 '+BACK[4]+'원을 돌려줘요</p></div></div><div class="row"><button type="button" id="infox">닫기</button></div>')}
 function pull(n){
  if(window.rolling)return;
