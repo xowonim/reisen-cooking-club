@@ -87,6 +87,7 @@ body.run #act{padding-block:30px;font-size:26px}
 #cast li.shut img{opacity:.55}
 #cast li .q{display:grid;place-items:center;height:96px;font-size:30px;opacity:.35}
 #cast li button,#dex li button{display:block;width:100%;background:none;border:0;box-shadow:none;padding:0;font-size:14px;line-height:16px;word-break:keep-all}
+.peek{display:flex;align-items:center;justify-content:center;gap:6px}.peek img{width:56px;height:56px;image-rendering:pixelated}
 #info{position:fixed;inset:0;z-index:6;overflow-y:auto;display:flex;padding:16px;background:rgba(74,46,38,.55)}
 #info>div{margin:auto;width:100%;max-width:320px;background:var(--card);border:3px solid var(--ink);border-radius:8px;padding:14px;text-align:center}
 #info .big{display:block;width:192px;height:128px;margin:0 auto;image-rendering:pixelated}
@@ -388,9 +389,21 @@ function pickMenu(d=new Date()){
  const list=MENUS.filter(m=>m!==menu),w=m=>m.d==='ozoni'?(newYear(d)?6:.08):1;
  let r=Math.random()*list.reduce((s,m)=>s+w(m),0);
  return list.find(m=>(r-=w(m))<0)||list[0]}
+// Reisen's knack: within five dishes, at a random one, she gets the dish the tasting customer is waiting for; then the count restarts
+function peekOrder(){
+ if(who.id!=='reisen')return null;
+ shop.peek=(shop.peek||0)+1;shop.peekAt=shop.peekAt||1+Math.floor(Math.random()*5);
+ if(shop.peek<shop.peekAt){keepShop();return null}
+ makeOrder();
+ const o=shop.order,likes={sanae:x=>sweet(x.n,x),subaru:x=>x.n==='모둠 스시',hirashi:x=>/김밥|후토마키/.test(x.n),izumi:x=>hasRice(x.n,x),hiro:x=>!sweet(x.n,x)};
+ let m,say;
+ if(o.g){const list=MENUS.filter(x=>!offSeason(x.n)&&x.n!=='케첩 토마토 파스타'&&x.n!=='설탕 햄버그'&&(!likes[o.g]||likes[o.g](x)));m=list[Math.floor(Math.random()*list.length)];say=m&&m.n}
+ else{const d=baseOf(o.n)||(o.n.endsWith(' 라멘')?'ramen':null);m=MENUS.find(x=>x.n===o.n)||MENUS.find(x=>x.d===d);say=o.n}
+ if(!m){keepShop();return null}
+ shop.peek=0;shop.peekAt=0;keepShop();return{m,say,face:A[face(o)]}}
 function intro(){
- audio();menu=pickMenu();reset();state='intro';
- $('intro').innerHTML='<strong>오늘의 요리~!</strong><img class="dish" src="'+A[menu.d]+'" alt=""><div>'+menu.n+'</div><ul>'+Object.entries(menu.need).map(([k,n])=>'<li><img src="'+A[k]+'" alt="">'+NAME[k]+'<br>x '+n+'</li>').join('')+'</ul>';
+ audio();const p=peekOrder();menu=p?p.m:pickMenu();reset();state='intro';
+ $('intro').innerHTML=(p?'<strong>손님의 주문~!</strong><div class="peek"><img src="'+p.face+'" alt=""><span>'+p.say+' 주세요!</span></div>':'<strong>오늘의 요리~!</strong>')+'<img class="dish" src="'+A[menu.d]+'" alt=""><div>'+menu.n+'</div><ul>'+Object.entries(menu.need).map(([k,n])=>'<li><img src="'+A[k]+'" alt="">'+NAME[k]+'<br>x '+n+'</li>').join('')+'</ul>';
  $('act').textContent='달리기 시작';view();beep(659);beep(880,.15,.1)}
 function start(){audio();state='run';$('act').textContent='JUMP!';view()}
 function next(){state==='intro'?start():intro()}
@@ -1253,13 +1266,15 @@ function near(o,n,e){const d=baseOf(o.n);return !!d&&!n.endsWith(' 부침')&&(e.
 const face=o=>o.g?'g_'+o.g:'stu'+o.s;
 function coins(){$('coin').innerHTML='<img src="'+A.coin+'" alt="돈"><span>'+shop.money+'</span>'}
 let guest=null;
-function nextOrder(){
+function makeOrder(){
  if(shop.order&&LIMITED.includes(shop.order.g)&&!limOn())shop.order=null;
  if(shop.order&&shop.order.n&&(offSeason(shop.order.n)||shop.order.n==='케첩 토마토 파스타'||shop.order.n==='설탕 햄버그'))shop.order=null;
  if(!shop.order){const s=Math.floor(Math.random()*6);
   if(Math.random()<.2)shop.order={g:rnd(Object.keys(VISITORS).filter(k=>limOn()||!LIMITED.includes(k)))};
   else if(Math.random()<.35){const v=variants(),n=rnd(Object.keys(v));shop.order={n,s,src:v[n],v:1}}
-  else shop.order={n:pickMenu().n,s};keepShop()}
+  else shop.order={n:pickMenu().n,s};keepShop()}}
+function nextOrder(){
+ makeOrder();
  guest={x:250,mode:'come',t:0,dish:null,face:face(shop.order)}}
 function orderBubble(html){const b=$('order');b.innerHTML=html;b.hidden=false}
 function ask(){const o=shop.order;if(o.g)return orderBubble(VISITORS[o.g].hi);const m=MENUS.find(m=>m.n===o.n),src=o.src||(m?A[m.d]:shop.stock[o.n]&&shop.stock[o.n].src);
