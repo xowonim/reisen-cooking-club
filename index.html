@@ -107,6 +107,7 @@ body.run #act{padding-block:30px;font-size:26px}
 #info ul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 4px;margin:10px 0;padding:0;list-style:none}
 #info li{width:64px;font-size:13px;line-height:15px;word-break:keep-all}
 #info li img{display:block;height:32px;margin:0 auto 2px;image-rendering:pixelated}
+#info .gifts{list-style:none;margin:10px 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#info .gifts li{width:auto;margin:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;border:2px solid var(--ink);border-radius:6px;background:#fff}#info .gifts li:last-child{grid-column:span 2}#info .gifts img{width:22px;image-rendering:pixelated}#info .gifts b{font-weight:400;font-size:13px}#info .gifts small{font-size:12px}#info .gifts .now{background:#ffe07a;box-shadow:0 0 0 2px var(--pink)}#info .gifts .done{background:#e8e0dc;opacity:.55}
 #info .row{display:flex;gap:8px;justify-content:center;margin-top:12px}
 #info button{font-size:17px;padding:8px 16px;background:var(--card)}
 #info button.main{background:var(--pink)}
@@ -218,7 +219,7 @@ body.run #act{padding-block:30px;font-size:26px}
 <div id="loading"><style>#loading{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#ffe4eb;transition:opacity .25s}#loading.done{opacity:0;pointer-events:none}#loading svg{width:86px;height:14px;fill:#4a2e26}#loading p{margin:0;width:220px;height:22px;padding:3px;box-sizing:border-box;background:#fffaf6;border:3px solid #4a2e26;border-radius:8px}#loading i{display:block;height:100%;background:#ff7f9f;border-radius:3px;transform-origin:left;transform:scaleX(.05);animation:ld 5s cubic-bezier(.1,.7,.3,1) forwards}#loading.done i{animation:none;transform:scaleX(1)}@keyframes ld{to{transform:scaleX(.92)}}</style>
 </head>
 <body>
-<script>window.VER='a8c59a670882'</script><svg viewBox="0 0 43 7" shape-rendering="crispEdges" role="img" aria-label="LOADING"><path d="M0 0h1v1h-1zM0 1h1v1h-1zM0 2h1v1h-1zM0 3h1v1h-1zM0 4h1v1h-1zM0 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM6 3h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM12 1h1v1h-1zM16 1h1v1h-1zM12 2h1v1h-1zM16 2h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM12 4h1v1h-1zM16 4h1v1h-1zM12 5h1v1h-1zM16 5h1v1h-1zM12 6h1v1h-1zM16 6h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM18 1h1v1h-1zM22 1h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM18 3h1v1h-1zM22 3h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM18 5h1v1h-1zM22 5h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM25 1h1v1h-1zM25 2h1v1h-1zM25 3h1v1h-1zM25 4h1v1h-1zM25 5h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM28 0h1v1h-1zM32 0h1v1h-1zM28 1h1v1h-1zM29 1h1v1h-1zM32 1h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM32 2h1v1h-1zM28 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM28 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM28 5h1v1h-1zM31 5h1v1h-1zM32 5h1v1h-1zM28 6h1v1h-1zM32 6h1v1h-1zM35 0h1v1h-1zM36 0h1v1h-1zM37 0h1v1h-1zM38 0h1v1h-1zM34 1h1v1h-1zM34 2h1v1h-1zM34 3h1v1h-1zM36 3h1v1h-1zM37 3h1v1h-1zM38 3h1v1h-1zM34 4h1v1h-1zM38 4h1v1h-1zM34 5h1v1h-1zM38 5h1v1h-1zM35 6h1v1h-1zM36 6h1v1h-1zM37 6h1v1h-1zM40 6h1v1h-1zM42 6h1v1h-1z"/></svg><p><i></i></p></div>
+<script>window.VER='9042261ed7cd'</script><svg viewBox="0 0 43 7" shape-rendering="crispEdges" role="img" aria-label="LOADING"><path d="M0 0h1v1h-1zM0 1h1v1h-1zM0 2h1v1h-1zM0 3h1v1h-1zM0 4h1v1h-1zM0 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM6 3h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM12 1h1v1h-1zM16 1h1v1h-1zM12 2h1v1h-1zM16 2h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM12 4h1v1h-1zM16 4h1v1h-1zM12 5h1v1h-1zM16 5h1v1h-1zM12 6h1v1h-1zM16 6h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM18 1h1v1h-1zM22 1h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM18 3h1v1h-1zM22 3h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM18 5h1v1h-1zM22 5h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM25 1h1v1h-1zM25 2h1v1h-1zM25 3h1v1h-1zM25 4h1v1h-1zM25 5h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM28 0h1v1h-1zM32 0h1v1h-1zM28 1h1v1h-1zM29 1h1v1h-1zM32 1h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM32 2h1v1h-1zM28 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM28 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM28 5h1v1h-1zM31 5h1v1h-1zM32 5h1v1h-1zM28 6h1v1h-1zM32 6h1v1h-1zM35 0h1v1h-1zM36 0h1v1h-1zM37 0h1v1h-1zM38 0h1v1h-1zM34 1h1v1h-1zM34 2h1v1h-1zM34 3h1v1h-1zM36 3h1v1h-1zM37 3h1v1h-1zM38 3h1v1h-1zM34 4h1v1h-1zM38 4h1v1h-1zM34 5h1v1h-1zM38 5h1v1h-1zM35 6h1v1h-1zM36 6h1v1h-1zM37 6h1v1h-1zM40 6h1v1h-1zM42 6h1v1h-1z"/></svg><p><i></i></p></div>
 <main>
 <h1>레이센의 두근두근 요리부 생활 ♡</h1>
 <div class="card">
@@ -710,15 +711,15 @@ function treat0(){
  if(st)return{art:img['steak_'+st],name:(({sauce:'데미글라스',mayo:'마요',noodle:'파스타면',crumbs:'빵가루',ramenmen:'면사리',soy:'간장',chili:'매콤'})[st]||NAME[st])+' '+menu.n};
  const oo=menu.d==='okono'&&picked(k=>img['okono_'+k]);
  if(oo)return{art:img['okono_'+oo],name:(({mayo:'마요',noodle:'파스타면',crumbs:'빵가루',ramenmen:'면사리',soy:'간장',chili:'매콤'})[oo]||NAME[oo])+' '+menu.n};
- const hm=menu.d==='hamburg'&&picked(k=>img['hamburg_'+k]);
+ const hm=menu.d==='hamburg'&&picked(k=>k!=='sugar'&&img['hamburg_'+k]);
  if(hm)return{art:img['hamburg_'+hm],name:(({mayo:'마요',noodle:'파스타면',ramenmen:'면사리',soy:'간장',chili:'매콤'})[hm]||NAME[hm])+' '+menu.n};
  const ps=menu.d==='pasta'&&picked(k=>k!=='ketchup'&&img['pasta_'+k]);
  if(ps)return{art:img['pasta_'+ps],name:(({sauce:'데미글라스',mayo:'마요',soy:'간장',chili:'매콤'})[ps]||NAME[ps])+' '+menu.n};
  const ox=menu.d==='sandwich'&&!ex.length&&picked(k=>img['sandx_'+k]);
  if(ox)return{art:img['sandx_'+ox],name:NAME[ox]+' 샌드위치'};
  if(!ex.length)return{art:null,name:menu.n};
- // it is tomato pasta already, so ketchup never names it
- const named=menu.d==='pasta'?ex.filter(x=>x!=='ketchup'):ex;if(!named.length)return{art:null,name:menu.n};
+ // some extras never name the dish: ketchup on tomato pasta, sugar on a hamburg steak
+ const named=ex.filter(x=>!(menu.d==='pasta'&&x==='ketchup')&&!(menu.d==='hamburg'&&x==='sugar'));if(!named.length)return{art:null,name:menu.n};
  const n=k=>named.filter(x=>x===k).length,k=[...named].reverse().sort((a,b)=>n(b)-n(a))[0];
  const special=dressed(k);if(special)return special;
  if(menu.d==='pancake'&&extras.includes('whisk'))return{art:img.souffle,name:'수플레 팬케이크'};
@@ -1195,7 +1196,7 @@ function variants(){const v={'쇼유 라멘':A.ramen_shoyu,'미소 라멘':A.ram
  for(const [a,n] of Object.values(SUSHI))v[n]=A[a];
  for(const [n,e] of Object.entries(shop.stock))if(!reisen(n,e)&&!n.endsWith(' 부침')&&!MENUS.some(m=>m.n===n))v[n]=e.src;
  for(const [a,n] of specialDishes())v[n]=typeof a==='string'?A[a]:a.src||a.toDataURL();
- Object.assign(v,shop.seen);delete v['케첩 토마토 파스타'];for(const n in v)if(offSeason(n))delete v[n];return v}
+ Object.assign(v,shop.seen);delete v['케첩 토마토 파스타'];delete v['설탕 햄버그'];for(const n in v)if(offSeason(n))delete v[n];return v}
 // holiday dishes are only asked for on their own day
 const offSeason=(n,d=new Date())=>n==='크리스마스 롤케이크'?!(d.getMonth()===11&&(d.getDate()===24||d.getDate()===25)):n==='떡국'&&!newYear(d);
 // three visitors drop in now and then (one visit in five); they take whatever they are handed
@@ -1215,7 +1216,7 @@ const face=o=>o.g?'g_'+o.g:'stu'+o.s;
 function coins(){$('coin').innerHTML='<img src="'+A.coin+'" alt="돈"><span>'+shop.money+'</span>'}
 let guest=null;
 function nextOrder(){
- if(shop.order&&shop.order.n&&(offSeason(shop.order.n)||shop.order.n==='케첩 토마토 파스타'))shop.order=null;
+ if(shop.order&&shop.order.n&&(offSeason(shop.order.n)||shop.order.n==='케첩 토마토 파스타'||shop.order.n==='설탕 햄버그'))shop.order=null;
  if(!shop.order){const s=Math.floor(Math.random()*6);
   if(Math.random()<.2)shop.order={g:rnd(Object.keys(VISITORS))};
   else if(Math.random()<.35){const v=variants(),n=rnd(Object.keys(v));shop.order={n,s,src:v[n],v:1}}
@@ -1254,7 +1255,7 @@ function serve(name){
   [mode,line,tip]=o.g?VISITORS[o.g].react(name,e):reisen(name,e)?['gross','우욱..<br>끔찍해..!!',0]:name===o.n?['happy','맛있다!',price]:near(o,name,e)&&Math.random()<.5?['happy','오잉, 뭐지?<br>그래도 맛있다!',price]:['angry','이게 뭐야!!',0];
  let pay=tip;
  // once in a while Hiro leaves a big tip, whatever he was handed
- if(o.g==='hiro'&&Math.random()<.01)pay=500;
+ if(o.g==='hiro'&&Math.random()<(reisen(name,e)?.1:.03))pay=500;
  shop.money=Math.max(0,shop.money+pay);if(!e.c)delete shop.stock[name];
  shop.order=null;keepShop();
  guest={...guest,mode,t:0,dish,face:mode==='gross'?guest.face+'_x':guest.face};
@@ -1712,7 +1713,7 @@ draw=()=>{if(state==='store'){store();if(results)R('rgba(74,46,38,.45)',0,0,240,
 })();
 // settings: music and sound effects on/off, and a backup code that carries the records to another phone
 (()=>{
-const KEYS=['record2','taste1','deco1','who2','mochi2','daily1'];
+const KEYS=['record2','taste1','deco1','who2','mochi2','daily1','gift1'];
 const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};
 const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
@@ -1728,7 +1729,7 @@ async function unpack(code){
  let u=bytes(m[2]);if(m[1]==='1')u=await pipe(u,new DecompressionStream('gzip'));
  const d=JSON.parse(new TextDecoder().decode(u)),out={};
  for(const k of KEYS){const v=d[k];if(v===undefined)continue;if(typeof v!=='string')throw 0;
-  if(['record2','taste1','deco1','daily1'].includes(k)){const o=JSON.parse(v);if(!o||typeof o!=='object'||!plain(o))throw 0}else if(!/^[a-z0-9_-]*$/i.test(v))throw 0;
+  if(['record2','taste1','deco1','daily1','gift1'].includes(k)){const o=JSON.parse(v);if(!o||typeof o!=='object'||!plain(o))throw 0}else if(!/^[a-z0-9_-]*$/i.test(v))throw 0;
   out[k]=v}
  if(!out.record2&&!out.taste1&&!out.deco1)throw 0;
  return out}
@@ -1796,7 +1797,21 @@ $('quest').onclick=()=>{audio();board()};
 const stock0=stockDish;stockDish=function(){stock0();if(good&&!flip&&menu.n===day().dish){q.made=1;save();dot()}};
 // a classmate who paid counts as one tasting
 const serve0=serve;serve=function(name){const before=shop.money;serve0(name);if(shop.money>before){day().served++;save();dot()}};
-const view0=view;view=()=>{view0();$('quest').hidden=state!=='title';dot()};
+// attendance gift: seven days in a row, 1,000원 altogether; a missed day starts over at day 1
+const GIFT=[100,100,100,100,100,200,300];
+const dayNo=()=>{const d=new Date(Date.now()-9*36e5);return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5};
+let gf={d:0,n:0};try{gf={...gf,...JSON.parse(localStorage.getItem('gift1')||'{}')}}catch(e){}
+const nth=()=>gf.d===dayNo()-1?gf.n%7+1:1;
+function gift(){
+ if(state!=='title'||gf.d===dayNo()||!$('info').hidden)return;
+ const n=nth();
+ popup('<h3>출석 선물</h3><ol class="gifts">'+GIFT.map((v,i)=>'<li class="'+(i+1<n?'done':i+1===n?'now':'')+'"><small>'+(i+1)+'일차</small><img src="'+A.coin+'" alt=""><b>+'+v+'원</b></li>').join('')+
+  '</ol><p><small>하루라도 빠지면 1일차부터 다시 시작해요</small></p><div class="row"><button type="button" class="main" id="infox">받기</button></div>');
+ $('infox').onclick=()=>{if(gf.d!==dayNo()){const k=nth();gf={d:dayNo(),n:k};try{localStorage.setItem('gift1',JSON.stringify(gf))}catch(e){}
+   shop.money+=GIFT[k-1];keepShop();coins();audio();beep(988);beep(1319,.1,.08);beep(1568,.14,.16)}$('info').hidden=true}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)gift()});
+const view0=view;view=()=>{view0();$('quest').hidden=state!=='title';dot();gift()};
+gift();
 $('quest').hidden=state!=='title';dot();
 })();
 

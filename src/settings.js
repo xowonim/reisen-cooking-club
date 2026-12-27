@@ -1,6 +1,6 @@
 // settings: music and sound effects on/off, and a backup code that carries the records to another phone
 (()=>{
-const KEYS=['record2','taste1','deco1','who2','mochi2','daily1'];
+const KEYS=['record2','taste1','deco1','who2','mochi2','daily1','gift1'];
 const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};
 const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
@@ -16,7 +16,7 @@ async function unpack(code){
  let u=bytes(m[2]);if(m[1]==='1')u=await pipe(u,new DecompressionStream('gzip'));
  const d=JSON.parse(new TextDecoder().decode(u)),out={};
  for(const k of KEYS){const v=d[k];if(v===undefined)continue;if(typeof v!=='string')throw 0;
-  if(['record2','taste1','deco1','daily1'].includes(k)){const o=JSON.parse(v);if(!o||typeof o!=='object'||!plain(o))throw 0}else if(!/^[a-z0-9_-]*$/i.test(v))throw 0;
+  if(['record2','taste1','deco1','daily1','gift1'].includes(k)){const o=JSON.parse(v);if(!o||typeof o!=='object'||!plain(o))throw 0}else if(!/^[a-z0-9_-]*$/i.test(v))throw 0;
   out[k]=v}
  if(!out.record2&&!out.taste1&&!out.deco1)throw 0;
  return out}

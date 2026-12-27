@@ -91,6 +91,7 @@ body.run #act{padding-block:30px;font-size:26px}
 #info ul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 4px;margin:10px 0;padding:0;list-style:none}
 #info li{width:64px;font-size:13px;line-height:15px;word-break:keep-all}
 #info li img{display:block;height:32px;margin:0 auto 2px;image-rendering:pixelated}
+#info .gifts{list-style:none;margin:10px 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#info .gifts li{width:auto;margin:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;border:2px solid var(--ink);border-radius:6px;background:#fff}#info .gifts li:last-child{grid-column:span 2}#info .gifts img{width:22px;image-rendering:pixelated}#info .gifts b{font-weight:400;font-size:13px}#info .gifts small{font-size:12px}#info .gifts .now{background:#ffe07a;box-shadow:0 0 0 2px var(--pink)}#info .gifts .done{background:#e8e0dc;opacity:.55}
 #info .row{display:flex;gap:8px;justify-content:center;margin-top:12px}
 #info button{font-size:17px;padding:8px 16px;background:var(--card)}
 #info button.main{background:var(--pink)}
@@ -691,15 +692,15 @@ function treat0(){
  if(st)return{art:img['steak_'+st],name:(({sauce:'데미글라스',mayo:'마요',noodle:'파스타면',crumbs:'빵가루',ramenmen:'면사리',soy:'간장',chili:'매콤'})[st]||NAME[st])+' '+menu.n};
  const oo=menu.d==='okono'&&picked(k=>img['okono_'+k]);
  if(oo)return{art:img['okono_'+oo],name:(({mayo:'마요',noodle:'파스타면',crumbs:'빵가루',ramenmen:'면사리',soy:'간장',chili:'매콤'})[oo]||NAME[oo])+' '+menu.n};
- const hm=menu.d==='hamburg'&&picked(k=>img['hamburg_'+k]);
+ const hm=menu.d==='hamburg'&&picked(k=>k!=='sugar'&&img['hamburg_'+k]);
  if(hm)return{art:img['hamburg_'+hm],name:(({mayo:'마요',noodle:'파스타면',ramenmen:'면사리',soy:'간장',chili:'매콤'})[hm]||NAME[hm])+' '+menu.n};
  const ps=menu.d==='pasta'&&picked(k=>k!=='ketchup'&&img['pasta_'+k]);
  if(ps)return{art:img['pasta_'+ps],name:(({sauce:'데미글라스',mayo:'마요',soy:'간장',chili:'매콤'})[ps]||NAME[ps])+' '+menu.n};
  const ox=menu.d==='sandwich'&&!ex.length&&picked(k=>img['sandx_'+k]);
  if(ox)return{art:img['sandx_'+ox],name:NAME[ox]+' 샌드위치'};
  if(!ex.length)return{art:null,name:menu.n};
- // it is tomato pasta already, so ketchup never names it
- const named=menu.d==='pasta'?ex.filter(x=>x!=='ketchup'):ex;if(!named.length)return{art:null,name:menu.n};
+ // some extras never name the dish: ketchup on tomato pasta, sugar on a hamburg steak
+ const named=ex.filter(x=>!(menu.d==='pasta'&&x==='ketchup')&&!(menu.d==='hamburg'&&x==='sugar'));if(!named.length)return{art:null,name:menu.n};
  const n=k=>named.filter(x=>x===k).length,k=[...named].reverse().sort((a,b)=>n(b)-n(a))[0];
  const special=dressed(k);if(special)return special;
  if(menu.d==='pancake'&&extras.includes('whisk'))return{art:img.souffle,name:'수플레 팬케이크'};
@@ -1176,7 +1177,7 @@ function variants(){const v={'쇼유 라멘':A.ramen_shoyu,'미소 라멘':A.ram
  for(const [a,n] of Object.values(SUSHI))v[n]=A[a];
  for(const [n,e] of Object.entries(shop.stock))if(!reisen(n,e)&&!n.endsWith(' 부침')&&!MENUS.some(m=>m.n===n))v[n]=e.src;
  for(const [a,n] of specialDishes())v[n]=typeof a==='string'?A[a]:a.src||a.toDataURL();
- Object.assign(v,shop.seen);delete v['케첩 토마토 파스타'];for(const n in v)if(offSeason(n))delete v[n];return v}
+ Object.assign(v,shop.seen);delete v['케첩 토마토 파스타'];delete v['설탕 햄버그'];for(const n in v)if(offSeason(n))delete v[n];return v}
 // holiday dishes are only asked for on their own day
 const offSeason=(n,d=new Date())=>n==='크리스마스 롤케이크'?!(d.getMonth()===11&&(d.getDate()===24||d.getDate()===25)):n==='떡국'&&!newYear(d);
 // three visitors drop in now and then (one visit in five); they take whatever they are handed
@@ -1196,7 +1197,7 @@ const face=o=>o.g?'g_'+o.g:'stu'+o.s;
 function coins(){$('coin').innerHTML='<img src="'+A.coin+'" alt="돈"><span>'+shop.money+'</span>'}
 let guest=null;
 function nextOrder(){
- if(shop.order&&shop.order.n&&(offSeason(shop.order.n)||shop.order.n==='케첩 토마토 파스타'))shop.order=null;
+ if(shop.order&&shop.order.n&&(offSeason(shop.order.n)||shop.order.n==='케첩 토마토 파스타'||shop.order.n==='설탕 햄버그'))shop.order=null;
  if(!shop.order){const s=Math.floor(Math.random()*6);
   if(Math.random()<.2)shop.order={g:rnd(Object.keys(VISITORS))};
   else if(Math.random()<.35){const v=variants(),n=rnd(Object.keys(v));shop.order={n,s,src:v[n],v:1}}
@@ -1235,7 +1236,7 @@ function serve(name){
   [mode,line,tip]=o.g?VISITORS[o.g].react(name,e):reisen(name,e)?['gross','우욱..<br>끔찍해..!!',0]:name===o.n?['happy','맛있다!',price]:near(o,name,e)&&Math.random()<.5?['happy','오잉, 뭐지?<br>그래도 맛있다!',price]:['angry','이게 뭐야!!',0];
  let pay=tip;
  // once in a while Hiro leaves a big tip, whatever he was handed
- if(o.g==='hiro'&&Math.random()<.01)pay=500;
+ if(o.g==='hiro'&&Math.random()<(reisen(name,e)?.1:.03))pay=500;
  shop.money=Math.max(0,shop.money+pay);if(!e.c)delete shop.stock[name];
  shop.order=null;keepShop();
  guest={...guest,mode,t:0,dish,face:mode==='gross'?guest.face+'_x':guest.face};
