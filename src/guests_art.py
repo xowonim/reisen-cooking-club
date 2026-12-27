@@ -23,7 +23,8 @@ def guest(who,hy=0):
     if who=='hiro':
         bd.polygon([(16,26),(20,30),(23,26)],fill=(86,82,94,255));bd.line([(20,30),(20,36)],fill=(100,96,108,255))
         for y in(31,34):bd.point((21,y),fill=(170,166,178,255))
-    bd.line([(15,29),(14,34)],fill=shade,width=3);hand(bd,14,35);bd.line([(22,29),(24,34)],fill=shade,width=3);hand(bd,24,35)
+    bd.line([(15,29),(14,34)],fill=shade,width=3);hand(bd,14,35)
+    far,fd=new(48,48);fd.line([(22,29),(26,34)],fill=shade,width=3);hand(fd,26,35)
     head,d=new(36,32)
     if who=='sanae':d.chord([7,3,32,27],150,390,fill=hair);d.polygon([(8,15),(8,23),(12,22),(15,19),(15,12)],fill=hair)
     if who=='subaru':   # chin-length hippie perm: an A-line that flares out in waves
@@ -62,7 +63,7 @@ def guest(who,hy=0):
     head=_bare(head,36,32)
     im=Image.new('RGBA',(48,48))
     if who=='sanae':im.alpha_composite(outline(back),(0,hy))
-    im.alpha_composite(outline(body));im.alpha_composite(head,(0,hy))
+    im.alpha_composite(outline(far));im.alpha_composite(outline(body));im.alpha_composite(head,(0,hy))
     return im.transpose(Image.FLIP_LEFT_RIGHT)
 A.update({'g_'+k:guest(k) for k in('sanae','subaru','hiro')})
 A.update({'g_'+k+'_b':guest(k,1) for k in('sanae','subaru','hiro')})
