@@ -1181,7 +1181,7 @@ function stockDish(){
  const a=flip?flip.img:good?art:fail.art,m=(typeof a==='string'?img[a]:a)||img[good?menu.d:fail.dish];
  const n=flip?flip.name:$('msg').textContent;if(!m||!m.width)return;
  const c=document.createElement('canvas');c.width=m.width;c.height=m.height;c.getContext('2d').drawImage(m,0,0);
- const e=shop.stock[n]||(shop.stock[n]={c:0});e.c++;e.src=c.toDataURL();e.d=menu.d;e.bad=!good;
+ const e=shop.stock[n]||(shop.stock[n]={c:0});e.c++;e.src=c.toDataURL();e.d=menu.d;e.bad=!good;if(eaten.includes('tuna'))e.tuna=true;
  if(good&&!flip&&!MENUS.some(m=>m.n===n))(shop.seen||(shop.seen={}))[n]=e.src;keepShop()}
 // variations a classmate may ask for: the well-known ones from the start, plus any other she has pulled off before
 function variants(){const v={'쇼유 라멘':A.ramen_shoyu,'미소 라멘':A.ramen_miso,'시오 라멘':A.ramen_shio,'짜장밥':A.jjajangbap,'짬뽕밥':A.jjamppongbap};
@@ -1196,7 +1196,7 @@ const sweet=(n,e)=>['pancake','cake','roll','gingerbread'].includes(e.d)||/케�
 const reisen=n=>BADS.includes(n);
 const VISITORS={
  sanae:{hi:'우와~ 여기가<br>맛있는 거 판다는 곳인가요?',react:(n,e)=>n.endsWith(' 부침')?['happy','아츠시가 만든 거구나..!<br>맛있게 먹을게요!',100]:reisen(n,e)?['sad','앗.. 으앗..! ㅜㅜ',0]:sweet(n,e)?['happy','정말 맛있어요,<br>최고예요..!',100]:['ok','감사히 잘 먹을게요..!',30]},
- subaru:{hi:'뒤지고 싶냐? 안 치워?!',react:n=>n==='시류 표 쿠키'?['happy','⋯⋯.',100]:n==='모둠 스시'||n==='참치 초밥'?['ok','어, 참치다..',30]:['angry','너네 반은 깜지 100장이야!!',-50]},
+ subaru:{hi:'뒤지고 싶냐? 안 치워?!',react:(n,e)=>n==='시류 표 쿠키'?['happy','⋯⋯.',100]:n==='모둠 스시'||n.includes('참치')||e&&e.tuna?['ok','어, 참치다..',30]:['angry','너네 반은 깜지 100장이야!!',-50]},
  hiro:{hi:'나도 하나<br>먹어 보고 싶은데~',react:(n,e)=>reisen(n,e)?['happy','집에 가져가서 먹을게~',100]:sweet(n,e)?['sad','이런 걸 만드는 거였구나..',0]:['ok','고마워~',30]}};
 // which base recipe a dish name belongs to
 function baseOf(n){const m=MENUS.find(m=>m.n===n);if(m)return m.d;
