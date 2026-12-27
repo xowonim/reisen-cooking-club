@@ -1021,9 +1021,11 @@ function finish(){
   if(!(eaten.includes('berry')&&eaten.includes('blueberry')))sour={dish:menu.d,art:r.art,name:/딸기|블루베리|머스캣/.test(r.name)?r.name:NAME[fruit]+' '+menu.n}}
  // only a tool forgotten: still a failure, but it looks and reads like the finished dish
  if(!good&&!sour&&miss4.length&&miss4.every(k=>TOOLS.includes(k))&&cookies>0&&!poisoned&&weird<=cookies&&!trip()){const r=treat();sour={dish:menu.d,art:r.art,name:r.name}}
+ // soy sauce and ice together are always shoyugori, whatever the dish (a signature recipe still wins)
+ if(!sig&&eaten.includes('ice')&&(got.soy>0||eaten.includes('soy')||extras.includes('soy'))){good=false;sour={dish:'fail7',name:'쇼유고리'}}
  if(good){const x=sig?sig():pesto()?{art:img.pesto,name:'바질 페스토 파스타'}:eomuk()?{art:img.eomuk,name:'어묵볶이'}:hamToast()?{art:img.hamtoast,name:'햄치즈토스트'}:treat();art=x.art;$('msg').innerHTML='<b>'+x.name+'</b>'}
  else{fail=sour||ruin(miss4);
-  if(menu.d==='sandwich'&&heated())fail={dish:fail.dish,art:toasted((typeof fail.art==='string'?img[fail.art]:fail.art)||img[fail.dish]),name:toastName(fail.name)};
+  if(menu.d==='sandwich'&&heated()&&fail.dish!=='fail7')fail={dish:fail.dish,art:toasted((typeof fail.art==='string'?img[fail.art]:fail.art)||img[fail.dish]),name:toastName(fail.name)};
   $('msg').innerHTML='<b>'+fail.name+'</b>'}
   if(good){const n=$('msg').textContent;saved.wins++;
   // Mamoru's count: successes of dishes from the book's first section, special ones left out
