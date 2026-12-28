@@ -59,6 +59,7 @@ function answer(id,name){
  if(w.all!==undefined)return{mode:w.mode||(w.all>=1000?'happy':'ok'),line:id==='hirashi'?rnd([w.say[1],w.say[2]]):w.say[2],pay:w.all,take:w.mode!=='angry'};
  return{mode:liked?'happy':'ok',line:w.say[liked?1:2],pay:liked?1000:100,take:true}}
 let vmode=false,last='';
+window.vroom=()=>vmode&&state==='taste';
 const order0=nextOrder;
 nextOrder=()=>{if(!vmode)return order0();
  const id=rnd(Object.keys(WHO).filter(k=>k!==who.id&&k!==last));last=id;
