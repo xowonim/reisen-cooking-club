@@ -1256,13 +1256,13 @@ function stockDish(){
  const n=flip?flip.name:$('msg').textContent;if(!m||!m.width)return;
  const c=document.createElement('canvas');c.width=m.width;c.height=m.height;c.getContext('2d').drawImage(m,0,0);
  const e=shop.stock[n]||(shop.stock[n]={c:0});e.c++;e.src=c.toDataURL();e.d=menu.d;e.bad=!good;if(eaten.includes('tuna'))e.tuna=true;
- if(!flip&&!/빠진|^탄 /.test(n)&&!MENUS.some(m=>m.n===n))(shop.seen||(shop.seen={}))[n]=e.src;keepShop()}
+ if(good&&!flip&&!MENUS.some(m=>m.n===n))(shop.seen||(shop.seen={}))[n]=e.src;keepShop()}
 // variations a classmate may ask for: the well-known ones from the start, plus any other she has pulled off before
 function variants(){const v={'쇼유 라멘':A.ramen_shoyu,'미소 라멘':A.ramen_miso,'시오 라멘':A.ramen_shio,'짜장밥':A.jjajangbap,'짬뽕밥':A.jjamppongbap};
  for(const [a,n] of Object.values(SUSHI))v[n]=A[a];
  for(const [n,e] of Object.entries(shop.stock))if(!e.bad&&!reisen(n)&&!n.endsWith(' 부침')&&!MENUS.some(m=>m.n===n))v[n]=e.src;
- for(const [a,n] of [...specialDishes(),...badDishes()])v[n]=typeof a==='string'?A[a]:a.src||a.toDataURL();
- Object.assign(v,shop.seen);delete v['케첩 토마토 파스타'];delete v['설탕 햄버그'];delete v['와사비 토마토 파스타'];for(const n in v)if(offSeason(n)||/케첩.*오차즈케/.test(n))delete v[n];return v}
+ for(const [a,n] of specialDishes())v[n]=typeof a==='string'?A[a]:a.src||a.toDataURL();
+ Object.assign(v,shop.seen);delete v['케첩 토마토 파스타'];delete v['설탕 햄버그'];delete v['와사비 토마토 파스타'];for(const n in v)if(offSeason(n)||/케첩.*오차즈케/.test(n))delete v[n];for(const [,n] of badDishes())delete v[n];return v}
 // holiday dishes are only asked for on their own day
 const offSeason=(n,d=new Date())=>n==='크리스마스 롤케이크'?!(d.getMonth()===11&&(d.getDate()===24||d.getDate()===25)):n==='떡국'&&!newYear(d);
 // three visitors drop in now and then (one visit in five); they take whatever they are handed
@@ -1291,7 +1291,7 @@ function coins(){$('coin').innerHTML='<img src="'+A.coin+'" alt="돈"><span>'+sh
 let guest=null;
 function makeOrder(){
  if(shop.order&&LIMITED.includes(shop.order.g)&&!limOn())shop.order=null;
- if(shop.order&&shop.order.n&&(offSeason(shop.order.n)||shop.order.n==='케첩 토마토 파스타'||shop.order.n==='설탕 햄버그'))shop.order=null;
+ if(shop.order&&shop.order.n&&(offSeason(shop.order.n)||shop.order.n==='케첩 토마토 파스타'||shop.order.n==='설탕 햄버그'||badDishes().some(b=>b[1]===shop.order.n)))shop.order=null;
  if(!shop.order){const s=Math.floor(Math.random()*6);
   if(Math.random()<.2)shop.order={g:rnd(Object.keys(VISITORS).filter(k=>limOn()||!LIMITED.includes(k)))};
   else if(Math.random()<.35){const v=variants(),n=rnd(Object.keys(v));shop.order={n,s,src:v[n],v:1}}
