@@ -1301,9 +1301,10 @@ function makeOrder(){
  if(shop.order&&away(shop.order.g))shop.order=null;
  if(shop.order&&shop.order.n&&(offSeason(shop.order.n)||shop.order.n==='케첩 토마토 파스타'||shop.order.n==='설탕 햄버그'||badDishes().some(b=>b[1]===shop.order.n)))shop.order=null;
  if(!shop.order){const s=Math.floor(Math.random()*6);
-  // January: one guest in five is a limited one and one in ten a teacher; otherwise one in five is anyone special
+  // January: one guest in five is a limited one and one in ten a teacher. February: one in ten is Kitsune, one in ten a
+  // teacher. Otherwise one in five is a teacher
   const r=Math.random(),all=Object.keys(VISITORS).filter(k=>!away(k)),
-   g=limOn()?(r<.2?rnd(LIMITED):r<.3?rnd(all.filter(k=>!LIMITED.includes(k))):null):r<.2?rnd(all):null;
+   feb=all.includes('kitsune'),g=limOn()?(r<.2?rnd(LIMITED):r<.3?rnd(all.filter(k=>!LIMITED.includes(k))):null):feb?(r<.1?'kitsune':r<.2?rnd(all.filter(k=>k!=='kitsune')):null):r<.2?rnd(all):null;
   if(g)shop.order={g};
   else if(Math.random()<.35){const v=variants(),n=rnd(Object.keys(v));shop.order={n,s,src:v[n],v:1}}
   else shop.order={n:pickMenu().n,s};keepShop()}}
@@ -1350,10 +1351,10 @@ function serve(name){
  guest={...guest,mode,t:0,dish,take:pay>0||mode==='happy'||mode==='ok',face:mode==='gross'?guest.face+'_x':guest.face};
  orderBubble(line+(pay?'<br>'+(pay>0?'+ ':'- ')+Math.abs(pay)+'원':''));coins();shelf();
  if(pay>0){beep(988);beep(1319,.1,.08);beep(1568,.14,.16)}else{beep(220,.18);beep(165,.24,.18)}}
-// Kitsune: every dish pays, and half the time he asks for one more; only the last one can be the big payment
+// Kitsune: every dish pays, and half the time he asks for one more; only a last dessert can be the big payment
 function kitsune(name,e,dish){
  const no=reisen(name)||['tteok','gimbap','jjajang','okono'].includes(e.d||baseOf(name)),dessert=sweet(name,e)||/(전여친|후르츠) 토스트/.test(name),
-  more=!no&&Math.random()<.5,pay=no?0:!more&&Math.random()<(dessert?.5:.1)?10000:1000;
+  more=!no&&Math.random()<.5,pay=no?0:!more&&dessert&&Math.random()<.1?10000:1000;
  shop.money+=pay;if(!e.c)delete shop.stock[name];
  shop.order=more?{g:'kitsune',more:true}:null;keepShop();
  if(!more)guest={...guest,mode:no?'ok':'happy',t:0,dish,take:!no};
