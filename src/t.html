@@ -1273,15 +1273,18 @@ const sweet=(n,e)=>['pancake','cake','roll','gingerbread'].includes(e.d)||/케�
 const reisen=n=>BADS.includes(n);
 const VISITORS={
  sanae:{hi:'우와~ 여기가<br>맛있는 거 판다는 곳인가요?',react:(n,e)=>n.endsWith(' 부침')?['happy','아츠시가 만든 거구나..!<br>맛있게 먹을게요!',100]:reisen(n,e)?['sad','앗.. 으앗..! ㅜㅜ',0]:sweet(n,e)?['happy','정말 맛있어요,<br>최고예요..!',100]:['ok','감사히 잘 먹을게요..!',30]},
- subaru:{hi:'뒤지고 싶냐? 안 치워?!',react:(n,e)=>n==='시류 표 쿠키'?['happy','⋯⋯.',100]:n==='모둠 스시'||n.includes('참치')||e&&e.tuna?['ok','어, 참치다..',30]:['angry','너네 반은 깜지 100장이야!!',-50]},
+ subaru:{hi:'뒤지고 싶냐? 안 치워?!',react:(n,e)=>n==='시류 표 쿠키'?['happy','......',100]:n==='모둠 스시'||n.includes('참치')||e&&e.tuna?['ok','어, 참치다..',30]:['angry','너네 반은 깜지 100장이야!!',-50]},
  hirashi:{hi:'......',react:(n,e)=>reisen(n,e)?['sad','하......',0]:/김밥|후토마키/.test(n)?['happy','오.',500]:['ok','뭐야.',100]},
  chiri:{hi:'학교에서 장사를<br>해도 되는 건가요~',react:(n,e)=>reisen(n,e)?['ok','에~ 사나기<br>줘야겠다.',0]:['ok','반 애들이랑<br>나눠 먹을게요.',30]},
  izumi:{hi:'와, 맛있겠다!',react:(n,e)=>reisen(n,e)?['sad','음..',0]:hasRice(n,e)?['happy','오오, 맛있다!',50]:['happy','오, 맛있다!',30]},
- hiro:{hi:'나도 하나<br>먹어 보고 싶은데~',react:(n,e)=>reisen(n,e)?['happy','집에 가져가서 먹을게~',100]:sweet(n,e)?['sad','이런 걸 만드는 거였구나..',0]:['ok','고마워~',30]}};
-// Siryu's cookies and the (★) event dishes: a student is delighted whatever she ordered, one in a hundred still gets cross
+ hiro:{hi:'나도 하나<br>먹어 보고 싶은데~',react:(n,e)=>reisen(n,e)?['happy','집에 가져가서 먹을게~',100]:sweet(n,e)?['sad','이런 걸 만드는 거였구나..',0]:['ok','고마워~',30]},
+ // February only; what he does with a dish is in kitsune() below
+ kitsune:{hi:'학생회 사람들과<br>나눠 먹으려고 하는데..~'}};
+// Siryu's cookies and the (★) event dishes, when they are not what was ordered: three students in four are pleased
 const TREATS=['시류 표 쿠키','조니','크리스마스 롤케이크','떡국'];
 // January's limited guests
 const LIMITED=['hirashi','chiri','izumi'],limOn=()=>!!(window.evOn&&window.evOn());
+const away=k=>LIMITED.includes(k)&&!limOn()||k==='kitsune'&&!(window.febOn&&window.febOn());
 const hasRice=(n,e)=>{if(/사시미/.test(n))return false;const m=MENUS.find(m=>m.d===(e&&e.d||baseOf(n)));return !!(m&&m.need.rice)||/밥|초밥|덮밥|스시|후토마키/.test(n)};
 // which base recipe a dish name belongs to
 function baseOf(n){const m=MENUS.find(m=>m.n===n);if(m)return m.d;
@@ -1295,17 +1298,17 @@ const face=o=>o.g?'g_'+o.g:'stu'+o.s;
 function coins(){$('coin').innerHTML='<img src="'+A.coin+'" alt="돈"><span>'+shop.money+'</span>'}
 let guest=null;
 function makeOrder(){
- if(shop.order&&LIMITED.includes(shop.order.g)&&!limOn())shop.order=null;
+ if(shop.order&&away(shop.order.g))shop.order=null;
  if(shop.order&&shop.order.n&&(offSeason(shop.order.n)||shop.order.n==='케첩 토마토 파스타'||shop.order.n==='설탕 햄버그'||badDishes().some(b=>b[1]===shop.order.n)))shop.order=null;
  if(!shop.order){const s=Math.floor(Math.random()*6);
-  if(Math.random()<.2)shop.order={g:rnd(Object.keys(VISITORS).filter(k=>limOn()||!LIMITED.includes(k)))};
+  if(Math.random()<.2)shop.order={g:rnd(Object.keys(VISITORS).filter(k=>!away(k)))};
   else if(Math.random()<.35){const v=variants(),n=rnd(Object.keys(v));shop.order={n,s,src:v[n],v:1}}
   else shop.order={n:pickMenu().n,s};keepShop()}}
 function nextOrder(){
  makeOrder();
  guest={x:250,mode:'come',t:0,dish:null,face:face(shop.order)}}
 function orderBubble(html){const b=$('order');b.innerHTML=html;b.hidden=false}
-function ask(){const o=shop.order;if(o.g)return orderBubble(VISITORS[o.g].hi);const m=MENUS.find(m=>m.n===o.n),src=o.src||(m?A[m.d]:shop.stock[o.n]&&shop.stock[o.n].src);
+function ask(){const o=shop.order;if(o.g)return orderBubble(o.more?'하나 더 줄 수 있을까?':VISITORS[o.g].hi);const m=MENUS.find(m=>m.n===o.n),src=o.src||(m?A[m.d]:shop.stock[o.n]&&shop.stock[o.n].src);
  orderBubble((src?'<img src="'+src+'" alt="">':'')+o.n+' 주세요!')}
 function shelf(){
  const list=Object.entries(shop.stock).filter(([,e])=>e.c>0);
@@ -1333,8 +1336,9 @@ function serve(name){
  const e=shop.stock[name];if(!guest||guest.mode!=='wait'||!e||e.c<1)return;
  const dish=new Image();dish.src=e.src;e.c--;
  // plain recipes pay 30, anything special or a variation 50; the wrong version is taken only half the time
+ if(shop.order.g==='kitsune')return kitsune(name,e,dish);
  const o=shop.order,price=MENUS.some(m=>m.n===name)?30:50,
-  [mode,line,tip]=o.g?VISITORS[o.g].react(name,e):name===o.n?['happy','맛있다!',price]:TREATS.includes(name)?(Math.random()<.01?['angry','이게 뭐야!!',0]:['happy','맛있다!',price]):reisen(name,e)?['gross','우욱..<br>끔찍해..!!',0]:near(o,name,e)&&Math.random()<.5?['happy','오잉, 뭐지?<br>그래도 맛있다!',price]:['angry','이게 뭐야!!',0];
+  [mode,line,tip]=o.g?VISITORS[o.g].react(name,e):name===o.n?['happy','맛있다!',price]:TREATS.includes(name)?(Math.random()<.25?['angry','이게 뭐야!!',0]:['happy','맛있다!',price]):reisen(name,e)?['gross','우욱..<br>끔찍해..!!',0]:near(o,name,e)&&Math.random()<.5?['happy','오잉, 뭐지?<br>그래도 맛있다!',price]:['angry','이게 뭐야!!',0];
  let pay=tip;
  // once in a while Hiro leaves a big tip, whatever he was handed
  if(o.g==='hiro'&&Math.random()<(reisen(name,e)?.1:.03))pay=500;
@@ -1343,6 +1347,15 @@ function serve(name){
  guest={...guest,mode,t:0,dish,take:pay>0||mode==='happy'||mode==='ok',face:mode==='gross'?guest.face+'_x':guest.face};
  orderBubble(line+(pay?'<br>'+(pay>0?'+ ':'- ')+Math.abs(pay)+'원':''));coins();shelf();
  if(pay>0){beep(988);beep(1319,.1,.08);beep(1568,.14,.16)}else{beep(220,.18);beep(165,.24,.18)}}
+// Kitsune: every dish pays, and half the time he asks for one more; only the last one can be the big payment
+function kitsune(name,e,dish){
+ const no=reisen(name)||['tteok','gimbap','jjajang','okono'].includes(e.d||baseOf(name)),dessert=sweet(name,e)||/(전여친|후르츠) 토스트/.test(name),
+  more=!no&&Math.random()<.5,had=shop.order.more,pay=no?0:!more&&Math.random()<(dessert?.5:.1)?10000:1000;
+ shop.money+=pay;if(!e.c)delete shop.stock[name];
+ shop.order=more?{g:'kitsune',more:true}:null;keepShop();
+ if(!more)guest={...guest,mode:no?'ok':'happy',t:0,dish,take:!no};
+ orderBubble((no?'음.. 다음에 다시 올게':more?'하나 더 줄 수 있을까?':dessert||had?'응, 고마워. 잘 먹을게':'이 정도면 충분하려나?')+(pay?'<br>+ '+pay+'원':''));coins();shelf();
+ if(pay){beep(988);beep(1319,.1,.08);beep(1568,.14,.16)}else{beep(220,.18);beep(165,.24,.18)}}
 function openTaste(){state='taste';art=null;flip=null;nextOrder();shelf();view()}
 let tasteAt=0;
 function tasteDraw(put){

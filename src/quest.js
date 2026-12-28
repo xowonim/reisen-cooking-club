@@ -36,7 +36,7 @@ $('quest').onclick=()=>{audio();board(gifted()?'quest':'gift')};
 // a successful run of today's dish (any version of it) counts
 const stock0=stockDish;stockDish=function(){stock0();if(good&&!flip&&menu.n===day().dish){q.made=1;save();dot()}};
 // a classmate who paid counts as one tasting
-const serve0=serve;serve=function(name){const before=shop.money;serve0(name);if(shop.money>before){day().served++;save();dot()}};
+const serve0=serve;serve=function(name){const before=shop.money;serve0(name);if(shop.money>before&&!shop.order){day().served++;save();dot()}};
 const view0=view;view=()=>{view0();$('quest').hidden=state!=='title';dot()};
 $('quest').hidden=state!=='title';dot();
 })();
