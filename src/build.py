@@ -9,9 +9,13 @@ def _uri(path):return 'data:image/png;base64,'+base64.b64encode(open(path,'rb').
 for k in('milk','dark','white','heart','animal','cracker','fondue','luxury','reisen'):A['choco_'+k]=_uri(f'choco_{k}.png')
 for k in('cacao','cbutter','mpowder','vanilla','cacaopowder','goldleaf','cracker','heartmold','animalmold'):A[k]=_uri(f'ing_{k}.png')
 A.update({'g_kitsune':_uri('guest_kitsune.png'),'g_kitsune_b':_uri('guest_kitsune_b.png')})
-# standing like the other guests: their own head and top, on the plain standing legs (no bread, guitar or easel)
+# standing like the other guests: their own head and top on the plain standing legs, turned to face the player (left)
+from PIL import ImageDraw
 def _img(k):return Image.open(io.BytesIO(base64.b64decode(A[k].split(',')[1]))).convert('RGBA')
-for who,pre in dict(reisen='',siryu='s_',atsushi='a_',mamoru='m_',art='r_',yuta='y_').items():
+import os
+if os.environ.get('NEWGUEST'):exec(open('gleft.py').read())
+else:
+ for who,pre in dict(reisen='',siryu='s_',atsushi='a_',mamoru='m_',art='r_',yuta='y_').items():
     for n,sfx in((0,''),(1,'_b')):
         m=_img(pre+'run0');p=Image.new('RGBA',(48,48));top=Image.new('RGBA',(48,48));top.paste(m,((48-m.width)//2,48-m.height))
         if who in('reisen','mamoru'):m=_img(pre+'hula%d'%n);p.paste(m,((48-m.width)//2,48-m.height))

@@ -296,7 +296,8 @@ carbo:'bread shrimp salmon onion mush meat salt butter spinach oil basil cream l
 gimbap:'butter furikake cheese meat fishcake cabbage mayo salt salmon gochujang wasabi tofu mush chili',
 pancake:'whisk muscat berry blueberry cream cheese salt tea ham',
 tteok:'chunjang sauce meat cheese egg onion cabbage garlic ham carrot ramenmen mush mayo sesameoil nori spinach potato rice curry milk cream'}).map(([d,v])=>[d,v.split(' ')]));
-const SURE={sandwich:['pan','oven'],ocha:['barley','oolong']};
+// shown on a timetable, two of each every run
+const SURE={sandwich:['pan','cream','oven','blueberry'],ocha:['barley','oolong']};
 const TOOLS=['knife','pan','oven','whisk','pot','kettle','tongs','spatula','mat'];
 const spare=k=>TOOLS.includes(k)&&!(menu.d==='sandwich'&&['pan','oven'].includes(k))&&!(k in menu.need)&&!(k==='whisk'&&menu.d==='pancake');
 const fits=k=>!(k in menu.need)&&GOOD[menu.d].includes(k);  // recipe ingredients are always counted
@@ -1122,7 +1123,7 @@ function update(dt){
     // at most one ice cube a run, and only in about half of the runs
     else if(iceAt&&t>=iceAt){k='ice';iceAt=0}
     // some extras are too rare to leave to chance: two of each show up every run, on a fixed timetable
-    else if(SURE[menu.d]&&heatN<4&&t>=RUN*(.1+.2*heatN)){k=SURE[menu.d][heatN%2];heatN++}
+    else if(SURE[menu.d]&&heatN<SURE[menu.d].length*2&&t>=RUN*(.05+.8*heatN/(SURE[menu.d].length*2))){k=SURE[menu.d][heatN%SURE[menu.d].length];heatN++}
     else if(junkWait<=0)k=menu.d==='sushi'&&Math.random()<.04?rnd(Object.keys(SUSHI)):rnd(others)}
   if(menu.d==='roll'&&k&&k!=='cookie'&&!(k in menu.need)){const d=new Date(),xmas=d.getMonth()===11&&(d.getDate()===24||d.getDate()===25);if(Math.random()<(xmas?.15:.004))k='holly'}
   // after an odd item on the floor comes a clear slot, so it can always be jumped
