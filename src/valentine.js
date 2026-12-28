@@ -5,12 +5,12 @@ Object.assign(NAME,{cacao:'카카오매스',cbutter:'카카오버터',mpowder:'�
 TOOLS.push('heartmold','animalmold');
 // these stay out of MENUS on purpose: not in the recipe book, never a quest or an order
 const CHOCOS=[
- ['milk','밀크 초콜릿',{cacao:2,cbutter:1,sugar:1,mpowder:2,pot:1,spatula:1}],
- ['dark','다크 초콜릿',{cacao:3,cbutter:1,sugar:1,pot:1,spatula:1}],
- ['white','화이트 초콜릿',{cbutter:2,sugar:2,mpowder:2,vanilla:1,pot:1,spatula:1}],
- ['heart','하트 모양 초콜릿',{cacao:2,cbutter:1,sugar:1,mpowder:1,heartmold:1,pot:1}],
- ['animal','동물 모양 초콜릿',{cacao:1,cbutter:2,sugar:1,mpowder:2,animalmold:1,pot:1}],
- ['cracker','크래커 초콜릿',{cacao:1,cbutter:1,sugar:1,mpowder:1,cracker:3,pot:1}],
+ ['milk','밀크 초콜릿',{cacao:2,butter:1,sugar:1,mpowder:2,pot:1,spatula:1}],
+ ['dark','다크 초콜릿',{cacao:3,butter:1,sugar:1,pot:1,spatula:1}],
+ ['white','화이트 초콜릿',{butter:2,sugar:2,mpowder:2,vanilla:1,pot:1,spatula:1}],
+ ['heart','하트 모양 초콜릿',{cacao:2,butter:1,sugar:1,mpowder:1,heartmold:1,pot:1}],
+ ['animal','동물 모양 초콜릿',{cacao:1,butter:2,sugar:1,mpowder:2,animalmold:1,pot:1}],
+ ['cracker','크래커 초콜릿',{cacao:1,butter:1,sugar:1,mpowder:1,cracker:3,pot:1}],
  ['fondue','치즈 퐁듀',{cacao:2,cream:2,cheese:3,pot:1}],
  ['luxury','고급 명품 초콜릿',{cacao:3,cream:2,butter:1,cacaopowder:1,goldleaf:1,pot:1,whisk:1}]
 ].map(([k,n,need])=>({n,d:'choco_'+k,need,choco:true}));
