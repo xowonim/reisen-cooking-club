@@ -5,18 +5,25 @@ const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};
 const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const pipe=async(u,s)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(s)).arrayBuffer());
-async function pack(){const d={};for(const k of KEYS){const v=localStorage.getItem(k);if(v!==null)d[k]=v}
+const DATA=['record2','taste1','deco1','daily1','gift1'];
+// dish pictures the game already has travel as their name, which keeps the code short enough to send in a chat
+const swap=(v,f)=>JSON.stringify(JSON.parse(v),(k,x)=>typeof x==='string'?f(x):x);
+async function pack(){const d={},names=new Map();for(const k in A)if(!names.has(A[k]))names.set(A[k],k);
+ for(const k of KEYS){let v=localStorage.getItem(k);if(v===null)continue;
+  if(DATA.includes(k))try{v=swap(v,x=>names.has(x)?'@A:'+names.get(x):x)}catch(e){}
+  d[k]=v}
  const u=new TextEncoder().encode(JSON.stringify(d));
- return window.CompressionStream?'RSN1:'+b64(await pipe(u,new CompressionStream('gzip'))):'RSN0:'+b64(u)}
+ return window.CompressionStream?'RSN3:'+b64(await pipe(u,new CompressionStream('gzip'))):'RSN2:'+b64(u)}
 // a code can come from anyone, and its names and pictures end up on the page: refuse anything that is not plain data
 const plain=v=>typeof v==='string'?(v.startsWith('data:')?/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(v):!/[<>"`]/.test(v)):
  !v||typeof v!=='object'||Object.entries(v).every(([k,x])=>plain(k)&&plain(x));
 async function unpack(code){
- const m=code.replace(/\s+/g,'').match(/^RSN([01]):([A-Za-z0-9+/=]+)$/);if(!m)throw 0;
- let u=bytes(m[2]);if(m[1]==='1')u=await pipe(u,new DecompressionStream('gzip'));
+ const m=code.replace(/[\s\u200B-\u200D\uFEFF]+/g,'').match(/RSN([0-3]):([A-Za-z0-9+/=]+)/);if(!m)throw 0;
+ let u=bytes(m[2]);if(m[1]%2)u=await pipe(u,new DecompressionStream('gzip'));
  const d=JSON.parse(new TextDecoder().decode(u)),out={};
- for(const k of KEYS){const v=d[k];if(v===undefined)continue;if(typeof v!=='string')throw 0;
-  if(['record2','taste1','deco1','daily1','gift1'].includes(k)){const o=JSON.parse(v);if(!o||typeof o!=='object'||!plain(o))throw 0}else if(!/^[a-z0-9_-]*$/i.test(v))throw 0;
+ for(const k of KEYS){let v=d[k];if(v===undefined)continue;if(typeof v!=='string')throw 0;
+  if(m[1]>1&&DATA.includes(k))v=swap(v,x=>x.startsWith('@A:')&&Object.hasOwn(A,x.slice(3))?A[x.slice(3)]:x);
+  if(DATA.includes(k)){const o=JSON.parse(v);if(!o||typeof o!=='object'||!plain(o))throw 0}else if(!/^[a-z0-9_-]*$/i.test(v))throw 0;
   out[k]=v}
  if(!out.record2&&!out.taste1&&!out.deco1)throw 0;
  return out}
@@ -45,7 +52,7 @@ function open(){
 function paste(){
  popup('<h3>백업 코드 붙여넣기</h3><textarea id="code" placeholder="여기에 코드를 붙여넣어 주세요" aria-label="백업 코드"></textarea><p id="bad" hidden>코드가 올바르지 않아요</p><div class="row"><button type="button" id="load" class="main">불러오기</button><button type="button" id="infox">닫기</button></div>');
  $('code').oninput=()=>$('bad').hidden=true;
- $('load').onclick=async()=>{let d;try{d=await unpack($('code').value)}catch(e){$('bad').hidden=false;return}
+ $('load').onclick=async()=>{let d;try{d=await unpack($('code').value)}catch(e){$('bad').textContent=/RSN[0-3]:/.test($('code').value)?'코드가 중간에 잘린 것 같아요. 처음부터 끝까지 복사해 주세요':'코드가 올바르지 않아요';$('bad').hidden=false;return}
   popup('<h3>불러올까요?</h3><p>지금 기록은 지워지고<br>코드의 기록으로 바뀌어요</p><div class="row"><button type="button" id="yes" class="main">불러오기</button><button type="button" id="infox">취소</button></div>');
   $('yes').onclick=()=>{try{write(d)}catch(e){flash('저장 공간이 부족해요');return}location.reload()}}}
 $('snd').onclick=open;
