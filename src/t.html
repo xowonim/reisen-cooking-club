@@ -1350,11 +1350,11 @@ function serve(name){
 // Kitsune: every dish pays, and half the time he asks for one more; only the last one can be the big payment
 function kitsune(name,e,dish){
  const no=reisen(name)||['tteok','gimbap','jjajang','okono'].includes(e.d||baseOf(name)),dessert=sweet(name,e)||/(전여친|후르츠) 토스트/.test(name),
-  more=!no&&Math.random()<.5,had=shop.order.more,pay=no?0:!more&&Math.random()<(dessert?.5:.1)?10000:1000;
+  more=!no&&Math.random()<.5,pay=no?0:!more&&Math.random()<(dessert?.5:.1)?10000:1000;
  shop.money+=pay;if(!e.c)delete shop.stock[name];
  shop.order=more?{g:'kitsune',more:true}:null;keepShop();
  if(!more)guest={...guest,mode:no?'ok':'happy',t:0,dish,take:!no};
- orderBubble((no?'음.. 다음에 다시 올게':more?'하나 더 줄 수 있을까?':dessert||had?'응, 고마워. 잘 먹을게':'이 정도면 충분하려나?')+(pay?'<br>+ '+pay+'원':''));coins();shelf();
+ orderBubble((no?'음.. 다음에 다시 올게':more?'하나 더 줄 수 있을까?':dessert?'응, 고마워. 잘 먹을게':'이 정도면 충분하려나?')+(pay?'<br>+ '+pay+'원':''));coins();shelf();
  if(pay){beep(988);beep(1319,.1,.08);beep(1568,.14,.16)}else{beep(220,.18);beep(165,.24,.18)}}
 function openTaste(){state='taste';art=null;flip=null;nextOrder();shelf();view()}
 let tasteAt=0;

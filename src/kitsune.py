@@ -131,7 +131,7 @@ def guest(who,hy=0):
             d.rectangle([x+1,21,x+3,23],fill=(140,142,156,255));d.point((x+1,21),fill=WH)
     if who=='hirashi':d.line([(23,26),(24,26)],fill=K)
     if who=='kitsune':
-        d.line([(22,26),(25,26)],fill=K);d.point((26,25),fill=K)
+        d.line([(23,26),(26,26)],fill=K);d.point((22,25),fill=K)
         for x in(17,26):d.line([(x+1,18),(x+3,18)],fill=(150,140,156,255))
         ink=(30,28,34,255)
         d.rectangle([11,22,11,22],fill=ink);d.point([(12,23),(14,23)],fill=ink)
