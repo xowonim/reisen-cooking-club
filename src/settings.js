@@ -14,18 +14,23 @@ async function pack(){const d={},names=new Map();for(const k in A)if(!names.has(
   d[k]=v}
  const u=new TextEncoder().encode(JSON.stringify(d));
  return window.CompressionStream?'RSN3:'+b64(await pipe(u,new CompressionStream('gzip'))):'RSN2:'+b64(u)}
-// a code can come from anyone, and its names and pictures end up on the page: refuse anything that is not plain data
-const plain=v=>typeof v==='string'?(v.startsWith('data:')?/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(v):!/[<>"`]/.test(v)):
- !v||typeof v!=='object'||Object.entries(v).every(([k,x])=>plain(k)&&plain(x));
+// a code can come from anyone, and its names and pictures end up on the page: strip whatever is not plain data
+// (one odd value must not cost the whole backup, so it is cleaned rather than refused)
+const clean=x=>x.startsWith('data:')?(/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(x)?x:''):x.replace(/[<>"`]/g,'');
+const scrub=o=>typeof o==='string'?clean(o):Array.isArray(o)?o.map(scrub):o&&typeof o==='object'?Object.fromEntries(Object.entries(o).map(([k,v])=>[clean(k),scrub(v)])):o;
+// what went wrong, told apart so it can be reported
+const WHY={1:'백업 코드가 아니에요. RSN으로 시작하는 코드를 붙여넣어 주세요',2:'코드가 중간에 잘린 것 같아요. 처음부터 끝까지 복사해 주세요',3:'이 기기는 업데이트가 필요해요 (iOS 16.4 이상)',4:'코드 안에 기록이 없어요'};
 async function unpack(code){
- const m=code.replace(/[\s\u200B-\u200D\uFEFF]+/g,'').match(/RSN([0-3]):([A-Za-z0-9+/=]+)/);if(!m)throw 0;
- let u=bytes(m[2]);if(m[1]%2)u=await pipe(u,new DecompressionStream('gzip'));
- const d=JSON.parse(new TextDecoder().decode(u)),out={};
- for(const k of KEYS){let v=d[k];if(v===undefined)continue;if(typeof v!=='string')throw 0;
-  if(m[1]>1&&DATA.includes(k))v=swap(v,x=>x.startsWith('@A:')&&Object.hasOwn(A,x.slice(3))?A[x.slice(3)]:x);
-  if(DATA.includes(k)){const o=JSON.parse(v);if(!o||typeof o!=='object'||!plain(o))throw 0}else if(!/^[a-z0-9_-]*$/i.test(v))throw 0;
+ const m=code.replace(/[\s\u200B-\u200D\uFEFF]+/g,'').match(/RSN([0-3]):([A-Za-z0-9+/=]+)/);if(!m)throw 1;
+ if(m[1]%2&&!window.DecompressionStream)throw 3;
+ let d;try{let u=bytes(m[2]);if(m[1]%2)u=await pipe(u,new DecompressionStream('gzip'));d=JSON.parse(new TextDecoder().decode(u))}catch(e){throw 2}
+ const out={};
+ for(const k of KEYS){let v=d[k];if(typeof v!=='string')continue;
+  if(DATA.includes(k)){try{if(m[1]>1)v=swap(v,x=>x.startsWith('@A:')&&Object.hasOwn(A,x.slice(3))?A[x.slice(3)]:x);
+    const o=JSON.parse(v);if(!o||typeof o!=='object')continue;v=JSON.stringify(scrub(o))}catch(e){continue}}
+  else if(!/^[a-z0-9_-]*$/i.test(v))continue;
   out[k]=v}
- if(!out.record2&&!out.taste1&&!out.deco1)throw 0;
+ if(!out.record2&&!out.taste1&&!out.deco1)throw 4;
  return out}
 function write(d){const old={};for(const k of KEYS)old[k]=localStorage.getItem(k);
  const put=x=>{for(const k of KEYS)localStorage.removeItem(k);for(const k of KEYS)if(x[k]!=null)localStorage.setItem(k,x[k])};
@@ -52,7 +57,7 @@ function open(){
 function paste(){
  popup('<h3>백업 코드 붙여넣기</h3><textarea id="code" placeholder="여기에 코드를 붙여넣어 주세요" aria-label="백업 코드"></textarea><p id="bad" hidden>코드가 올바르지 않아요</p><div class="row"><button type="button" id="load" class="main">불러오기</button><button type="button" id="infox">닫기</button></div>');
  $('code').oninput=()=>$('bad').hidden=true;
- $('load').onclick=async()=>{let d;try{d=await unpack($('code').value)}catch(e){$('bad').textContent=/RSN[0-3]:/.test($('code').value)?'코드가 중간에 잘린 것 같아요. 처음부터 끝까지 복사해 주세요':'코드가 올바르지 않아요';$('bad').hidden=false;return}
+ $('load').onclick=async()=>{let d;try{d=await unpack($('code').value)}catch(e){$('bad').textContent=WHY[e]||'불러오지 못했어요 ('+e+')';$('bad').hidden=false;return}
   popup('<h3>불러올까요?</h3><p>지금 기록은 지워지고<br>코드의 기록으로 바뀌어요</p><div class="row"><button type="button" id="yes" class="main">불러오기</button><button type="button" id="infox">취소</button></div>');
   $('yes').onclick=()=>{try{write(d)}catch(e){flash('저장 공간이 부족해요');return}location.reload()}}}
 $('snd').onclick=open;
