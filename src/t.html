@@ -1267,14 +1267,8 @@ const VISITORS={
  chiri:{hi:'학교에서 장사를<br>해도 되는 건가요~',react:(n,e)=>reisen(n,e)?['ok','에~ 사나기<br>줘야겠다.',0]:['ok','반 애들이랑<br>나눠 먹을게요.',30]},
  izumi:{hi:'와, 맛있겠다!',react:(n,e)=>reisen(n,e)?['sad','음..',0]:hasRice(n,e)?['happy','오오, 맛있다!',50]:['happy','오, 맛있다!',30]},
  hiro:{hi:'나도 하나<br>먹어 보고 싶은데~',react:(n,e)=>reisen(n,e)?['happy','집에 가져가서 먹을게~',100]:sweet(n,e)?['sad','이런 걸 만드는 거였구나..',0]:['ok','고마워~',30]}};
-// Siryu's cookies and the (★) event dishes: almost anyone is delighted, one in a hundred still gets cross
+// Siryu's cookies and the (★) event dishes: a student is delighted whatever she ordered, one in a hundred still gets cross
 const TREATS=['시류 표 쿠키','조니','크리스마스 롤케이크','떡국'];
-const THANKS={sanae:'정말 맛있어요,<br>최고예요..!',subaru:'⋯⋯.',hirashi:'오.',chiri:'반 애들이랑<br>나눠 먹을게요.',izumi:'오, 맛있다!',hiro:'고마워~'};
-function treatReact(o,name,e,price){
- if(Math.random()<.01)return['angry',o.g==='subaru'?'너네 반은 깜지 100장이야!!':'이게 뭐야!!',0];
- if(!o.g)return['happy','맛있다!',price];
- const[m,line,tip]=VISITORS[o.g].react(name,e);
- return['happy',m==='happy'||m==='ok'?line:THANKS[o.g],Math.max(tip,price)]}
 // January's limited guests
 const LIMITED=['hirashi','chiri','izumi'],limOn=()=>!!(window.evOn&&window.evOn());
 const hasRice=(n,e)=>{const m=MENUS.find(m=>m.d===(e&&e.d||baseOf(n)));return !!(m&&m.need.rice)||/밥|초밥|덮밥|스시|후토마키/.test(n)};
@@ -1327,7 +1321,7 @@ function serve(name){
  const dish=new Image();dish.src=e.src;e.c--;
  // plain recipes pay 30, anything special or a variation 50; the wrong version is taken only half the time
  const o=shop.order,price=MENUS.some(m=>m.n===name)?30:50,
-  [mode,line,tip]=TREATS.includes(name)?treatReact(o,name,e,price):o.g?VISITORS[o.g].react(name,e):reisen(name,e)?['gross','우욱..<br>끔찍해..!!',0]:name===o.n?['happy','맛있다!',price]:near(o,name,e)&&Math.random()<.5?['happy','오잉, 뭐지?<br>그래도 맛있다!',price]:['angry','이게 뭐야!!',0];
+  [mode,line,tip]=o.g?VISITORS[o.g].react(name,e):TREATS.includes(name)?(Math.random()<.01?['angry','이게 뭐야!!',0]:['happy','맛있다!',price]):reisen(name,e)?['gross','우욱..<br>끔찍해..!!',0]:name===o.n?['happy','맛있다!',price]:near(o,name,e)&&Math.random()<.5?['happy','오잉, 뭐지?<br>그래도 맛있다!',price]:['angry','이게 뭐야!!',0];
  let pay=tip;
  // once in a while Hiro leaves a big tip, whatever he was handed
  if(o.g==='hiro'&&Math.random()<(reisen(name,e)?.1:.03))pay=500;
