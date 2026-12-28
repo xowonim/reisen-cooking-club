@@ -399,8 +399,8 @@ function peekOrder(){
  shop.peek=(shop.peek||0)+1;shop.peekAt=shop.peekAt||1+Math.floor(Math.random()*5);
  if(shop.peek<shop.peekAt){keepShop();return null}
  makeOrder();
- // teachers don't ask for a dish, so with one waiting she reads the student who comes after
- const o=shop.order.g?shop.next||(shop.next=studentOrder()):shop.order;
+ const o=shop.order;
+ if(o.g){keepShop();return null} // teachers don't ask for a dish: hold the turn for the next student
  const d=baseOf(o.n)||(o.n.endsWith(' 라멘')?'ramen':null),m=MENUS.find(x=>x.n===o.n)||MENUS.find(x=>x.d===d);
  if(!m){keepShop();return null}
  shop.peek=0;shop.peekAt=0;keepShop();return{m}} // variants and specials come up as their base dish, under its own name
@@ -1292,16 +1292,10 @@ let guest=null;
 function makeOrder(){
  if(shop.order&&LIMITED.includes(shop.order.g)&&!limOn())shop.order=null;
  if(shop.order&&shop.order.n&&(offSeason(shop.order.n)||shop.order.n==='케첩 토마토 파스타'||shop.order.n==='설탕 햄버그'||badDishes().some(b=>b[1]===shop.order.n)))shop.order=null;
- const n=shop.next;if(n&&(offSeason(n.n)||badDishes().some(b=>b[1]===n.n)))shop.next=null;
- if(!shop.order){
-  if(shop.next){shop.order=shop.next;shop.next=null} // the student Reisen already read
-  else if(Math.random()<.2)shop.order={g:rnd(Object.keys(VISITORS).filter(k=>limOn()||!LIMITED.includes(k)))};
-  else shop.order=studentOrder();
-  keepShop()}}
-function studentOrder(){
- const s=Math.floor(Math.random()*6);
- if(Math.random()<.35){const v=variants(),n=rnd(Object.keys(v));return{n,s,src:v[n],v:1}}
- return{n:pickMenu().n,s}}
+ if(!shop.order){const s=Math.floor(Math.random()*6);
+  if(Math.random()<.2)shop.order={g:rnd(Object.keys(VISITORS).filter(k=>limOn()||!LIMITED.includes(k)))};
+  else if(Math.random()<.35){const v=variants(),n=rnd(Object.keys(v));shop.order={n,s,src:v[n],v:1}}
+  else shop.order={n:pickMenu().n,s};keepShop()}}
 function nextOrder(){
  makeOrder();
  guest={x:250,mode:'come',t:0,dish:null,face:face(shop.order)}}
