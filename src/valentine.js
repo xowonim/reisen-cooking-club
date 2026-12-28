@@ -19,18 +19,16 @@ for(const m of CHOCOS)GOOD[m.d]=[];
 for(const k of [...CHOCOS.map(m=>m.d),OWN.d])img['x_'+k+'_e']=img.x_friedrice_e;
 // any chocolate that goes wrong, for whatever reason, is Reisen's own
 const ruin0=ruin;ruin=missing=>menu.choco?{dish:OWN.d,name:OWN.n}:ruin0(missing);
-// turn about: one chocolate, one dish
-const turn=()=>{try{return localStorage.getItem('choco27')!=='0'}catch(e){return true}};
-let lastChoco=null;
+// chocolate is only made from the Valentine's screen; the main game keeps to the usual dishes
+let making=false,lastChoco=null;
 const intro0=intro;
-intro=()=>{if(!on()||!turn())return intro0();
+intro=()=>{if(!on()||!making)return intro0();
  audio();menu=lastChoco=rnd(CHOCOS.filter(m=>m!==lastChoco));reset();state='intro';
  $('intro').innerHTML='<strong>오늘의 요리~!</strong><img class="dish" src="'+A[menu.d]+'" alt=""><div>'+menu.n+'</div><ul>'+Object.entries(menu.need).map(([k,n])=>'<li><img src="'+A[k]+'" alt="">'+NAME[k]+'<br>x '+n+'</li>').join('')+'</ul>';
  $('act').textContent='달리기 시작';view();beep(659);beep(880,.15,.1)};
 // chocolate goes on its own shelf
 const stock0=stockDish;
 stockDish=function(){
- if(on())try{localStorage.setItem('choco27',menu.choco?'0':'1')}catch(e){}
  if(!menu.choco)return stock0();
  const name=good?menu.n:OWN.n,m=img[good?menu.d:OWN.d];if(!m||!m.width)return;
  const c=document.createElement('canvas');c.width=48;c.height=32;c.getContext('2d').drawImage(m,0,0);
@@ -85,8 +83,10 @@ openTaste=()=>{vmode=false;open0()};
 $('tbtn').onclick=()=>openTaste();
 const b=document.createElement('button');b.id='vday';b.type='button';b.textContent='발렌타인데이';b.hidden=true;$('stage').appendChild(b);
 b.onclick=()=>{if(!on())return;audio();vmode=true;open0();document.querySelector('h1').textContent='발렌타인데이'};
+const mk=document.createElement('button');mk.id='mkchoco';mk.type='button';mk.textContent='초콜릿 만들기!';mk.hidden=true;$('shelf').after(mk);
+mk.onclick=()=>{if(!on())return;audio();vmode=false;making=true;$('order').hidden=true;intro()};
 const view0=view;
-view=()=>{view0();b.hidden=!(state==='title'&&on());if(state!=='taste')vmode=false;else if(vmode)document.querySelector('h1').textContent='발렌타인데이'};
+view=()=>{view0();mk.hidden=!(state==='taste'&&vmode);if(state==='title')making=false;b.hidden=!(state==='title'&&on());if(state!=='taste')vmode=false;else if(vmode)document.querySelector('h1').textContent='발렌타인데이'};
 // an app left open across the start of February
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&state==='title')b.hidden=!on()});
 })();

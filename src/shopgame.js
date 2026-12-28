@@ -12,17 +12,18 @@ const EVENTS=[{from:new Date(2027,0,1,9),to:new Date(2027,1,1),five:['shrine','c
  {from:new Date(2027,1,1,9),to:new Date(2027,2,1),five:['val','kira'],name:'발렌타인데이',date:'2/1 ~ 2/28',top:'#fff0f4',body:['#f8c4d0','#c97a8c','#e09aaa','#8a4a5c']}];
 const event=()=>{const d=now_();return EVENTS.find(e=>d>=e.from&&d<e.to)};
 const evOn=()=>event()===EVENTS[0];window.evOn=evOn;window.febOn=()=>event()===EVENTS[1];
-// January's banners: a popup the first time the game is open during the event, and a small one over the title screen
-const nySeen=()=>{try{return !!localStorage.getItem('ny27pop')}catch(e){return false}};
-let nyShown=false;
-function nyView(){const on=evOn(),h1=document.querySelector('h1'),st=$('stage');let m=$('nymini');
- if(!on||state!=='title'){if(m)m.hidden=true}
- else{if(!m){m=document.createElement('img');m.id='nymini';m.src='ny-mini.png';m.alt='기간 한정 새해 인사 1.1 ~ 1.31';st.appendChild(m)}
+// event banners: a popup the first time the game is open during an event, and a small one over the title screen
+const BANNERS=[{key:'ny27pop',pre:'ny',name:'새해 인사',date:'1.1 ~ 1.31'},{key:'val27pop',pre:'val',name:'발렌타인데이',date:'2.1 ~ 2.28'}];
+const popped={},seenPop=k=>{try{return !!localStorage.getItem(k)}catch(e){return false}};
+function nyView(){const E=event(),B=E&&BANNERS[EVENTS.indexOf(E)],h1=document.querySelector('h1'),st=$('stage');let m=$('nymini');
+ if(!B||state!=='title'){if(m)m.hidden=true}
+ else{if(!m){m=document.createElement('img');m.id='nymini';st.appendChild(m)}
+  if(m.dataset.pre!==B.pre){m.dataset.pre=B.pre;m.src=B.pre+'-mini.png';m.alt='기간 한정 '+B.name+' '+B.date}
   m.hidden=false;if(innerHeight<=730)h1.style.top='38px';
   m.style.height=Math.max(0,Math.min(44,st.getBoundingClientRect().top-h1.getBoundingClientRect().bottom-9))+'px'}
- if(on&&state==='title'&&!nyShown&&!nySeen()){nyShown=true;const d=document.createElement('div');d.id='ny';d.setAttribute('role','dialog');d.setAttribute('aria-label','새해 인사 이벤트');
-  d.innerHTML='<div><img src="ny-banner.png" alt="새해 인사 기간 한정 이벤트 1.1 ~ 1.31"><button type="button">닫기</button></div>';
-  d.querySelector('button').onclick=()=>{try{localStorage.setItem('ny27pop','1')}catch(e){}d.remove()};
+ if(B&&state==='title'&&!popped[B.key]&&!seenPop(B.key)&&!$('ny')){popped[B.key]=true;const d=document.createElement('div');d.id='ny';d.setAttribute('role','dialog');d.setAttribute('aria-label',B.name+' 이벤트');
+  d.innerHTML='<div><img src="'+B.pre+'-banner.png" alt="'+B.name+' 기간 한정 이벤트 '+B.date+'"><button type="button">닫기</button></div>';
+  d.querySelector('button').onclick=()=>{try{localStorage.setItem(B.key,'1')}catch(e){}d.remove()};
   document.body.appendChild(d)}}
 window.nyView=nyView;
 // an app left open across 9 o'clock still gets them
