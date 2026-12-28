@@ -1,0 +1,91 @@
+// February: chocolate takes turns with the usual dishes, and a Valentine's corner where only chocolate is handed out
+(()=>{
+const on=()=>!!(window.febOn&&window.febOn());
+Object.assign(NAME,{cacao:'카카오매스',cbutter:'카카오버터',mpowder:'분유',vanilla:'바닐라',cacaopowder:'카카오가루',goldleaf:'금박',cracker:'크래커',heartmold:'하트 틀',animalmold:'동물 틀'});
+TOOLS.push('heartmold','animalmold');
+// these stay out of MENUS on purpose: not in the recipe book, never a quest or an order
+const CHOCOS=[
+ ['milk','밀크 초콜릿',{cacao:2,cbutter:1,sugar:1,mpowder:2,pot:1,spatula:1}],
+ ['dark','다크 초콜릿',{cacao:3,cbutter:1,sugar:1,pot:1,spatula:1}],
+ ['white','화이트 초콜릿',{cbutter:2,sugar:2,mpowder:2,vanilla:1,pot:1,spatula:1}],
+ ['heart','하트 모양 초콜릿',{cacao:2,cbutter:1,sugar:1,mpowder:1,heartmold:1,pot:1}],
+ ['animal','동물 모양 초콜릿',{cacao:1,cbutter:2,sugar:1,mpowder:2,animalmold:1,pot:1}],
+ ['cracker','크래커 초콜릿',{cacao:1,cbutter:1,sugar:1,mpowder:1,cracker:3,pot:1}],
+ ['fondue','치즈 퐁듀',{cacao:2,cream:2,cheese:3,pot:1}],
+ ['luxury','고급 명품 초콜릿',{cacao:3,cream:2,butter:1,cacaopowder:1,goldleaf:1,pot:1,whisk:1}]
+].map(([k,n,need])=>({n,d:'choco_'+k,need,choco:true}));
+const OWN={d:'choco_reisen',n:'레이센표 초콜릿'};
+for(const m of CHOCOS)GOOD[m.d]=[];
+for(const k of [...CHOCOS.map(m=>m.d),OWN.d])img['x_'+k+'_e']=img.x_friedrice_e;
+// any chocolate that goes wrong, for whatever reason, is Reisen's own
+const ruin0=ruin;ruin=missing=>menu.choco?{dish:OWN.d,name:OWN.n}:ruin0(missing);
+// turn about: one chocolate, one dish
+const turn=()=>{try{return localStorage.getItem('choco27')!=='0'}catch(e){return true}};
+let lastChoco=null;
+const intro0=intro;
+intro=()=>{if(!on()||!turn())return intro0();
+ audio();menu=lastChoco=rnd(CHOCOS.filter(m=>m!==lastChoco));reset();state='intro';
+ $('intro').innerHTML='<strong>오늘의 요리~!</strong><img class="dish" src="'+A[menu.d]+'" alt=""><div>'+menu.n+'</div><ul>'+Object.entries(menu.need).map(([k,n])=>'<li><img src="'+A[k]+'" alt="">'+NAME[k]+'<br>x '+n+'</li>').join('')+'</ul>';
+ $('act').textContent='달리기 시작';view();beep(659);beep(880,.15,.1)};
+// chocolate goes on its own shelf
+const stock0=stockDish;
+stockDish=function(){
+ if(on())try{localStorage.setItem('choco27',menu.choco?'0':'1')}catch(e){}
+ if(!menu.choco)return stock0();
+ const name=good?menu.n:OWN.n,m=img[good?menu.d:OWN.d];if(!m||!m.width)return;
+ const c=document.createElement('canvas');c.width=48;c.height=32;c.getContext('2d').drawImage(m,0,0);
+ const e=shop.stock[name]||(shop.stock[name]={c:0});e.c++;e.src=c.toDataURL();e.d=good?menu.d:OWN.d;e.choco=true;keepShop()};
+
+// ---- the Valentine corner: the tasting corner with another crowd ----
+const HATE='레이센표 초콜릿';
+// [came, what she likes, anything else, Reisen's own]
+const WHO={
+ reisen:{like:['밀크 초콜릿'],say:['초콜릿 하나 주면<br>안 잡아 먹지~','아싸','감사요~','너가 먼저 먹어봐']},
+ siryu:{like:['동물 모양 초콜릿'],say:['내가 만들어줘야 할 판에..','고마워, 잘 먹을게','고마워','하아..<br>요리부실 1주일 출입 금지야'],own:'angry'},
+ atsushi:{like:['치즈 퐁듀'],say:['난 초콜릿 안 받아','와 이걸 구현해내네','에휴.. 이 놈의 인기란','.. 진심이냐, 너?!'],own:'angry'},
+ mamoru:{like:['화이트 초콜릿'],say:['초콜릿 교환 하실래요?','정말 감사합니다..!','감사합니다!','.. 부장 선배한테 안 걸리나요?']},
+ art:{like:['크래커 초콜릿'],say:['나도 줘','감사','감사','감사'],ownPay:100},
+ yuta:{like:['하트 모양 초콜릿'],say:['아이리쨩이 주는 거 아니면<br>관심 없거든? ;','아이리쨩 줘야겠다..!','흥','?']},
+ sanae:{like:['동물 모양 초콜릿','하트 모양 초콜릿'],say:['벌써 발렌타인데이군요..!','와아..! 정말 귀여워 보여요..!','감사합니다..!','에.. 어.. 으엇.. ㅜㅜ'],own:'sad'},
+ subaru:{like:[],say:['내가 이거 접으라고 했지','','저리 안 치워?!','...... 너희는 학년 전체 깜지야'],all:0,mode:'angry',own:'angry'},
+ hiro:{like:[HATE],say:['나도 받아볼 수 있을까~','집 가서 먹을게~','고마워~','']},
+ hirashi:{like:[],say:['뭐냐','오','?','......'],all:1000},
+ chiri:{like:[],say:['앗, 발렌타인데이군요','','음.. 일단 감사해요','음.. 마음만 받을게요'],all:100,keep:true},
+ izumi:{like:['다크 초콜릿'],say:['우와~ 초콜릿이당','감사합니다 ㅎㅎ','감사합니다~','헉']},
+ kitsune:{like:['고급 명품 초콜릿'],say:['한창 바쁜가 보네~','앗, 챙겨줘서 고마워','소중히 간직할게','노력의 흔적이 선명하네']}};
+function answer(id,name){
+ const w=WHO[id],liked=w.like.includes(name);
+ if(name===HATE&&!liked)return{mode:w.own||'ok',line:w.say[3],pay:w.ownPay||0,take:!w.keep&&(w.own||'ok')!=='angry'};
+ if(w.all!==undefined)return{mode:w.mode||(w.all>=1000?'happy':'ok'),line:id==='hirashi'?rnd([w.say[1],w.say[2]]):w.say[2],pay:w.all,take:w.mode!=='angry'};
+ return{mode:liked?'happy':'ok',line:w.say[liked?1:2],pay:liked?1000:100,take:true}}
+let vmode=false,last='';
+const order0=nextOrder;
+nextOrder=()=>{if(!vmode)return order0();
+ const id=rnd(Object.keys(WHO).filter(k=>k!==who.id&&k!==last));last=id;
+ guest={x:250,mode:'come',t:0,dish:null,face:'g_'+id,v:id}};
+const ask0=ask;ask=()=>vmode?orderBubble(WHO[guest.v].say[0]):ask0();
+const serve0=serve;
+serve=name=>{if(!vmode)return serve0(name);
+ const e=shop.stock[name];if(!guest||guest.mode!=='wait'||!e||!e.choco||e.c<1)return;
+ const dish=new Image();dish.src=e.src;e.c--;if(!e.c)delete shop.stock[name];
+ const r=answer(guest.v,name);shop.money+=r.pay;keepShop();
+ guest={...guest,mode:r.mode,t:0,dish,take:r.take};
+ orderBubble(r.line+(r.pay?'<br>+ '+r.pay+'원':''));coins();shelf();
+ if(r.pay){beep(988);beep(1319,.1,.08);beep(1568,.14,.16)}else{beep(220,.18);beep(165,.24,.18)}};
+// each corner shows only its own things
+const shelf0=shelf;
+shelf=()=>{const all=shop.stock;shop.stock=Object.fromEntries(Object.entries(all).filter(([,e])=>!!e.choco===vmode));
+ const mine=shop.stock;shelf0();shop.stock=all;
+ if(vmode&&!Object.values(mine).some(e=>e.c>0))$('shelf').innerHTML='<p>아직 만들어 둔 초콜릿이 없어요</p>'};
+const variants0=variants;
+variants=()=>{const v=variants0();for(const [n,e] of Object.entries(shop.stock))if(e.choco)delete v[n];return v};
+const open0=openTaste;
+openTaste=()=>{vmode=false;open0()};
+$('tbtn').onclick=()=>openTaste();
+const b=document.createElement('button');b.id='vday';b.type='button';b.textContent='발렌타인데이';b.hidden=true;$('stage').appendChild(b);
+b.onclick=()=>{if(!on())return;audio();vmode=true;open0();document.querySelector('h1').textContent='발렌타인데이'};
+const view0=view;
+view=()=>{view0();b.hidden=!(state==='title'&&on());if(state!=='taste')vmode=false;else if(vmode)document.querySelector('h1').textContent='발렌타인데이'};
+// an app left open across the start of February
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&state==='title')b.hidden=!on()});
+})();

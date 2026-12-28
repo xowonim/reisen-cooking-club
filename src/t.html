@@ -137,6 +137,7 @@ body.run #act{padding-block:30px;font-size:26px}
 #talk.love{left:16%;line-height:0;padding:7px 8px 5px}#talk.love svg{display:block}
 #info .say:empty{min-width:36px;height:22px}
 #mart{position:absolute;left:10px;bottom:10px;width:88px;height:40px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0;font-size:16px;background:var(--card);box-shadow:none}
+#vday{position:absolute;right:10px;bottom:10px;height:40px;padding:0 10px;font-size:15px;background:#ffd9e2;box-shadow:none}#vday[hidden]{display:none}
 #martui{display:flex;flex-direction:column;gap:10px}
 #martui .big{width:100%;font-size:21px;padding:11px;background:var(--card)}
 #martui .big small{display:block;font-size:14px;margin-top:2px}
@@ -1008,7 +1009,7 @@ function jeonOf(src,burnt){
  const out=mk(),o=out.getContext('2d');const ov=(col,rx,ry,cy)=>{o.fillStyle=col;for(let j=Math.ceil(cy-ry);j<=cy+ry;j++){const w=rx*Math.sqrt(Math.max(0,1-((j-cy)/ry)**2)),l=Math.round(23.5-w);o.fillRect(l,j,Math.round(23.5+w)-l+1,1)}};
  ov('#4a2e26',23.5,10,21.5);ov('#fffaf4',22.5,9,21.5);ov('#e4d8d0',19,6.5,22);o.drawImage(c,0,-1);return out}
 function flipStart(){
- flip=null;if(who.id!=='atsushi'||art==='tower')return;
+ flip=null;if(who.id!=='atsushi'||art==='tower'||menu.choco)return;
  const shown=(good?art:fail.art||fail.dish)||menu.d;
  flip={at:performance.now(),img:jeonOf(typeof shown==='string'?img[shown]:shown,!good),name:$('msg').textContent+' 부침',step:0}}
 function flipDraw(put){
@@ -1054,9 +1055,9 @@ function finish(){
   // strawberry and blueberry together stay Reisen's own curry
   if(!(eaten.includes('berry')&&eaten.includes('blueberry')))sour={dish:menu.d,art:r.art,name:/딸기|블루베리|머스캣/.test(r.name)?r.name:NAME[fruit]+' '+menu.n}}
  // only a tool forgotten: still a failure, but it looks and reads like the finished dish
- if(!good&&!sour&&miss4.length&&miss4.every(k=>TOOLS.includes(k))&&cookies>0&&!poisoned&&weird<=cookies&&!trip()){const r=treat();sour={dish:menu.d,art:r.art,name:r.name}}
+ if(!good&&!sour&&!menu.choco&&miss4.length&&miss4.every(k=>TOOLS.includes(k))&&cookies>0&&!poisoned&&weird<=cookies&&!trip()){const r=treat();sour={dish:menu.d,art:r.art,name:r.name}}
  // soy sauce and ice together are always shoyugori, whatever the dish (a signature recipe still wins)
- if(!sig&&eaten.includes('ice')&&(got.soy>0||eaten.includes('soy')||extras.includes('soy'))){good=false;sour={dish:'fail7',name:'쇼유고리'}}
+ if(!sig&&!menu.choco&&eaten.includes('ice')&&(got.soy>0||eaten.includes('soy')||extras.includes('soy'))){good=false;sour={dish:'fail7',name:'쇼유고리'}}
  if(good){const x=sig?sig():pesto()?{art:img.pesto,name:'바질 페스토 파스타'}:eomuk()?{art:img.eomuk,name:'어묵볶이'}:hamToast()?{art:img.hamtoast,name:'햄치즈토스트'}:treat();art=x.art;$('msg').innerHTML='<b>'+x.name+'</b>'}
  else{fail=sour||ruin(miss4);
   if(menu.d==='sandwich'&&heated()&&fail.dish!=='fail7')fail={dish:fail.dish,art:toasted((typeof fail.art==='string'?img[fail.art]:fail.art)||img[fail.dish]),name:toastName(fail.name)};

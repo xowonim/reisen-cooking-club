@@ -4,6 +4,19 @@ from PIL import Image
 A=json.load(open('a.json'))
 # January's limited guests
 A.update({'g_'+k:'data:image/png;base64,'+base64.b64encode(open(f'guest_{k}.png','rb').read()).decode() for k in('hirashi','chiri','izumi','hirashi_b','chiri_b','izumi_b')})
+# February: chocolates, what goes into them, Kitsune, and the classmates you play as standing in as guests
+def _uri(path):return 'data:image/png;base64,'+base64.b64encode(open(path,'rb').read()).decode()
+for k in('milk','dark','white','heart','animal','cracker','fondue','luxury','reisen'):A['choco_'+k]=_uri(f'choco_{k}.png')
+for k in('cacao','cbutter','mpowder','vanilla','cacaopowder','goldleaf','cracker','heartmold','animalmold'):A[k]=_uri(f'ing_{k}.png')
+A.update({'g_kitsune':_uri('guest_kitsune.png'),'g_kitsune_b':_uri('guest_kitsune_b.png')})
+# standing like the other guests: their own head and top, on the plain standing legs (no bread, guitar or easel)
+def _img(k):return Image.open(io.BytesIO(base64.b64decode(A[k].split(',')[1]))).convert('RGBA')
+for who,pre in dict(reisen='',siryu='s_',atsushi='a_',mamoru='m_',art='r_',yuta='y_').items():
+    for n,sfx in((0,''),(1,'_b')):
+        m=_img(pre+'run0');p=Image.new('RGBA',(48,48));top=Image.new('RGBA',(48,48));top.paste(m,((48-m.width)//2,48-m.height))
+        if who in('reisen','mamoru'):m=_img(pre+'hula%d'%n);p.paste(m,((48-m.width)//2,48-m.height))
+        else:p.paste(_img('m_hula0').crop((0,39,48,48)),(0,39));p.alpha_composite(top.crop((0,0,48,39-n)),(0,n))
+        f=io.BytesIO();p.save(f,'PNG');A['g_'+who+sfx]='data:image/png;base64,'+base64.b64encode(f.getvalue()).decode()
 # dishes with missing ingredients: one sprite per combination ('x_dish_mask'), plus the empty plate ('x_dish_e')
 from missart import RULES,draw,empty
 def uri(im):
@@ -24,7 +37,7 @@ for k,m in sorted(ims.items(),key=lambda kv:-kv[1].height):
 sheet=Image.new('RGBA',(W,y+row))
 for k,(l,t,w,h) in box.items():sheet.paste(ims[k],(l,t))
 o=io.BytesIO();sheet.save(o,'PNG',optimize=True)
-s=open('t.html').read().replace('/*SHOP*/',open('themes.js').read()+open('shopgame.js').read()+open('settings.js').read()+open('quest.js').read()).replace('/*SHEET*/','data:image/png;base64,'+base64.b64encode(o.getvalue()).decode()).replace('/*BOX*/',json.dumps(box,separators=(',',':')))
+s=open('t.html').read().replace('/*SHOP*/',open('themes.js').read()+open('shopgame.js').read()+open('settings.js').read()+open('quest.js').read()+open('valentine.js').read()).replace('/*SHEET*/','data:image/png;base64,'+base64.b64encode(o.getvalue()).decode()).replace('/*BOX*/',json.dumps(box,separators=(',',':')))
 open('chars.txt','w').write(s.split('const SHEET=')[0]+s[s.index('const img='):]+''.join(map(chr,range(32,127))))
 s=s.replace('/*FONT*/',"@font-face{font-family:'DanpungSaemmul';src:url(fonts/body.woff2) format('woff2');font-weight:400;font-display:swap}\n@font-face{font-family:'PixelFull13';src:url(fonts/title.woff2) format('woff2');font-weight:400;font-display:swap}")
 open('reisen-cooking-club.html','w').write(s)

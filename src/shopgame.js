@@ -4,10 +4,14 @@ const O='#4a2e26';
 const disc=(x,y,r,c)=>{for(let j=-r;j<=r;j++){const w=Math.round(Math.sqrt(r*r-j*j+r*.8));R(c,x-w,y+j,w*2+1,1)}};
 const box=(x,y,w,h,c,o=O)=>{R(o,x+1,y,w-2,h);R(o,x,y+1,w,h-2);R(c,x+1,y+1,w-2,h-2)};
 const PARTS=['wall','floor','table','decor','curtain','cab'],PNAME={wall:'벽지',floor:'바닥재',table:'테이블',decor:'벽장식',curtain:'커튼',cab:'서랍'};
-const FOUR=['siryu','atsushi','mamoru','art','yuta'],THREE=['box','school','ramen','konbini','lab','studio'],SETS=['reisen','shrine','chiri',...FOUR,...THREE];
+const FOUR=['siryu','atsushi','mamoru','art','yuta'],THREE=['box','school','ramen','konbini','lab','studio'],SETS=['reisen','shrine','chiri','val','kira',...FOUR,...THREE];
 const PRICE=100,TEN=1000,RATE4=.15,BACK={3:10,4:20,5:30};
-const FIVE=['shrine','chiri'],LIM={5:.1,4:.3},now_=()=>new Date();
-const evOn=()=>{const d=now_();return d>=new Date(2027,0,1,9)&&d<new Date(2027,1,1)};window.evOn=evOn;
+const FIVE_ALL=['shrine','chiri','val','kira'],LIM={5:.1,4:.3},now_=()=>new Date();
+// the limited capsule runs January and February, each with its own two 5-star themes; evOn is January alone
+const EVENTS=[{from:new Date(2027,0,1,9),to:new Date(2027,1,1),five:['shrine','chiri'],name:'새해 인사',date:'1/1 ~ 1/31',top:'#fff6e0',body:['#f4b4bc','#f08a94','#f8a8b0','#d06a78']},
+ {from:new Date(2027,1,1,9),to:new Date(2027,2,1),five:['val','kira'],name:'발렌타인데이',date:'2/1 ~ 2/28',top:'#fff0f4',body:['#f8c4d0','#c97a8c','#e09aaa','#8a4a5c']}];
+const event=()=>{const d=now_();return EVENTS.find(e=>d>=e.from&&d<e.to)};
+const evOn=()=>event()===EVENTS[0];window.evOn=evOn;window.febOn=()=>event()===EVENTS[1];
 // January's banners: a popup the first time the game is open during the event, and a small one over the title screen
 const nySeen=()=>{try{return !!localStorage.getItem('ny27pop')}catch(e){return false}};
 let nyShown=false;
@@ -24,7 +28,7 @@ window.nyView=nyView;
 // an app left open across 9 o'clock still gets them
 addEventListener('resize',nyView);document.addEventListener('visibilitychange',()=>{if(!document.hidden)nyView()});setInterval(()=>{if(state==='title')nyView()},20000);
 let lim=false;
-const stars=t=>['shrine','chiri'].includes(t)?5:FOUR.includes(t)?4:3;
+const stars=t=>FIVE_ALL.includes(t)?5:FOUR.includes(t)?4:3;
 const deco={own:{},use:{}};
 try{Object.assign(deco,JSON.parse(localStorage.getItem('deco1')||'{}'))}catch(e){}
 const keep=()=>{try{localStorage.setItem('deco1',JSON.stringify(deco))}catch(e){}};
@@ -105,23 +109,23 @@ const plainMachine=()=>{
   box(166,114,60,62,'#ff7f9f');R('#ff9db5',169,116,54,3);disc(183,134,9,O);disc(183,134,8,'#fffaf6');R('#cfd4dc',177,133,13,3);box(197,142,23,22,'#4a2e26');disc(208,156,5,'#ffd34f');R('#fffaf6',203,151,11,5);box(172,175,48,5,'#d85c7c');};
 
 const tri=(y,d)=>{for(let j=0;j<6;j++){const w=d>0?11-j*2:1+j*2;R(O,196-(w>>1),y+j,w,1)}};
-const limMachine=()=>{box(160,28,72,20,'#fff6e0','#8a6a5a');R('#f4b4bc',162,44,68,2);txt('새해 인사',196,37,15,O);R(O,176,48,2,7);R(O,214,48,2,7);
+const limMachine=()=>{const E=event()||EVENTS[0],[c1,c2,c3,c4]=E.body;box(160,28,72,20,E.top,'#8a6a5a');R(c1,162,44,68,2);txt(E.name,196,37,15,O);R(O,176,48,2,7);R(O,214,48,2,7);
   box(171,55,50,9,'#ffd34f');disc(196,89,28,O);disc(196,89,26,'#fff1f3');const C=['#f08a94','#ffffff','#ffd34f','#ffb0c4','#8fc8a0'];[[182,103],[196,106],[210,103],[186,91],[200,93],[213,89],[179,86],[193,80],[206,79]].forEach(([x,y],i)=>{disc(x,y,7,O);disc(x,y,6,'#fffaf6');for(let j=0;j<=6;j++){const w=Math.round(Math.sqrt(36-j*j+5));R(C[i%5],x-w,y+j,w*2+1,1)}R('#fff',x-3,y-4,2,2)});R('#fff',177,72,4,8);
-  box(166,114,60,62,'#f08a94');R('#f8a8b0',169,116,54,3);disc(183,134,9,O);disc(183,134,8,'#fffaf6');R('#ffd34f',177,133,13,3);box(197,142,23,22,'#4a2e26');disc(208,156,5,'#ffffff');R('#ffd34f',203,151,11,5);box(172,175,48,5,'#d06a78');
+  box(166,114,60,62,c2);R(c3,169,116,54,3);disc(183,134,9,O);disc(183,134,8,'#fffaf6');R('#ffd34f',177,133,13,3);box(197,142,23,22,'#4a2e26');disc(208,156,5,'#ffffff');R('#ffd34f',203,151,11,5);box(172,175,48,5,c4);
   for(const [x,y] of [[170,168],[222,126],[172,122]]){R('#fff',x-2,y,5,1);R('#fff',x,y-2,1,5)}
-  txt('1/1 ~ 1/31',196,21,11,O)};
+  txt(E.date,196,21,11,O)};
 // the two machines slide past each other when she changes them
 const SLIDE=360,AREA=[154,16,84,166];let slide=null;
 const snap=k=>{g.save();g.clearRect(0,0,240,200);(k?limMachine:plainMachine)();const c=document.createElement('canvas');c.width=240;c.height=200;c.getContext('2d').drawImage($('c'),0,0);g.restore();return c};
-const machines=()=>{const on=lim&&evOn();
+const machines=()=>{const on=lim&&event();
  if(slide){const t=Math.min(1,(performance.now()-slide.t0)/SLIDE),e=1-Math.pow(1-t,3),h=AREA[3],d=slide.dir;
   g.save();g.beginPath();g.rect(...AREA);g.clip();g.drawImage(slide.from,0,Math.round(-d*e*h));g.drawImage(slide.to,0,Math.round(d*(1-e)*h));g.restore();
   if(t>=1)slide=null}
  else(on?limMachine:plainMachine)();
- if(evOn()){tri(9,-1);tri(184,1)}};
+ if(event()){tri(9,-1);tri(184,1)}};
 // swipe the machine up or down (or tap a triangle) to change it
-{const st=$('stage');let y0=null;const flipLim=(dir)=>{if(window.rolling||results||slide)return;const from=snap(lim);lim=!lim;slide={from,to:snap(lim),t0:performance.now(),dir};beep(660,.06);beep(880,.08,.06);draw();ui()};
- st.addEventListener('pointerdown',e=>{y0=state==='store'&&evOn()?e.clientY:null});
+{const st=$('stage');let y0=null;const flipLim=(dir)=>{if(window.rolling||results||slide||!event())return;const from=snap(lim);lim=!lim;slide={from,to:snap(lim),t0:performance.now(),dir};beep(660,.06);beep(880,.08,.06);draw();ui()};
+ st.addEventListener('pointerdown',e=>{y0=state==='store'&&event()?e.clientY:null});
  st.addEventListener('pointerup',e=>{if(y0===null)return;const r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*240,y=(e.clientY-r.top)/r.height*200;
   const dy=e.clientY-y0;if(Math.abs(dy)>24)flipLim(dy<0?1:-1);else if(x>160&&(y<28||y>178))flipLim(y<100?-1:1);y0=null})}
 // ---- screens ----
@@ -141,7 +145,7 @@ function ui(){
    $('one').onclick=()=>pull(1);$('ten').onclick=()=>pull(10);$('godeco').onclick=()=>go('deco');$('odds').onclick=odds;$('out').onclick=()=>go('title')}}
  else if(state==='deco'){
   const scroller=box_.querySelector('.grid'),at=scroller?scroller.scrollTop:0;
-  const list=SETS.filter(t=>!FIVE.includes(t)||evOn()||has(t,tab));
+  const list=SETS.filter(t=>!FIVE_ALL.includes(t)||(event()&&event().five.includes(t))||has(t,tab));
   box_.innerHTML='<div class="tabs">'+PARTS.map(p=>'<button type="button" data-p="'+p+'" aria-selected="'+(p===tab)+'">'+PNAME[p]+'</button>').join('')+'</div><div class="grid'+(['wall','floor'].includes(tab)?'':' whole')+'">'+list.map(t=>{const mine=has(t,tab),on=using(tab)===t;
    return '<button type="button" data-t="'+t+'" class="'+(on?'on':'')+'">'+(mine?'<img src="'+thumb(t,tab)+'" alt="">'+themeName(t)+(on?' (사용 중)':''):'<em>'+lock+'</em>???')+'</button>'}).join('')+'</div>'+btn('back','돌아가기','big');
   box_.querySelector('.grid').scrollTop=at;
@@ -149,23 +153,23 @@ function ui(){
   box_.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>detail(b.dataset.t,tab));
   $('back').onclick=()=>go('store')}}
 function detail(t,p){
- const mine=has(t,p),on=using(p)===t,how=t==='reisen'?'기본 지급':FIVE.includes(t)?'&lt;새해 인사&gt; 한정 뽑기에서 획득':'일반 뽑기에서 획득';
+ const mine=has(t,p),on=using(p)===t,how=t==='reisen'?'기본 지급':FIVE_ALL.includes(t)?'&lt;'+EVENTS.find(e=>e.five.includes(t)).name+'&gt; 한정 뽑기에서 획득':'일반 뽑기에서 획득';
  popup('<div class="part"><div class="pic'+(mine?'':' shut')+'">'+(mine?'<img src="'+thumb(t,p)+'" alt="">':lock)+'</div><div class="txt"><div><i>'+(!mine?'???':t==='reisen'?'':'★'.repeat(stars(t)))+'</i><h3>'+(mine?partName(t,p):'???')+'</h3></div><p><small>획득 방법</small><br>'+how+'</p></div></div><div class="row">'+(mine?'<button type="button" id="use" class="main"'+(on?' disabled':'')+'>'+(on?'사용 중':'사용하기')+'</button>':'')+'<button type="button" id="infox">닫기</button></div>');
  if(mine&&!on)$('use').onclick=()=>{deco.use[p]=t;keep();$('info').hidden=true;beep(988);beep(1319,.1,.08);ui()}}
 function odds(){
  const line=(a,b)=>'<li><span>'+a+'</span><span>'+b+'</span></li>',pct=n=>+n.toFixed(2)+'%';
  const sect=(n,list,rate)=>'<h4><span class="s'+n+'">'+'★'.repeat(n)+'</span><span>'+Math.round(rate*100)+'%</span></h4><ul>'+list.map(t=>line(themeName(t),'각 '+pct(rate*100/(list.length*PARTS.length)))).join('')+'</ul>';
- if(lim&&evOn()){popup('<div class="odds"><h3>새해 인사 뽑기 확률</h3><div class="scroll" tabindex="0">'+sect(5,FIVE,LIM[5])+sect(4,FOUR,LIM[4])+sect(3,THREE,1-LIM[5]-LIM[4])+'<p>10회 뽑기는 4성 이상 1개 확정<br>중복 파츠는 3성 '+BACK[3]+'원, 4성 '+BACK[4]+'원, 5성 '+BACK[5]+'원을 돌려줘요</p></div></div><div class="row"><button type="button" id="infox">닫기</button></div>');return}
+ if(lim&&event()){const FIVE=event().five;popup('<div class="odds"><h3>'+event().name+' 뽑기 확률</h3><div class="scroll" tabindex="0">'+sect(5,FIVE,LIM[5])+sect(4,FOUR,LIM[4])+sect(3,THREE,1-LIM[5]-LIM[4])+'<p>10회 뽑기는 4성 이상 1개 확정<br>중복 파츠는 3성 '+BACK[3]+'원, 4성 '+BACK[4]+'원, 5성 '+BACK[5]+'원을 돌려줘요</p></div></div><div class="row"><button type="button" id="infox">닫기</button></div>');return}
  popup('<div class="odds"><h3>일반 뽑기 확률</h3><div class="scroll" tabindex="0">'+sect(4,FOUR,RATE4)+sect(3,THREE,1-RATE4)+'<p>10회 뽑기는 4성 이상 1개 확정<br>중복 파츠는 3성 '+BACK[3]+'원, 4성 '+BACK[4]+'원을 돌려줘요</p></div></div><div class="row"><button type="button" id="infox">닫기</button></div>')}
 function pull(n){
  if(window.rolling)return;
  const cost=n>1?TEN:PRICE;
  if(shop.money<cost){popup('<h3>돈이 모자라요</h3><p>'+cost+'원이 필요해요<br>시식 코너에서 요리를 팔면 모을 수 있어요</p><div class="row"><button type="button" id="infox">닫기</button></div>');return}
  shop.money-=cost;
- const ev=lim&&evOn();
+ const E=lim&&event(),ev=!!E,FIVE=ev?E.five:[],count=E===EVENTS[1]?'n5f':'n5';
  // our own rule, not written anywhere in the game: every 50th limited pull is a 5-star part (repeats allowed)
  const draw1=(high,sure)=>{const r=Math.random(),s=ev?(sure||r<LIM[5]?5:r<LIM[5]+LIM[4]||high?4:3):(high||r<RATE4?4:3),list=s===5?FIVE:s===4?FOUR:THREE,t=list[Math.random()*list.length|0],p=PARTS[Math.random()*PARTS.length|0];return{t,p,s}};
- const got=Array.from({length:n},()=>{if(ev)deco.n5=(deco.n5||0)+1;return draw1(false,ev&&deco.n5%50===0)});
+ const got=Array.from({length:n},()=>{if(ev)deco[count]=(deco[count]||0)+1;return draw1(false,ev&&deco[count]%50===0)});
  if(n>=10&&!got.some(r=>r.s>=4))got[n-1]=draw1(true);
  // everything is saved before it is shown, so leaving midway loses nothing
  for(const r of got){r.dup=has(r.t,r.p);if(r.dup)shop.money+=BACK[r.s];else deco.own[r.t+'.'+r.p]=1}
