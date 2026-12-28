@@ -12,6 +12,7 @@ def uri(im):
 _sm={};exec(open('sashimi.py').read(),_sm)
 for m in range(16):A['sm_%d'%m if m else 'sm']=uri(_sm['assorted']([k for i,k in enumerate(RULES['sushi']) if m>>i&1]))
 A.update({'sm_'+k:uri(_sm['one'](k)) for k in('salmon','tuna')});A.update({'sm_shrimp':uri(_sm['shrimp']()),'sm_egg':uri(_sm['eggroll']()),'sm_futo':uri(_sm['norimaki']())})
+_y={};exec(open('yang.py').read(),_y);A['wcabbage']=uri(_y['icon']())
 for d,r in RULES.items():
     A['x_%s_e'%d]=uri(empty(d))
     for n in range(1,1<<len(r)):A['x_%s_%d'%(d,n)]=uri(draw(d,[k for i,k in enumerate(r) if n>>i&1]))
