@@ -12,15 +12,7 @@ A.update({'g_kitsune':_uri('guest_kitsune.png'),'g_kitsune_b':_uri('guest_kitsun
 # standing like the other guests: their own head and top on the plain standing legs, turned to face the player (left)
 from PIL import ImageDraw
 def _img(k):return Image.open(io.BytesIO(base64.b64decode(A[k].split(',')[1]))).convert('RGBA')
-import os
-if os.environ.get('NEWGUEST'):exec(open('gleft.py').read())
-else:
- for who,pre in dict(reisen='',siryu='s_',atsushi='a_',mamoru='m_',art='r_',yuta='y_').items():
-    for n,sfx in((0,''),(1,'_b')):
-        m=_img(pre+'run0');p=Image.new('RGBA',(48,48));top=Image.new('RGBA',(48,48));top.paste(m,((48-m.width)//2,48-m.height))
-        if who in('reisen','mamoru'):m=_img(pre+'hula%d'%n);p.paste(m,((48-m.width)//2,48-m.height))
-        else:p.paste(_img('m_hula0').crop((0,39,48,48)),(0,39));p.alpha_composite(top.crop((0,0,48,39-n)),(0,n))
-        f=io.BytesIO();p.save(f,'PNG');A['g_'+who+sfx]='data:image/png;base64,'+base64.b64encode(f.getvalue()).decode()
+exec(open('gleft.py').read())
 # dishes with missing ingredients: one sprite per combination ('x_dish_mask'), plus the empty plate ('x_dish_e')
 from missart import RULES,draw,empty
 def uri(im):
