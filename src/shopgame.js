@@ -34,7 +34,7 @@ const deco={own:{},use:{}};
 try{Object.assign(deco,JSON.parse(localStorage.getItem('deco1')||'{}'))}catch(e){}
 const keep=()=>{try{localStorage.setItem('deco1',JSON.stringify(deco))}catch(e){}};
 const has=(t,p)=>t==='reisen'||!!deco.own[t+'.'+p];
-// the Valentine's corner is always in the Valentine room, whatever she has set up
+// the Valentine's screens are always in the Valentine room, whatever she has set up
 const using=p=>window.vroom&&window.vroom()?'val':deco.use[p]&&has(deco.use[p],p)&&THEMES[deco.use[p]]?deco.use[p]:'reisen';
 const themeName=t=>THEMES[t].name+(/^(기본|낡은 교실|골판지|시류|아츠시|마모루|아트|유타)$/.test(THEMES[t].name)?' 테마':'');
 const partName=(t,p)=>themeName(t)+' '+PNAME[p];
