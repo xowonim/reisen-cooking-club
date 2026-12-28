@@ -408,7 +408,7 @@ const KINDS={
  noodle:['pasta','carbo','ramen','jjajang','jjamppong'],
  other:['nabe','steak','okono','hamburg','gnocchi','tteok','ozoni']};
 const unsorted=MENUS.filter(m=>!Object.values(KINDS).flat().includes(m.d));if(unsorted.length)console.error('no kind: '+unsorted.map(m=>m.d));
-const LEAN={siryu:[.25,[...KINDS.dessert,...KINDS.bread]],atsushi:[.5,['okono']],art:[.1,KINDS.rice]};
+const LEAN={siryu:[.3,[...KINDS.dessert,...KINDS.bread]],atsushi:[.5,['okono']],art:[.3,KINDS.rice]};
 function leanMenu(){
  const l=LEAN[who.id];if(!l)return pickMenu();
  const [p,ds]=l,share=ds.length/MENUS.length;
