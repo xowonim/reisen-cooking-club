@@ -1301,7 +1301,10 @@ function makeOrder(){
  if(shop.order&&away(shop.order.g))shop.order=null;
  if(shop.order&&shop.order.n&&(offSeason(shop.order.n)||shop.order.n==='케첩 토마토 파스타'||shop.order.n==='설탕 햄버그'||badDishes().some(b=>b[1]===shop.order.n)))shop.order=null;
  if(!shop.order){const s=Math.floor(Math.random()*6);
-  if(Math.random()<.2)shop.order={g:rnd(Object.keys(VISITORS).filter(k=>!away(k)))};
+  // January: one guest in five is a limited one and one in ten a teacher; otherwise one in five is anyone special
+  const r=Math.random(),all=Object.keys(VISITORS).filter(k=>!away(k)),
+   g=limOn()?(r<.2?rnd(LIMITED):r<.3?rnd(all.filter(k=>!LIMITED.includes(k))):null):r<.2?rnd(all):null;
+  if(g)shop.order={g};
   else if(Math.random()<.35){const v=variants(),n=rnd(Object.keys(v));shop.order={n,s,src:v[n],v:1}}
   else shop.order={n:pickMenu().n,s};keepShop()}}
 function nextOrder(){
