@@ -45,20 +45,20 @@ const WHO={
  siryu:{like:['동물 모양 초콜릿'],say:['내가 만들어줘야 할 판에..','고마워, 잘 먹을게','고마워','하아..<br>요리부실 1주일 출입 금지야'],own:'angry'},
  atsushi:{like:['치즈 퐁듀'],say:['난 초콜릿 안 받아','와 이걸 구현해내네','에휴.. 이 놈의 인기란','.. 진심이냐, 너?!'],own:'angry'},
  mamoru:{like:['화이트 초콜릿'],say:['초콜릿 교환 하실래요?','정말 감사합니다..!','감사합니다!','.. 부장 선배한테 안 걸리나요?']},
- art:{like:['크래커 초콜릿'],say:['나도 줘','감사','감사','감사'],ownPay:100},
+ art:{like:['크래커 초콜릿'],say:['나도 줘','감사','감사','감사'],ownPay:50},
  yuta:{like:['하트 모양 초콜릿'],say:['아이리쨩이 주는 거 아니면<br>관심 없거든? ;','아이리쨩 줘야겠다..!','흥','?']},
  sanae:{like:['동물 모양 초콜릿','하트 모양 초콜릿'],say:['벌써 발렌타인데이군요..!','와아..! 정말 귀여워 보여요..!','감사합니다..!','에.. 어.. 으엇.. ㅜㅜ'],own:'sad'},
  subaru:{like:[],say:['내가 이거 접으라고 했지','','저리 안 치워?!','...... 너희는 학년 전체 깜지야'],all:0,mode:'angry',own:'angry'},
  hiro:{like:[HATE],say:['나도 받아볼 수 있을까~','집 가서 먹을게~','고마워~','']},
- hirashi:{like:[],say:['뭐냐','오','?','......'],all:1000},
- chiri:{like:[],say:['앗, 발렌타인데이군요','','음.. 일단 감사해요','음.. 마음만 받을게요'],all:100,keep:true},
+ hirashi:{like:[],say:['뭐냐','오','?','......'],all:50,mode:'happy'},
+ chiri:{like:[],say:['앗, 발렌타인데이군요','','음.. 일단 감사해요','음.. 마음만 받을게요'],all:50,keep:true},
  izumi:{like:['다크 초콜릿'],say:['우와~ 초콜릿이당','감사합니다 ㅎㅎ','감사합니다~','헉']},
  kitsune:{like:['고급 명품 초콜릿'],say:['한창 바쁜가 보네~','앗, 챙겨줘서 고마워','소중히 간직할게','노력의 흔적이 선명하네']}};
 function answer(id,name){
  const w=WHO[id],liked=w.like.includes(name);
  if(name===HATE&&!liked)return{mode:w.own||'ok',line:w.say[3],pay:w.ownPay||0,take:!w.keep&&(w.own||'ok')!=='angry'};
- if(w.all!==undefined)return{mode:w.mode||(w.all>=1000?'happy':'ok'),line:id==='hirashi'?rnd([w.say[1],w.say[2]]):w.say[2],pay:w.all,take:w.mode!=='angry'};
- return{mode:liked?'happy':'ok',line:w.say[liked?1:2],pay:liked?1000:100,take:true}}
+ if(w.all!==undefined)return{mode:w.mode||'ok',line:id==='hirashi'?rnd([w.say[1],w.say[2]]):w.say[2],pay:w.all,take:w.mode!=='angry'};
+ return{mode:liked?'happy':'ok',line:w.say[liked?1:2],pay:liked?500:50,take:true}}
 let vmode=false,last='';
 // the event's own stage: the corner, and the whole of a chocolate run
 window.vroom=()=>state==='taste'?vmode:!!(menu&&menu.choco)&&['intro','run','end'].includes(state);
