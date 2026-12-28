@@ -343,6 +343,11 @@ const TESTING=false;
 const open_=c=>TESTING||!c.need||c.have()>=c.need;
 let who=CHARS[0];try{who=CHARS.find(c=>c.id===localStorage.getItem('who2')&&open_(c))||who}catch(e){}
 const SUSHI={salmon:['sushi_salmon','연어 초밥'],tuna:['sushi_tuna','참치 초밥'],shrimp:['sushi_shrimp','새우 초밥'],egg:['sushi_egg','계란 초밥'],nori:['sushi_futo','후토마키']};
+// no rice at all, and the sushi is just what was on top of it
+const SASHIMI={salmon:'연어 사시미',tuna:'참치 사시미',shrimp:'새우 사시미',egg:'타마고야키',nori:'밥 없는 후토마키'};
+const sashimi=k=>k?{art:img['sm_'+(k==='nori'?'futo':k)],name:SASHIMI[k]}:(m=>({art:img[m?'sm_'+m:'sm'],name:'모둠 사시미'}))(MISSING.sushi.reduce((m,k,i)=>got[k]?m:m|1<<i,0));
+// which sashimi: one kind only if it is all she has, or clearly piled highest; otherwise the assorted plate
+const riceless=()=>{const h=Object.keys(SASHIMI).map(k=>[k,got[k]||0]).sort((a,b)=>b[1]-a[1]);return sashimi(h[0][1]&&(!h[1][1]||h[0][1]>=h[1][1]+2)?h[0][0]:null)};
 const left=()=>Object.keys(menu.need).filter(k=>(got[k]||0)<menu.need[k]);
 const rnd=a=>a[Math.random()*a.length|0];
 function beep(f,d=.08,when=0){if(mute||!ac)return;const o=ac.createOscillator(),v=ac.createGain(),s=ac.currentTime+when;o.type='square';o.frequency.value=f;v.gain.setValueAtTime(.05,s);v.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(v).connect(ac.destination);o.start(s);o.stop(s+d)}
@@ -673,6 +678,7 @@ function ruin(missing){
  // the dish itself, drawn without what she never picked up (an empty plate if she picked up nothing)
  const rule=MISSING[menu.d]||[],gone=rule.filter(k=>!got[k]),none=Object.keys(menu.need).every(k=>TOOLS.includes(k)||!got[k]),
   mask=rule.reduce((m,k,i)=>got[k]?m:m|1<<i,0),lost=gone.find(k=>missing.includes(k))||missing[0];
+ if(menu.d==='sushi'&&!got.rice&&Object.keys(SASHIMI).some(k=>got[k]))return{dish:menu.d,...riceless()};
  return{dish:menu.d,art:img[none?'x_'+menu.d+'_e':mask?'x_'+menu.d+'_'+mask:menu.d],name:(lost?NAME[lost]+' 빠진 ':'탄 ')+menu.n}}
 // a successful dish with whatever nice extra she picked up along the way
 // an oven or a pan turns any sandwich into golden toast
@@ -719,7 +725,7 @@ function treat0(){
  if(menu.d==='steak'&&extras.includes('salmon'))return{art:img.salmonsteak,name:'연어 스테이크'};
  if(menu.d==='friedrice'&&extras.includes('shrimp'))return{art:seaTop(img.friedrice,'shrimp'),name:'새우볶음밥'};
  // sushi: whatever was piled up the most, at least two over the recipe, takes over the tray
- if(menu.d==='sushi'){const one=solo();if(one){const [a,n]=SUSHI[one];return{art:img[a],name:n}}
+ if(menu.d==='sushi'){const one=solo();if(!got.rice)return riceless();if(one){const [a,n]=SUSHI[one];return{art:img[a],name:n}}
   if(one===null)return{art:null,name:menu.n};
   const o=Object.keys(SUSHI).map(k=>[k,(got[k]||0)-menu.need[k]]).sort((a,b)=>b[1]-a[1]);
   if(o[0][1]>=2&&o[0][1]>o[1][1]){const [a,n]=SUSHI[o[0][0]];return{art:img[a],name:n}}
