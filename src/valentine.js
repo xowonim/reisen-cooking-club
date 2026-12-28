@@ -14,6 +14,9 @@ const CHOCOS=[
  ['fondue','치즈 퐁듀',{cacao:2,cream:2,cheese:3,pot:1}],
  ['luxury','고급 명품 초콜릿',{cacao:3,cream:2,butter:1,cacaopowder:1,goldleaf:1,pot:1,whisk:1}]
 ].map(([k,n,need])=>({n,d:'choco_'+k,need,choco:true}));
+// on the event stage nothing falls but what goes into chocolate
+const POOL=[...new Set(CHOCOS.flatMap(m=>Object.keys(m.need)))];
+for(const m of CHOCOS)m.pool=POOL;
 const OWN={d:'choco_reisen',n:'레이센표 초콜릿'};
 for(const m of CHOCOS)GOOD[m.d]=[];
 for(const k of [...CHOCOS.map(m=>m.d),OWN.d])img['x_'+k+'_e']=img.x_friedrice_e;
