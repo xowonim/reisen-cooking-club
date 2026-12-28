@@ -9,6 +9,11 @@ def _uri(path):return 'data:image/png;base64,'+base64.b64encode(open(path,'rb').
 for k in('milk','dark','white','heart','animal','cracker','fondue','luxury','reisen'):A['choco_'+k]=_uri(f'choco_{k}.png')
 for k in('cacao','cbutter','mpowder','vanilla','cacaopowder','goldleaf','cracker','heartmold','animalmold'):A[k]=_uri(f'ing_{k}.png')
 A.update({'g_kitsune':_uri('guest_kitsune.png'),'g_kitsune_b':_uri('guest_kitsune_b.png')})
+# new releases (January: onigiri, February: chocolate) and the two new February guests
+for k in('onigiri','chocobar','chocomilk','chocomatcha','chocodark'):A[k]=_uri(f'new_{k}.png')
+A['x_onigiri_1']=_uri('new_onigiri_plain.png')
+for k in('umeboshi','matcha','ladle'):A[k]=_uri(f'ing_{k}.png')
+A.update({'g_'+k:_uri(f'guest_{k}.png') for k in('tetsura','rukiha','tetsura_b','rukiha_b')})
 # standing like the other guests: their own head and top on the plain standing legs, turned to face the player (left)
 from PIL import ImageDraw
 def _img(k):return Image.open(io.BytesIO(base64.b64decode(A[k].split(',')[1]))).convert('RGBA')
@@ -33,7 +38,7 @@ for k,m in sorted(ims.items(),key=lambda kv:-kv[1].height):
 sheet=Image.new('RGBA',(W,y+row))
 for k,(l,t,w,h) in box.items():sheet.paste(ims[k],(l,t))
 o=io.BytesIO();sheet.save(o,'PNG',optimize=True)
-s=open('t.html').read().replace('/*SHOP*/',open('themes.js').read()+open('shopgame.js').read()+open('settings.js').read()+open('quest.js').read()+open('valentine.js').read()).replace('/*SHEET*/','data:image/png;base64,'+base64.b64encode(o.getvalue()).decode()).replace('/*BOX*/',json.dumps(box,separators=(',',':')))
+s=open('t.html').read().replace('/*SHOP*/',open('themes.js').read()+open('shopgame.js').read()+open('settings.js').read()+open('quest.js').read()+open('valentine.js').read()+open('newfood.js').read()).replace('/*SHEET*/','data:image/png;base64,'+base64.b64encode(o.getvalue()).decode()).replace('/*BOX*/',json.dumps(box,separators=(',',':')))
 open('chars.txt','w').write(s.split('const SHEET=')[0]+s[s.index('const img='):]+''.join(map(chr,range(32,127))))
 s=s.replace('/*FONT*/',"@font-face{font-family:'DanpungSaemmul';src:url(fonts/body.woff2) format('woff2');font-weight:400;font-display:swap}\n@font-face{font-family:'PixelFull13';src:url(fonts/title.woff2) format('woff2');font-weight:400;font-display:swap}")
 open('reisen-cooking-club.html','w').write(s)

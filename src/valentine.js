@@ -5,9 +5,9 @@ Object.assign(NAME,{cacao:'카카오매스',cbutter:'카카오버터',mpowder:'�
 TOOLS.push('heartmold','animalmold');
 // these stay out of MENUS on purpose: not in the recipe book, never a quest or an order
 const CHOCOS=[
- ['milk','밀크 초콜릿',{cacao:2,butter:1,sugar:1,mpowder:2,pot:1,spatula:1}],
- ['dark','다크 초콜릿',{cacao:3,butter:1,sugar:1,pot:1,spatula:1}],
- ['white','화이트 초콜릿',{butter:2,sugar:2,mpowder:2,vanilla:1,pot:1,spatula:1}],
+ ['milk','밀크 초콜릿',{cacao:2,butter:1,sugar:1,mpowder:2,pot:1,ladle:1}],
+ ['dark','다크 초콜릿',{cacao:3,butter:1,sugar:1,pot:1,ladle:1}],
+ ['white','화이트 초콜릿',{butter:2,sugar:2,mpowder:2,vanilla:1,pot:1,ladle:1}],
  ['heart','하트 모양 초콜릿',{cacao:2,butter:1,sugar:1,mpowder:1,heartmold:1,pot:1}],
  ['animal','동물 모양 초콜릿',{cacao:1,butter:2,sugar:1,mpowder:2,animalmold:1,pot:1}],
  ['cracker','크래커 초콜릿',{cacao:1,butter:1,sugar:1,mpowder:1,cracker:3,pot:1}],

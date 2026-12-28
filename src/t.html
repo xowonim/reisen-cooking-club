@@ -716,6 +716,10 @@ function treat(){
 // an extra that suits the dish comes first; with none, whatever was eaten by mistake shows up
 const picked=f=>extras.find(f)||(extras.some(k=>GOOD[menu.d].includes(k)&&!TOOLS.includes(k))?undefined:eaten.find(f));
 function treat0(){
+ // whatever goes into an onigiri, it looks the same: only the word in front of its name changes
+ if(menu.d==='onigiri'){const in_=extras.filter(k=>k!=='salt'&&k!=='pepper'&&!TOOLS.includes(k)),c=k=>in_.filter(x=>x===k).length,k=[...in_].reverse().sort((a,b)=>c(b)-c(a))[0];
+  return{art:null,name:k?NAME[k]+menu.n:menu.n}}
+ if(menu.d==='chocobar'){const k=[...extras].reverse().find(x=>CHOCOBAR[x]);if(k)return{art:img[CHOCOBAR[k][0]],name:CHOCOBAR[k][1]}}
  const plain=['salt','pepper','oil','milk'],ex=extras.filter(k=>!plain.includes(k)&&!(k==='bread'&&menu.d==='carbo')&&!(k==='butter'&&menu.d==='roll')&&k!=='pan'&&k!=='oven'&&!(k==='potato'&&menu.d==='friedrice')&&!(k==='rosemary'&&menu.d==='ramen')&&!(k==='bonito'&&menu.d==='ozoni'));
  // hidden dish: mochi and cheese together
  if(menu.d==='okono'&&extras.includes('ricecake')&&extras.includes('cheese')){try{localStorage.setItem('mochi2','1')}catch(e){}found=true;return{art:mochi(),name:'모찌치즈 오코노미야끼'}}
@@ -1114,7 +1118,7 @@ function update(dt){
   spawn=EVERY;
   // every recipe item comes out the same number of times whatever she has or has not eaten: two shuffled rounds
   const total=Object.values(menu.need).reduce((a,b)=>a+b,0),due=Math.ceil(total*2*Math.min(1,(t+1)/(RUN-3)));
-  const pool=menu.choco?menu.pool.filter(k=>!(k in menu.need)):[...new Set([...MENUS.flatMap(m=>Object.keys(m.need)),'muscat','berry','blueberry','cheese','ricecake','whisk','cutter','salmon','soy','miso','salt','wasabi','sauce','barley','oolong','blacktea','coffee','perilla','doenjang'])].filter(k=>!(k in menu.need)).concat(JUNK,JUNK,menu.d==='steak'?['perilla','perilla','perilla','doenjang','doenjang','doenjang']:menu.d==='ocha'?['blacktea','blacktea','blacktea','barley','oolong','coffee','coffee','coffee']:menu.d==='currydish'?['berry','blueberry','berry']:menu.d==='pasta'&&!got.tomato?Array(8).fill('basil'):menu.d==='okono'?['ricecake','ricecake','ricecake','cheese','cheese','cheese']:menu.d==='pancake'?['whisk','whisk','whisk','berry','berry','blueberry','blueberry','muscat','muscat']:menu.d==='cake'?['blueberry','blueberry','muscat','muscat']:menu.d==='gingerbread'?['cutter','cutter','cutter']:menu.d==='ramen'?['soy','soy','miso','miso','salt','salt']:menu.d==='gimbap'?['salmon','salmon','salmon']:menu.d==='jjajang'||menu.d==='jjamppong'?['rice','rice','rice']:menu.d==='tteok'?['wasabi','wasabi','wasabi','chunjang','chunjang','chunjang']:menu.d==='sandwich'?['cheese','cheese','cheese','cream','cream','berry','berry','pan','pan','oven','oven']:menu.d==='pasta'||menu.d==='carbo'?['shrimp','shrimp','salmon','salmon']:menu.d==='tendon'?['salmon','salmon','meat','meat','tomato','tomato','tomato']:[]),nice=pool.filter(x=>fits(x)||TOOLS.includes(x));
+  const pool=menu.choco?menu.pool.filter(k=>!(k in menu.need)):[...new Set([...MENUS.flatMap(m=>Object.keys(m.need)),'muscat','berry','blueberry','cheese','ricecake','whisk','cutter','salmon','soy','miso','salt','wasabi','sauce','barley','oolong','blacktea','coffee','perilla','doenjang'])].filter(k=>!(k in menu.need)).concat(JUNK,JUNK,menu.d==='onigiri'?['spinach','spinach','carrot','carrot','salmon','salmon']:menu.d==='chocobar'?['mpowder','mpowder','matcha','matcha','cacaopowder','cacaopowder']:menu.d==='steak'?['perilla','perilla','perilla','doenjang','doenjang','doenjang']:menu.d==='ocha'?['blacktea','blacktea','blacktea','barley','oolong','coffee','coffee','coffee']:menu.d==='currydish'?['berry','blueberry','berry']:menu.d==='pasta'&&!got.tomato?Array(8).fill('basil'):menu.d==='okono'?['ricecake','ricecake','ricecake','cheese','cheese','cheese']:menu.d==='pancake'?['whisk','whisk','whisk','berry','berry','blueberry','blueberry','muscat','muscat']:menu.d==='cake'?['blueberry','blueberry','muscat','muscat']:menu.d==='gingerbread'?['cutter','cutter','cutter']:menu.d==='ramen'?['soy','soy','miso','miso','salt','salt']:menu.d==='gimbap'?['salmon','salmon','salmon']:menu.d==='jjajang'||menu.d==='jjamppong'?['rice','rice','rice']:menu.d==='tteok'?['wasabi','wasabi','wasabi','chunjang','chunjang','chunjang']:menu.d==='sandwich'?['cheese','cheese','cheese','cream','cream','berry','berry','pan','pan','oven','oven']:menu.d==='pasta'||menu.d==='carbo'?['shrimp','shrimp','salmon','salmon']:menu.d==='tendon'?['salmon','salmon','meat','meat','tomato','tomato','tomato']:[]),nice=pool.filter(x=>fits(x)||TOOLS.includes(x));
   let others=pool.filter(x=>!(x==='cabbage'&&'wcabbage' in menu.need)&&!(x==='wcabbage'&&'cabbage' in menu.need)&&!fits(x)&&!TOOLS.includes(x)).concat(menu.d==='nabe'?['toad','toad','toad']:menu.d==='sushi'?Object.keys(SUSHI):[]);
   if(nice.length&&Math.random()<(menu.d==='okono'?.25:.15))others=nice;
   let k=null;
@@ -1196,6 +1200,7 @@ function specialDishes(){
  const keep=[menu,extras],url=a=>typeof a==='string'?A[a]:a.src||a.toDataURL();
  const extra=(d,...k)=>{menu=MENUS.find(m=>m.d===d);extras=k;const r=treat();return[r.art||d,r.name]};
  const special=[extra('okono','ricecake'),extra('tteok','ramenmen'),extra('pasta','cream'),extra('pancake','whisk'),extra('gingerbread','cutter'),extra('pancake','berry'),extra('pancake','blueberry'),extra('pancake','berry','blueberry','muscat'),extra('cake','blueberry'),extra('cake','muscat'),extra('gimbap','salmon'),extra('ramen','soy'),extra('ramen','miso'),extra('ramen','salt'),[mochi(),'모찌치즈 오코노미야끼'],extra('ocha','barley'),extra('ocha','oolong'),extra('roll','holly'),extra('ozoni','egg','nori'),extra('tteok','sauce'),extra('sandwich','cream','berry'),extra('sandwich','cream','blueberry','oven'),['hamtoast','햄치즈토스트'],extra('tendon','salmon'),extra('tendon','meat'),extra('tteok','chunjang'),extra('steak','salmon'),extra('sandwich','curry'),['sm','모둠 사시미'],[img.pesto,'바질 페스토 파스타']];
+ if(MENUS.some(m=>m.d==='chocobar'))special.push(...Object.keys(CHOCOBAR).map(k=>extra('chocobar',k)));
  [menu,extras]=keep;return special}
 // every ingredient that turns up on the run, grains first and the kitchen tools last
 const STUFF=('rice bread flour noodle ramenmen ricecake crumbs nori egg meat ham salmon tuna shrimp fishcake bonito '
@@ -1269,7 +1274,7 @@ function variants(){const v={'쇼유 라멘':A.ramen_shoyu,'미소 라멘':A.ram
 // holiday dishes are only asked for on their own day
 const offSeason=(n,d=new Date())=>n==='크리스마스 롤케이크'?!(d.getMonth()===11&&(d.getDate()===24||d.getDate()===25)):n==='떡국'&&!newYear(d);
 // three visitors drop in now and then (one visit in five); they take whatever they are handed
-const sweet=(n,e)=>['pancake','cake','roll','gingerbread'].includes(e.d)||/케이크|쿠키|후르츠산도|생크림 샌드위치/.test(n);
+const sweet=(n,e)=>['pancake','cake','roll','gingerbread','chocobar'].includes(e.d)||/케이크|쿠키|후르츠산도|생크림 샌드위치/.test(n);
 const reisen=n=>BADS.includes(n);
 const VISITORS={
  sanae:{hi:'우와~ 여기가<br>맛있는 거 판다는 곳인가요?',react:(n,e)=>n.endsWith(' 부침')?['happy','아츠시가 만든 거구나..!<br>맛있게 먹을게요!',100]:reisen(n,e)?['sad','앗.. 으앗..! ㅜㅜ',0]:sweet(n,e)?['happy','정말 맛있어요,<br>최고예요..!',100]:['ok','감사히 잘 먹을게요..!',30]},
@@ -1279,19 +1284,26 @@ const VISITORS={
  izumi:{hi:'와, 맛있겠다!',react:(n,e)=>reisen(n,e)?['sad','음..',0]:hasRice(n,e)?['happy','오오, 맛있다!',50]:['happy','오, 맛있다!',30]},
  hiro:{hi:'나도 하나<br>먹어 보고 싶은데~',react:(n,e)=>reisen(n,e)?['happy','집에 가져가서 먹을게~',100]:sweet(n,e)?['sad','이런 걸 만드는 거였구나..',0]:['ok','고마워~',30]},
  // February only; what he does with a dish is in kitsune() below
- kitsune:{hi:'학생회 사람들과<br>나눠 먹으려고 하는데..~'}};
+ kitsune:{hi:'학생회 사람들과<br>나눠 먹으려고 하는데..~'},
+ // February only
+ tetsura:{hi:'PT 체조 할 생각 없나?',react:(n,e)=>reisen(n,e)||NO_TETSURA.some(x=>n===x||n.endsWith(' '+x))?['sad','몸에 좋은 식단은<br>아닌 것 같군..',0]
+  :hasRice(n,e)||/스테이크$|사케동|규동/.test(n)?['happy','사람은 밥을 먹고 살아야 한다.',50]:['ok','.. 이게 네 대답인가?',30]},
+ rukiha:{hi:'안녕하세요',react:(n,e)=>reisen(n,e)||/커피/.test(n)?['sad','꼭 먹어야 하나요 이거',0]:/초콜릿$/.test(n)?['happy','..!',100]:['ok','감사합니다',30]}};
+const NO_TETSURA=['딸기 케이크','오코노미야끼','토마토 파스타','까르보나라','팬케이크','돈코츠 라멘','쿠키','떡볶이','롤케이크','텐동','짜장면','짬뽕'];
 // Siryu's cookies and the (★) event dishes, when they are not what was ordered: three students in four are pleased
 const TREATS=['시류 표 쿠키','조니','크리스마스 롤케이크','떡국'];
 // January's limited guests
 const LIMITED=['hirashi','chiri','izumi'],limOn=()=>!!(window.evOn&&window.evOn());
-const away=k=>LIMITED.includes(k)&&!limOn()||k==='kitsune'&&!(window.febOn&&window.febOn());
+// February's limited guests
+const FEB=['kitsune','tetsura','rukiha'];
+const away=k=>LIMITED.includes(k)&&!limOn()||FEB.includes(k)&&!(window.febOn&&window.febOn());
 const hasRice=(n,e)=>{if(/사시미/.test(n))return false;const m=MENUS.find(m=>m.d===(e&&e.d||baseOf(n)));return !!(m&&m.need.rice)||/밥|초밥|덮밥|스시|후토마키/.test(n)};
 // which base recipe a dish name belongs to
 function baseOf(n){const m=MENUS.find(m=>m.n===n);if(m)return m.d;
  const i=specialDishes().findIndex(v=>v[1]===n);if(i>=0)return SPECIAL[i][0];
  return n==='짜장밥'?'jjajang':n==='짬뽕밥'?'jjamppong':Object.values(SUSHI).some(v=>v[1]===n)?'sushi':(shop.seenD||{})[n]||(TAILS.find(t=>n.endsWith(t[0]))||[])[1]||null}
 // a variant is named on the spot ('마요 햄버그'): for ones saved without their base dish, the end of the name tells
-const TAILS=[['팬케이크','pancake'],['롤케이크','roll'],['케이크','cake'],['쿠키','gingerbread'],['토스트','sandwich'],['산도','sandwich'],['샌드위치','sandwich'],['볶음밥','friedrice'],['오므라이스','om'],['카레라이스','currydish'],['버섯전골','nabe'],['오차즈케','ocha'],['스테이크','steak'],['오코노미야끼','okono'],['햄버그','hamburg'],['토마토 파스타','pasta'],['로제 파스타','pasta'],['까르보나라','carbo'],['김밥','gimbap'],['뇨끼','gnocchi'],['떡볶이','tteok'],['텐동','tendon'],['라멘','ramen'],['조니','ozoni'],['짜장면','jjajang'],['짬뽕','jjamppong']];
+const TAILS=[['팬케이크','pancake'],['롤케이크','roll'],['케이크','cake'],['쿠키','gingerbread'],['토스트','sandwich'],['산도','sandwich'],['샌드위치','sandwich'],['볶음밥','friedrice'],['오므라이스','om'],['카레라이스','currydish'],['버섯전골','nabe'],['오차즈케','ocha'],['스테이크','steak'],['오코노미야끼','okono'],['햄버그','hamburg'],['토마토 파스타','pasta'],['로제 파스타','pasta'],['까르보나라','carbo'],['김밥','gimbap'],['뇨끼','gnocchi'],['떡볶이','tteok'],['텐동','tendon'],['라멘','ramen'],['조니','ozoni'],['짜장면','jjajang'],['짬뽕','jjamppong'],['오니기리','onigiri'],['초콜릿','chocobar']];
 // another version of the dish they asked for (same base recipe, cooked properly, not fried into a jeon)
 function near(o,n,e){const d=baseOf(o.n);return !!d&&!n.endsWith(' 부침')&&(e.d||baseOf(n))===d}
 const face=o=>o.g?'g_'+o.g:'stu'+o.s;
@@ -1301,10 +1313,9 @@ function makeOrder(){
  if(shop.order&&away(shop.order.g))shop.order=null;
  if(shop.order&&shop.order.n&&(offSeason(shop.order.n)||shop.order.n==='케첩 토마토 파스타'||shop.order.n==='설탕 햄버그'||badDishes().some(b=>b[1]===shop.order.n)))shop.order=null;
  if(!shop.order){const s=Math.floor(Math.random()*6);
-  // January: one guest in five is a limited one and one in ten a teacher. February: one in ten is Kitsune, one in ten a
-  // teacher. Otherwise one in five is a teacher
+  // January and February: one guest in five is a limited one and one in ten a teacher. Otherwise one in five is a teacher
   const r=Math.random(),all=Object.keys(VISITORS).filter(k=>!away(k)),
-   feb=all.includes('kitsune'),g=limOn()?(r<.2?rnd(LIMITED):r<.3?rnd(all.filter(k=>!LIMITED.includes(k))):null):feb?(r<.1?'kitsune':r<.2?rnd(all.filter(k=>k!=='kitsune')):null):r<.2?rnd(all):null;
+   feb=all.includes('kitsune'),g=limOn()?(r<.2?rnd(LIMITED):r<.3?rnd(all.filter(k=>!LIMITED.includes(k))):null):feb?(r<.2?rnd(FEB):r<.3?rnd(all.filter(k=>!FEB.includes(k))):null):r<.2?rnd(all):null;
   if(g)shop.order={g};
   else if(Math.random()<.35){const v=variants(),n=rnd(Object.keys(v));shop.order={n,s,src:v[n],v:1}}
   else shop.order={n:pickMenu().n,s};keepShop()}}
