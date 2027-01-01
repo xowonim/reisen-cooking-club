@@ -29,7 +29,7 @@ function eventCard(B){
  d.innerHTML='<div><img src="'+B.pre+'-banner.png" alt="'+B.name+' 한정 뽑기로 가기" role="button" tabindex="0" style="cursor:pointer"><button type="button">닫기</button></div>';
  const shut=()=>{try{localStorage.setItem(B.key,'1')}catch(e){}d.remove()};
  d.querySelector('button').onclick=shut;
- d.querySelector('img').onclick=()=>{shut();if(state!=='title'||!event())return;audio();lim=true;go('store')};
+ d.querySelector('img').onclick=()=>{shut();if(state!=='title'||!event())return;audio();go('store')};
  document.body.appendChild(d)}
 window.nyView=nyView;
 // New Year's money: once, for whoever opens the game on January 1st
@@ -43,7 +43,7 @@ function newYearMoney(){
 newYearMoney();document.addEventListener('visibilitychange',()=>{if(!document.hidden)newYearMoney()});
 // an app left open across 9 o'clock still gets them
 addEventListener('resize',nyView);document.addEventListener('visibilitychange',()=>{if(!document.hidden)nyView()});setInterval(()=>{if(state==='title')nyView()},20000);
-let lim=false;
+const lim=true;
 const stars=t=>FIVE_ALL.includes(t)?5:FOUR.includes(t)?4:3;
 const deco={own:{},use:{}};
 try{Object.assign(deco,JSON.parse(localStorage.getItem('deco1')||'{}'))}catch(e){}
@@ -125,26 +125,13 @@ const plainMachine=()=>{
   const C=['#ff7f9f','#ffd34f','#7fd0b0','#8fb8f0','#c6a6f0'];[[182,103],[196,106],[210,103],[186,91],[200,93],[213,89],[179,86],[193,80],[206,79]].forEach(([x,y],i)=>{disc(x,y,7,O);disc(x,y,6,'#fffaf6');for(let j=0;j<=6;j++){const w=Math.round(Math.sqrt(36-j*j+5));R(C[i%5],x-w,y+j,w*2+1,1)}R('#fff',x-3,y-4,2,2)});R('#fff',177,72,4,8);
   box(166,114,60,62,'#ff7f9f');R('#ff9db5',169,116,54,3);disc(183,134,9,O);disc(183,134,8,'#fffaf6');R('#cfd4dc',177,133,13,3);box(197,142,23,22,'#4a2e26');disc(208,156,5,'#ffd34f');R('#fffaf6',203,151,11,5);box(172,175,48,5,'#d85c7c');};
 
-const tri=(y,d)=>{for(let j=0;j<6;j++){const w=d>0?11-j*2:1+j*2;R(O,196-(w>>1),y+j,w,1)}};
 const limMachine=()=>{const E=event()||EVENTS[0],[c1,c2,c3,c4]=E.body;box(160,28,72,20,E.top,'#8a6a5a');R(c1,162,44,68,2);txt(E.name,196,37,15,O);R(O,176,48,2,7);R(O,214,48,2,7);
   box(171,55,50,9,'#ffd34f');disc(196,89,28,O);disc(196,89,26,'#fff1f3');const C=['#f08a94','#ffffff','#ffd34f','#ffb0c4','#8fc8a0'];[[182,103],[196,106],[210,103],[186,91],[200,93],[213,89],[179,86],[193,80],[206,79]].forEach(([x,y],i)=>{disc(x,y,7,O);disc(x,y,6,'#fffaf6');for(let j=0;j<=6;j++){const w=Math.round(Math.sqrt(36-j*j+5));R(C[i%5],x-w,y+j,w*2+1,1)}R('#fff',x-3,y-4,2,2)});R('#fff',177,72,4,8);
   box(166,114,60,62,c2);R(c3,169,116,54,3);disc(183,134,9,O);disc(183,134,8,'#fffaf6');R('#ffd34f',177,133,13,3);box(197,142,23,22,'#4a2e26');disc(208,156,5,'#ffffff');R('#ffd34f',203,151,11,5);box(172,175,48,5,c4);
   for(const [x,y] of [[170,168],[222,126],[172,122]]){R('#fff',x-2,y,5,1);R('#fff',x,y-2,1,5)}
   txt(E.date,196,21,11,O)};
-// the two machines slide past each other when she changes them
-const SLIDE=360,AREA=[154,16,84,166];let slide=null;
-const snap=k=>{g.save();g.clearRect(0,0,240,200);(k?limMachine:plainMachine)();const c=document.createElement('canvas');c.width=240;c.height=200;c.getContext('2d').drawImage($('c'),0,0);g.restore();return c};
-const machines=()=>{const on=lim&&event();
- if(slide){const t=Math.min(1,(performance.now()-slide.t0)/SLIDE),e=1-Math.pow(1-t,3),h=AREA[3],d=slide.dir;
-  g.save();g.beginPath();g.rect(...AREA);g.clip();g.drawImage(slide.from,0,Math.round(-d*e*h));g.drawImage(slide.to,0,Math.round(d*(1-e)*h));g.restore();
-  if(t>=1)slide=null}
- else(on?limMachine:plainMachine)();
- if(event()){tri(9,-1);tri(184,1)}};
-// swipe the machine up or down (or tap a triangle) to change it
-{const st=$('stage');let y0=null;const flipLim=(dir)=>{if(window.rolling||results||slide||!event())return;const from=snap(lim);lim=!lim;slide={from,to:snap(lim),t0:performance.now(),dir};beep(660,.06);beep(880,.08,.06);draw();ui()};
- st.addEventListener('pointerdown',e=>{y0=state==='store'&&event()?e.clientY:null});
- st.addEventListener('pointerup',e=>{if(y0===null)return;const r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*240,y=(e.clientY-r.top)/r.height*200;
-  const dy=e.clientY-y0;if(Math.abs(dy)>24)flipLim(dy<0?1:-1);else if(x>160&&(y<28||y>178))flipLim(y<100?-1:1);y0=null})}
+// one machine: an event dresses it up and adds its 5-star themes; the plain one only stands in when no event is on
+const machines=()=>(event()?limMachine:plainMachine)();
 // ---- screens ----
 const btn=(id,html,cls='')=>'<button type="button" id="'+id+'" class="'+cls+'">'+html+'</button>';
 const lock='<svg width="27" height="30" viewBox="0 0 9 10" shape-rendering="crispEdges" aria-label="잠김"><path fill="#8a7a74" d="M2 0h5v1h1v3h1v6H0V4h1V1h1zM3 1v3h3V1z"/></svg>';
