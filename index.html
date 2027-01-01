@@ -226,6 +226,10 @@ body.run #act{padding-block:30px;font-size:26px}
 #info #bad{color:#e83464}
 #copied{position:fixed;left:50%;top:45%;translate:-50% -50%;z-index:30;padding:10px 20px;font-size:18px;white-space:nowrap;color:var(--card);background:var(--ink);border-radius:8px;pointer-events:none;animation:copied 1.4s both}
 @keyframes copied{0%{opacity:0;transform:translateY(8px)}12%,75%{opacity:1;transform:translateY(0)}100%{opacity:0}}
+#sebae{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(74,46,38,.55);padding:16px}
+#sebae>div{background:#fffaf6;border:3px solid #4a2e26;border-radius:14px;padding:18px 24px;text-align:center;color:#4a2e26;min-width:220px}
+#sebae h3{margin:0 0 12px;font-size:17px}#sebae img{width:44px;image-rendering:pixelated}#sebae p{margin:8px 0 14px;font-size:20px}
+#sebae button{font:inherit;color:#4a2e26;background:#ff9fb6;border:2px solid #4a2e26;border-radius:10px;padding:8px 30px;cursor:pointer}
 #nymini{position:absolute;left:0;bottom:calc(100% + 5px);display:block}
 #ny{position:fixed;inset:0;z-index:25;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(74,46,38,.6)}
 #ny>div{box-sizing:border-box;width:100%;max-width:640px;display:flex;flex-direction:column;align-items:center;gap:14px;padding:12px 12px 18px;background:var(--card);border:3px solid var(--ink);border-radius:14px;box-shadow:0 5px 0 var(--ink)}
@@ -235,7 +239,7 @@ body.run #act{padding-block:30px;font-size:26px}
 <div id="loading"><style>#loading{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#ffe4eb;transition:opacity .25s}#loading.done{opacity:0;pointer-events:none}#loading svg{width:86px;height:14px;fill:#4a2e26}#loading p{margin:0;width:220px;height:22px;padding:3px;box-sizing:border-box;background:#fffaf6;border:3px solid #4a2e26;border-radius:8px}#loading i{display:block;height:100%;background:#ff7f9f;border-radius:3px;transform-origin:left;transform:scaleX(.05);animation:ld 5s cubic-bezier(.1,.7,.3,1) forwards}#loading.done i{animation:none;transform:scaleX(1)}@keyframes ld{to{transform:scaleX(.92)}}</style>
 </head>
 <body>
-<script>window.VER='ec64e782b0d3'</script><svg viewBox="0 0 43 7" shape-rendering="crispEdges" role="img" aria-label="LOADING"><path d="M0 0h1v1h-1zM0 1h1v1h-1zM0 2h1v1h-1zM0 3h1v1h-1zM0 4h1v1h-1zM0 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM6 3h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM12 1h1v1h-1zM16 1h1v1h-1zM12 2h1v1h-1zM16 2h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM12 4h1v1h-1zM16 4h1v1h-1zM12 5h1v1h-1zM16 5h1v1h-1zM12 6h1v1h-1zM16 6h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM18 1h1v1h-1zM22 1h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM18 3h1v1h-1zM22 3h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM18 5h1v1h-1zM22 5h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM25 1h1v1h-1zM25 2h1v1h-1zM25 3h1v1h-1zM25 4h1v1h-1zM25 5h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM28 0h1v1h-1zM32 0h1v1h-1zM28 1h1v1h-1zM29 1h1v1h-1zM32 1h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM32 2h1v1h-1zM28 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM28 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM28 5h1v1h-1zM31 5h1v1h-1zM32 5h1v1h-1zM28 6h1v1h-1zM32 6h1v1h-1zM35 0h1v1h-1zM36 0h1v1h-1zM37 0h1v1h-1zM38 0h1v1h-1zM34 1h1v1h-1zM34 2h1v1h-1zM34 3h1v1h-1zM36 3h1v1h-1zM37 3h1v1h-1zM38 3h1v1h-1zM34 4h1v1h-1zM38 4h1v1h-1zM34 5h1v1h-1zM38 5h1v1h-1zM35 6h1v1h-1zM36 6h1v1h-1zM37 6h1v1h-1zM40 6h1v1h-1zM42 6h1v1h-1z"/></svg><p><i></i></p></div>
+<script>window.VER='5008e4df6d22'</script><svg viewBox="0 0 43 7" shape-rendering="crispEdges" role="img" aria-label="LOADING"><path d="M0 0h1v1h-1zM0 1h1v1h-1zM0 2h1v1h-1zM0 3h1v1h-1zM0 4h1v1h-1zM0 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM6 3h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM12 1h1v1h-1zM16 1h1v1h-1zM12 2h1v1h-1zM16 2h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM12 4h1v1h-1zM16 4h1v1h-1zM12 5h1v1h-1zM16 5h1v1h-1zM12 6h1v1h-1zM16 6h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM18 1h1v1h-1zM22 1h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM18 3h1v1h-1zM22 3h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM18 5h1v1h-1zM22 5h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM25 1h1v1h-1zM25 2h1v1h-1zM25 3h1v1h-1zM25 4h1v1h-1zM25 5h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM28 0h1v1h-1zM32 0h1v1h-1zM28 1h1v1h-1zM29 1h1v1h-1zM32 1h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM32 2h1v1h-1zM28 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM28 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM28 5h1v1h-1zM31 5h1v1h-1zM32 5h1v1h-1zM28 6h1v1h-1zM32 6h1v1h-1zM35 0h1v1h-1zM36 0h1v1h-1zM37 0h1v1h-1zM38 0h1v1h-1zM34 1h1v1h-1zM34 2h1v1h-1zM34 3h1v1h-1zM36 3h1v1h-1zM37 3h1v1h-1zM38 3h1v1h-1zM34 4h1v1h-1zM38 4h1v1h-1zM34 5h1v1h-1zM38 5h1v1h-1zM35 6h1v1h-1zM36 6h1v1h-1zM37 6h1v1h-1zM40 6h1v1h-1zM42 6h1v1h-1z"/></svg><p><i></i></p></div>
 <main>
 <h1>레이센의 두근두근 요리부 생활 ♡</h1>
 <div class="card">
@@ -1290,7 +1294,10 @@ function stockDish(){
  const a=flip?flip.img:good?art:fail.art,m=(typeof a==='string'?img[a]:a)||img[good?menu.d:fail.dish];
  const n=flip?flip.name:$('msg').textContent;if(!m||!m.width)return;
  const c=document.createElement('canvas');c.width=m.width;c.height=m.height;c.getContext('2d').drawImage(m,0,0);
- const e=shop.stock[n]||(shop.stock[n]={c:0});e.c++;e.src=c.toDataURL();e.d=menu.d;e.bad=!good;if(eaten.includes('tuna'))e.tuna=true;
+ const e=shop.stock[n]||(shop.stock[n]={c:0}),num=who.id==='yuta'&&good&&sweet(n,{d:menu.d})?2:1;e.c+=num;
+ // quiet money perks (not written on the ability cards): Siryu's dishes +10, Art's special dishes +20; Yuta gets two desserts
+ if(who.id==='siryu')e.sir=(e.sir||0)+num;
+ if(who.id==='art'&&good&&!MENUS.some(m=>m.n===n))e.art=(e.art||0)+num;e.src=c.toDataURL();e.d=menu.d;e.bad=!good;if(eaten.includes('tuna'))e.tuna=true;
  if(good&&!flip&&!MENUS.some(m=>m.n===n)){(shop.seen||(shop.seen={}))[n]=e.src;(shop.seenD||(shop.seenD={}))[n]=menu.d}keepShop()}
 // variations a classmate may ask for: the well-known ones from the start, plus any other she has pulled off before
 function variants(){const v={'쇼유 라멘':A.ramen_shoyu,'미소 라멘':A.ramen_miso,'시오 라멘':A.ramen_shio,'짜장밥':A.jjajangbap,'짬뽕밥':A.jjamppongbap};
@@ -1384,6 +1391,7 @@ function dragDish(li,name){
   else if(mode==='scroll'){const go=()=>{if(Math.abs(v)<1)return;ul.scrollLeft+=v;v*=.92;ul.glide=requestAnimationFrame(go)};go()}
   stop()};
  li.onpointercancel=stop}
+function perk(e,pay){let add=0;if(e.sir){e.sir--;add+=10}if(e.art){e.art--;add+=20}return pay>0?pay+add:pay}
 function serve(name){
  const e=shop.stock[name];if(!guest||guest.mode!=='wait'||!e||e.c<1)return;
  const dish=new Image();dish.src=e.src;e.c--;
@@ -1394,7 +1402,7 @@ function serve(name){
  let pay=tip;
  // once in a while Hiro leaves a big tip, whatever he was handed
  if(o.g==='hiro'&&Math.random()<(reisen(name,e)?.1:.03))pay=500;
- shop.money=Math.max(0,shop.money+pay);if(!e.c)delete shop.stock[name];
+ pay=perk(e,pay);shop.money=Math.max(0,shop.money+pay);if(!e.c)delete shop.stock[name];
  shop.order=null;keepShop();
  guest={...guest,mode,t:0,dish,take:pay>0||mode==='happy'||mode==='ok',face:mode==='gross'?guest.face+'_x':guest.face};
  orderBubble(line+(pay?'<br>'+(pay>0?'+ ':'- ')+Math.abs(pay)+'원':''));coins();shelf();
@@ -1402,7 +1410,7 @@ function serve(name){
 // Kitsune: every dish pays, and half the time he asks for one more; only a last dessert can be the big payment
 function kitsune(name,e,dish){
  const no=reisen(name)||['tteok','gimbap','jjajang','okono'].includes(e.d||baseOf(name)),dessert=sweet(name,e)||/(전여친|후르츠) 토스트/.test(name),
-  more=!no&&Math.random()<.5,pay=no?0:!more&&dessert&&Math.random()<.1?10000:1000;
+  more=!no&&Math.random()<.5,pay=perk(e,no?0:!more&&dessert&&Math.random()<.1?10000:1000);
  shop.money+=pay;if(!e.c)delete shop.stock[name];
  shop.order=more?{g:'kitsune',more:true}:null;keepShop();
  if(!more)guest={...guest,mode:no?'ok':'happy',t:0,dish,take:!no};
@@ -2113,6 +2121,15 @@ function eventCard(B){
  d.querySelector('img').onclick=()=>{shut();if(state!=='title'||!event())return;audio();lim=true;go('store')};
  document.body.appendChild(d)}
 window.nyView=nyView;
+// New Year's money: once, for whoever opens the game on January 1st
+function newYearMoney(){
+ const d=new Date();if(d.getFullYear()!==2027||d.getMonth()!==0||d.getDate()!==1||$('sebae'))return;
+ try{if(localStorage.getItem('ny27money'))return}catch(e){return}
+ const v=document.createElement('div');v.id='sebae';v.setAttribute('role','dialog');v.setAttribute('aria-label','세뱃돈');
+ v.innerHTML='<div><h3>새해 복 많이 받으세요!</h3><img src="'+A.coin+'" alt=""><p>세뱃돈 5000원</p><button type="button">받기</button></div>';
+ v.querySelector('button').onclick=()=>{try{if(!localStorage.getItem('ny27money')){localStorage.setItem('ny27money','1');shop.money+=5000;keepShop();coins()}}catch(e){}v.remove();audio();beep(988);beep(1319,.1,.08);beep(1568,.14,.16)};
+ document.body.appendChild(v)}
+newYearMoney();document.addEventListener('visibilitychange',()=>{if(!document.hidden)newYearMoney()});
 // an app left open across 9 o'clock still gets them
 addEventListener('resize',nyView);document.addEventListener('visibilitychange',()=>{if(!document.hidden)nyView()});setInterval(()=>{if(state==='title')nyView()},20000);
 let lim=false;
@@ -2470,7 +2487,7 @@ const serve0=serve;
 serve=name=>{if(!vmode)return serve0(name);
  const e=shop.stock[name];if(!guest||guest.mode!=='wait'||!e||!e.choco||e.c<1)return;
  const dish=new Image();dish.src=e.src;e.c--;if(!e.c)delete shop.stock[name];
- const r=answer(guest.v,name);shop.money+=r.pay;keepShop();
+ const r=answer(guest.v,name);r.pay=perk(e,r.pay);shop.money+=r.pay;keepShop();
  guest={...guest,mode:r.mode,t:0,dish,take:r.take};
  orderBubble(r.line+(r.pay?'<br>+ '+r.pay+'원':''));coins();shelf();
  if(r.pay){beep(988);beep(1319,.1,.08);beep(1568,.14,.16)}else{beep(220,.18);beep(165,.24,.18)}};

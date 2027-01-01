@@ -75,7 +75,7 @@ const serve0=serve;
 serve=name=>{if(!vmode)return serve0(name);
  const e=shop.stock[name];if(!guest||guest.mode!=='wait'||!e||!e.choco||e.c<1)return;
  const dish=new Image();dish.src=e.src;e.c--;if(!e.c)delete shop.stock[name];
- const r=answer(guest.v,name);shop.money+=r.pay;keepShop();
+ const r=answer(guest.v,name);r.pay=perk(e,r.pay);shop.money+=r.pay;keepShop();
  guest={...guest,mode:r.mode,t:0,dish,take:r.take};
  orderBubble(r.line+(r.pay?'<br>+ '+r.pay+'원':''));coins();shelf();
  if(r.pay){beep(988);beep(1319,.1,.08);beep(1568,.14,.16)}else{beep(220,.18);beep(165,.24,.18)}};
