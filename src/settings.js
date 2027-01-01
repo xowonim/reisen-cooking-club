@@ -13,15 +13,16 @@ async function pack(){const d={},names=new Map();for(const k in A)if(!names.has(
   if(DATA.includes(k))try{v=swap(v,x=>names.has(x)?'@A:'+names.get(x):x)}catch(e){}
   d[k]=v}
  const u=new TextEncoder().encode(JSON.stringify(d));
- return window.CompressionStream?'RSN3:'+b64(await pipe(u,new CompressionStream('gzip'))):'RSN2:'+b64(u)}
+ return window.CompressionStream?'RSN3-'+b64(await pipe(u,new CompressionStream('gzip'))):'RSN2-'+b64(u)}
 // a code can come from anyone, and its names and pictures end up on the page: strip whatever is not plain data
 // (one odd value must not cost the whole backup, so it is cleaned rather than refused)
 const clean=x=>x.startsWith('data:')?(/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(x)?x:''):x.replace(/[<>"`]/g,'');
 const scrub=o=>typeof o==='string'?clean(o):Array.isArray(o)?o.map(scrub):o&&typeof o==='object'?Object.fromEntries(Object.entries(o).map(([k,v])=>[clean(k),scrub(v)])):o;
+// (iPhone and iPad read 'RSN3:...' as a web address and paste it back as 'rsn3:...', so either case is taken and new codes use a dash)
 // what went wrong, told apart so it can be reported
 const WHY={1:'백업 코드가 아니에요. RSN으로 시작하는 코드를 붙여넣어 주세요',2:'코드가 중간에 잘린 것 같아요. 처음부터 끝까지 복사해 주세요',3:'이 기기는 업데이트가 필요해요 (iOS 16.4 이상)',4:'코드 안에 기록이 없어요'};
 async function unpack(code){
- const m=code.replace(/[\s\u200B-\u200D\uFEFF]+/g,'').match(/RSN([0-3]):([A-Za-z0-9+/=]+)/);if(!m)throw 1;
+ const m=code.replace(/[\s\u200B-\u200D\uFEFF]+/g,'').match(/[Rr][Ss][Nn]([0-3])[:-]([A-Za-z0-9+/=]+)/);if(!m)throw 1;
  if(m[1]%2&&!window.DecompressionStream)throw 3;
  let d;try{let u=bytes(m[2]);if(m[1]%2)u=await pipe(u,new DecompressionStream('gzip'));d=JSON.parse(new TextDecoder().decode(u))}catch(e){throw 2}
  const out={};
