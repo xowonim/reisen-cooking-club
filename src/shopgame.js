@@ -14,7 +14,7 @@ const EVENTS=[{from:new Date(2027,0,1,9),to:new Date(2027,1,1),five:['shrine','c
 const event=()=>{const d=now_();return EVENTS.find(e=>d>=e.from&&d<e.to)};
 const evOn=()=>event()===EVENTS[0];window.evOn=evOn;window.febOn=()=>event()===EVENTS[1];
 // event banners: a popup the first time the game is open during an event, and a small one over the title screen
-const BANNERS=[{key:'ny27pop',pre:'ny',name:'새해 인사',date:'1.1 ~ 1.31'},{key:'val27pop',pre:'val',name:'발렌타인데이',date:'2.1 ~ 2.28'}];
+const BANNERS=[{key:'ny27pop',pre:'ny',name:'새해 인사',date:'1.1 ~ 1.31'},{key:'val27pop',pre:'val',name:'발렌타인데이',date:'2.1 ~ 2.28'},{key:'bom27pop',pre:'bom',name:'봄 나들이',date:'3.1 ~ 3.31'}];
 const popped={},seenPop=k=>{try{return !!localStorage.getItem(k)}catch(e){return false}};
 function nyView(){const E=event(),B=E&&BANNERS[EVENTS.indexOf(E)],h1=document.querySelector('h1'),st=$('stage');let m=$('nymini');
  if(!B||state!=='title'){if(m)m.hidden=true}
