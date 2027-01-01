@@ -721,7 +721,7 @@ function treat0(){
  if(menu.d==='miso_soup'&&extras.includes('meat')&&extras.includes('carrot'))return{art:img.tonjiru,name:'돈지루'};
  // whatever goes into an onigiri, it looks the same: only the word in front of its name changes
  if(menu.d==='onigiri'){const in_=extras.filter(k=>k!=='salt'&&k!=='pepper'&&!TOOLS.includes(k)),c=k=>in_.filter(x=>x===k).length,k=[...in_].reverse().sort((a,b)=>c(b)-c(a))[0];
-  return{art:k==='furikake'?img.onifuri:null,name:k?NAME[k]+menu.n:menu.n}}
+  return{art:k==='furikake'?img.onifuri:k==='mayo'?img.onimayo:null,name:k==='mayo'?'마요네즈 범벅 '+menu.n:k?NAME[k]+menu.n:menu.n}}
  if(menu.d==='chocobar'){const k=[...extras].reverse().find(x=>CHOCOBAR[x]);if(k)return{art:img[CHOCOBAR[k][0]],name:CHOCOBAR[k][1]}}
  const plain=['salt','pepper','oil','milk'],ex=extras.filter(k=>!plain.includes(k)&&!(k==='bread'&&menu.d==='carbo')&&!(k==='butter'&&menu.d==='roll')&&k!=='pan'&&k!=='oven'&&!(k==='potato'&&menu.d==='friedrice')&&!(k==='rosemary'&&menu.d==='ramen')&&!(k==='bonito'&&menu.d==='ozoni'));
  // hidden dish: mochi and cheese together

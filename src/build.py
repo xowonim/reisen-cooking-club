@@ -18,6 +18,7 @@ A.update({'g_'+k+b:_uri(f'guest_{k}{b}.png') for k in('aroma','shuyul','rona') f
 for k in('miso_soup','tonjiru','sumashi','ushio','tomato_shiru'):A[k]=_uri(f'{k}.png')
 for k in('wakame','clam'):A[k]=_uri(f'ing_{k}.png')
 A['onifuri']=_uri('new_onifuri.png')
+A['onimayo']=_uri('new_onimayo.png')
 # standing like the other guests: their own head and top on the plain standing legs, turned to face the player (left)
 from PIL import ImageDraw
 def _img(k):return Image.open(io.BytesIO(base64.b64decode(A[k].split(',')[1]))).convert('RGBA')
