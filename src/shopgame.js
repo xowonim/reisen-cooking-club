@@ -37,7 +37,7 @@ function newYearMoney(){
  const d=new Date();if(d.getFullYear()!==2027||d.getMonth()!==0||d.getDate()!==1||$('sebae'))return;
  try{if(localStorage.getItem('ny27money'))return}catch(e){return}
  const v=document.createElement('div');v.id='sebae';v.setAttribute('role','dialog');v.setAttribute('aria-label','세뱃돈');
- v.innerHTML='<div><h3>새해 복 많이 받으세요!</h3><img src="'+A.coin+'" alt=""><p>세뱃돈 5000원</p><button type="button">받기</button></div>';
+ v.innerHTML='<div><h3>새해 복 많이 받으세요!</h3><img src="'+A.coin+'" alt=""><p>+5000원</p><button type="button">받기</button></div>';
  v.querySelector('button').onclick=()=>{try{if(!localStorage.getItem('ny27money')){localStorage.setItem('ny27money','1');shop.money+=5000;keepShop();coins()}}catch(e){}v.remove();audio();beep(988);beep(1319,.1,.08);beep(1568,.14,.16)};
  document.body.appendChild(v)}
 newYearMoney();document.addEventListener('visibilitychange',()=>{if(!document.hidden)newYearMoney()});
