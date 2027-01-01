@@ -55,10 +55,10 @@ const WHO={
  izumi:{like:['다크 초콜릿'],say:['우와~ 초콜릿이당','감사합니다 ㅎㅎ','감사합니다~','헉']},
  kitsune:{like:['고급 명품 초콜릿'],say:['한창 바쁜가 보네~','앗, 챙겨줘서 고마워','소중히 간직할게','노력의 흔적이 선명하네']},
  tetsura:{like:[],say:['과도한 당 섭취는<br>몸에 좋지 않다.','','마음만은 고맙게 받겠다.','이건 육안으로 봐도<br>몸에 좋지 않아 보이는군..'],own:'sad',keep:true},
- rukiha:{like:CHOCOS.map(m=>m.n),say:['안녕하세요','와.. 저 여기서<br>살아도 되나요','','저 짬처리 당한 건가요..'],own:'sad'}};
+ rukiha:{like:CHOCOS.map(m=>m.n),say:['안녕하세요','<span style="white-space:nowrap">와.. 저 여기서 살아도 되나요</span>','','저 짬처리 당한 건가요..'],own:'sad'}};
 function answer(id,name){
  const w=WHO[id],liked=w.like.includes(name);
- if(name===HATE&&!liked)return{mode:w.own||'ok',line:w.say[3],pay:w.ownPay||0,take:!w.keep&&(w.own||'ok')!=='angry'};
+ if(name===HATE&&!liked)return{mode:w.own||'ok',line:w.say[3],pay:w.ownPay||0,take:!!w.ownPay};  // nobody carries Reisen's home, unless they pay for it
  if(w.all!==undefined)return{mode:w.mode||'ok',line:id==='hirashi'?rnd([w.say[1],w.say[2]]):w.say[2],pay:w.all,take:w.mode!=='angry'};
  return{mode:liked?'happy':'ok',line:w.say[liked?1:2],pay:liked?500:50,take:true}}
 let vmode=false,last='',forced=null;

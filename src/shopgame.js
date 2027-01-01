@@ -4,12 +4,13 @@ const O='#4a2e26';
 const disc=(x,y,r,c)=>{for(let j=-r;j<=r;j++){const w=Math.round(Math.sqrt(r*r-j*j+r*.8));R(c,x-w,y+j,w*2+1,1)}};
 const box=(x,y,w,h,c,o=O)=>{R(o,x+1,y,w-2,h);R(o,x,y+1,w,h-2);R(c,x+1,y+1,w-2,h-2)};
 const PARTS=['wall','floor','table','decor','curtain','cab'],PNAME={wall:'벽지',floor:'바닥재',table:'테이블',decor:'벽장식',curtain:'커튼',cab:'서랍'};
-const FOUR=['siryu','atsushi','mamoru','art','yuta'],THREE=['box','school','ramen','konbini','lab','studio'],SETS=['reisen','shrine','chiri','val','kira',...FOUR,...THREE];
+const FOUR=['siryu','atsushi','mamoru','art','yuta',...(new Date()>=new Date(2027,2,1,9)?['berry']:[])],THREE=['box','school','ramen','konbini','lab','studio'],SETS=['reisen','shrine','chiri','val','kira','sakura','fondue',...FOUR,...THREE];
 const PRICE=100,TEN=1000,RATE4=.15,BACK={3:10,4:20,5:30};
-const FIVE_ALL=['shrine','chiri','val','kira'],LIM={5:.1,4:.3},now_=()=>new Date();
+const FIVE_ALL=['shrine','chiri','val','kira','sakura','fondue'],LIM={5:.1,4:.3},now_=()=>new Date();
 // the limited capsule runs January and February, each with its own two 5-star themes; evOn is January alone
 const EVENTS=[{from:new Date(2027,0,1,9),to:new Date(2027,1,1),five:['shrine','chiri'],name:'새해 인사',date:'1/1 ~ 1/31',top:'#fff6e0',body:['#f4b4bc','#f08a94','#f8a8b0','#d06a78']},
- {from:new Date(2027,1,1,9),to:new Date(2027,2,1),five:['val','kira'],name:'발렌타인데이',date:'2/1 ~ 2/28',top:'#fff0f4',body:['#f8c4d0','#c97a8c','#e09aaa','#8a4a5c']}];
+ {from:new Date(2027,1,1,9),to:new Date(2027,2,1),five:['val','kira'],name:'발렌타인데이',date:'2/1 ~ 2/28',top:'#fff0f4',body:['#f8c4d0','#c97a8c','#e09aaa','#8a4a5c']},
+ {from:new Date(2027,2,1,9),to:new Date(2027,3,1),five:['sakura','fondue'],name:'봄 나들이',date:'3/1 ~ 3/31',top:'#fff8ee',body:['#ffc8d8','#e88aa0','#f4a8bc','#a85a72']}];
 const event=()=>{const d=now_();return EVENTS.find(e=>d>=e.from&&d<e.to)};
 const evOn=()=>event()===EVENTS[0];window.evOn=evOn;window.febOn=()=>event()===EVENTS[1];
 // event banners: a popup the first time the game is open during an event, and a small one over the title screen
@@ -17,14 +18,19 @@ const BANNERS=[{key:'ny27pop',pre:'ny',name:'새해 인사',date:'1.1 ~ 1.31'},{
 const popped={},seenPop=k=>{try{return !!localStorage.getItem(k)}catch(e){return false}};
 function nyView(){const E=event(),B=E&&BANNERS[EVENTS.indexOf(E)],h1=document.querySelector('h1'),st=$('stage');let m=$('nymini');
  if(!B||state!=='title'){if(m)m.hidden=true}
- else{if(!m){m=document.createElement('img');m.id='nymini';st.appendChild(m)}
+ else{if(!m){m=document.createElement('img');m.id='nymini';m.style.cursor='pointer';m.onclick=()=>{const E=event(),B=E&&BANNERS[EVENTS.indexOf(E)];if(B&&!$('ny'))eventCard(B)};st.appendChild(m)}
   if(m.dataset.pre!==B.pre){m.dataset.pre=B.pre;m.src=B.pre+'-mini.png';m.alt='기간 한정 '+B.name+' '+B.date}
   m.hidden=false;if(innerHeight<=730)h1.style.top='38px';
   m.style.height=Math.max(0,Math.min(44,st.getBoundingClientRect().top-h1.getBoundingClientRect().bottom-9))+'px'}
- if(B&&state==='title'&&!popped[B.key]&&!seenPop(B.key)&&!$('ny')){popped[B.key]=true;const d=document.createElement('div');d.id='ny';d.setAttribute('role','dialog');d.setAttribute('aria-label',B.name+' 이벤트');
-  d.innerHTML='<div><img src="'+B.pre+'-banner.png" alt="'+B.name+' 기간 한정 이벤트 '+B.date+'"><button type="button">닫기</button></div>';
-  d.querySelector('button').onclick=()=>{try{localStorage.setItem(B.key,'1')}catch(e){}d.remove()};
-  document.body.appendChild(d)}}
+ if(B&&state==='title'&&!popped[B.key]&&!seenPop(B.key)&&!$('ny')){popped[B.key]=true;eventCard(B)}}
+// the card for the running event; its picture leads to that event's capsule machine
+function eventCard(B){
+ const d=document.createElement('div');d.id='ny';d.setAttribute('role','dialog');d.setAttribute('aria-label',B.name+' 이벤트');
+ d.innerHTML='<div><img src="'+B.pre+'-banner.png" alt="'+B.name+' 한정 뽑기로 가기" role="button" tabindex="0" style="cursor:pointer"><button type="button">닫기</button></div>';
+ const shut=()=>{try{localStorage.setItem(B.key,'1')}catch(e){}d.remove()};
+ d.querySelector('button').onclick=shut;
+ d.querySelector('img').onclick=()=>{shut();if(state!=='title'||!event())return;audio();lim=true;go('store')};
+ document.body.appendChild(d)}
 window.nyView=nyView;
 // an app left open across 9 o'clock still gets them
 addEventListener('resize',nyView);document.addEventListener('visibilitychange',()=>{if(!document.hidden)nyView()});setInterval(()=>{if(state==='title')nyView()},20000);
@@ -36,7 +42,7 @@ const keep=()=>{try{localStorage.setItem('deco1',JSON.stringify(deco))}catch(e){
 const has=(t,p)=>t==='reisen'||!!deco.own[t+'.'+p];
 // the Valentine's screens are always in the Valentine room, whatever she has set up
 const using=p=>window.vroom&&window.vroom()?'val':deco.use[p]&&has(deco.use[p],p)&&THEMES[deco.use[p]]?deco.use[p]:'reisen';
-const themeName=t=>THEMES[t].name+(/^(기본|낡은 교실|골판지|시류|아츠시|마모루|아트|유타)$/.test(THEMES[t].name)?' 테마':'');
+const themeName=t=>THEMES[t].name+(/^(벚꽃|기본|낡은 교실|골판지|시류|아츠시|마모루|아트|유타)$/.test(THEMES[t].name)?' 테마':'');
 const partName=(t,p)=>themeName(t)+' '+PNAME[p];
 
 // ---- the room, drawn from whichever parts are in use ----
@@ -168,7 +174,7 @@ function pull(n){
  const cost=n>1?TEN:PRICE;
  if(shop.money<cost){popup('<h3>돈이 모자라요</h3><p>'+cost+'원이 필요해요<br>시식 코너에서 요리를 팔면 모을 수 있어요</p><div class="row"><button type="button" id="infox">닫기</button></div>');return}
  shop.money-=cost;
- const E=lim&&event(),ev=!!E,FIVE=ev?E.five:[],count=E===EVENTS[1]?'n5f':'n5';
+ const E=lim&&event(),ev=!!E,FIVE=ev?E.five:[],count=E===EVENTS[2]?'n5m':E===EVENTS[1]?'n5f':'n5';
  // our own rule, not written anywhere in the game: every 50th limited pull is a 5-star part (repeats allowed)
  const draw1=(high,sure)=>{const r=Math.random(),s=ev?(sure||r<LIM[5]?5:r<LIM[5]+LIM[4]||high?4:3):(high||r<RATE4?4:3),list=s===5?FIVE:s===4?FOUR:THREE,t=list[Math.random()*list.length|0],p=PARTS[Math.random()*PARTS.length|0];return{t,p,s}};
  const got=Array.from({length:n},()=>{if(ev)deco[count]=(deco[count]||0)+1;return draw1(false,ev&&deco[count]%50===0)});

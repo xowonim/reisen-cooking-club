@@ -499,6 +499,135 @@ THEMES.val={name:'발렌타인 테마',
   C.forEach((r,n)=>art(r,92+n*11,132,P));Q.forEach((r,n)=>art(r,92+n*11,139,P));
   R('#e4748a',87,145,42,2);R('#fffaf2',104,145,8,2)}};
 
+// March: cherry blossom and cheese fondue (limited), strawberry farm (stays)
+{
+const O='#4a2e26';
+const spr=(rows,x,y,C,s=1)=>rows.forEach((r,j)=>[...r].forEach((c,i)=>{if(C[c])R(C[c],x+i*s,y+j*s,s,s)}));
+const disc=(x,y,r,c)=>{for(let j=-r;j<=r;j++){const w=Math.round(Math.sqrt(r*r-j*j+r*.8));R(c,x-w,y+j,w*2+1,1)}};
+const box=(x,y,w,h,c,o=O)=>{R(o,x+1,y,w-2,h);R(o,x,y+1,w,h-2);R(c,x+1,y+1,w-2,h-2)};
+const blob=(x0,y0,w,h,f,o=O)=>{const P=new Map();for(let y=0;y<h;y++)for(let x=0;x<w;x++){const c=f(x,y);if(c)P.set(x+','+y,c)}
+ if(o)for(const k of P.keys()){const [x,y]=k.split(',').map(Number);for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]])if(!P.has((x+a)+','+(y+b)))R(o,x0+x+a,y0+y+b,1,1)}
+ for(const [k,c] of P){const [x,y]=k.split(',').map(Number);R(c,x0+x,y0+y,1,1)}};
+const el=(x,y,cx,cy,rx,ry)=>((x-cx)/rx)**2+((y-cy)/ry)**2<=1;
+const drapes=(x,main,dk,lt,edge,tie)=>{for(const d of [1,-1])for(let j=16;j<80;j++){const w=j<50?Math.round(17-(j-16)*.28):j<56?7:Math.round(7+(j-56)*.34),px=d>0?x+11:x+81-w;
+ R(O,px-1,j,w+2,1);R(main,px,j,w,1);for(let k=2;k<w-1;k+=6){R(dk,px+k,j,1,1);R(lt,px+k+2,j,2,1)}R(edge,d>0?px+w-2:px,j,2,1)}
+ for(const a of [10,74])box(x+a,50,12,6,tie)};
+const HEART=['.hh.hh.','hhhhhhh','hhhhhhh','.hhhhh.','..hhh..','...h...'];
+const curtainShape=(x,main,dark,light,tie)=>{for(const [a,dir] of [[15,1],[65,-1]]){for(let j=26;j<66;j++){const t=Math.abs(j-50),w=j<50?14-Math.round((j-26)/5):9+Math.round(t/4),px=dir>0?x+a-1:x+a+13-w;R(O,px-1,j,w+2,1);R(main,px,j,w,1);R(dark,px+3,j,2,1);R(light,px+w-3,j,2,1)}
+  R(O,dir>0?x+a-2:x+a+2,49,12,5);R(tie,dir>0?x+a-1:x+a+3,50,10,3)}};
+const rod=(x,c)=>{R(O,x+11,19,70,9);R(c,x+12,20,68,7)};
+const table=(top,cloth,leg,front)=>{for(const lx of [90,144]){R(O,lx-1,164,8,15);R(leg,lx,164,6,14)}
+ box(84,145,72,9,top);box(86,153,68,14,cloth);front&&front()};
+
+
+const grid=(n,m,dx,dy,f)=>{for(let j=0;j<m;j++)for(let i=0;i<n;i++)f(i*dx+(j%2)*(dx>>1),j*dy,i,j)};
+/* ---- 벚꽃 (5★) ---- */
+const flower=(x,y,a='#ffc2d4',b='#ffe3ec')=>spr(['.aa.aa.','abbabba','abbybba','.ayyya.','abbybba','abbabba','.aa.aa.'],x-3,y-3,{a,b,y:'#e8788f'});
+const mini=(x,y,a='#ffc2d4')=>spr(['.a.a.','aaaaa','.aya.','aaaaa','.a.a.'],x-2,y-2,{a,y:'#e8788f'});
+const petal=(x,y,c='#ff9fba')=>spr(['.pp','ppp','pp.'],x,y,{p:c});
+const rnd_=(i,k)=>Math.abs(Math.sin(i*k)*43758.5453)%1;
+const cloud=(list,lines)=>{for(const [a,b,r] of list)disc(a,b,r+1,lines);for(const [a,b,r] of list)disc(a,b,r,'#ffbfd2');for(const [a,b,r] of list)disc(a-2,b-2,r-4,'#ffd4e1')};
+THEMES.sakura={name:'벚꽃',
+ wall(){
+  const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t).toString(16).padStart(2,'0')).join('');
+  for(let y=0;y<200;y++)R(y<60?mix('#d3e7fb','#f3e6f5',y/60):mix('#f3e6f5','#ffdfe9',Math.min(1,(y-60)/48)),0,y,240,1);
+  /* small petals only */
+  const L=['...a.a.','..aaaaa','.aaaaaa','.aaaaa.','.aaba..','.ab....','.b.....'],M=L.map(r=>[...r].reverse().join(''));
+  grid(8,5,30,19,(x,y,i,j)=>spr((i+j)%2?L:M,x+7,y+8,(i%4<2)?{a:'#ff9cbb',b:'#f0749a'}:{a:'#ffffff',b:'#ffb8cc'}));
+  R('#e8707c',0,108,240,5);R('#ff98a0',0,108,240,1);R('#e8707c',0,124,240,3);for(let x=6;x<240;x+=30){box(x,104,7,32,'#e8707c','#a84a58');R('#ffd474',x+1,105,5,3)}},
+ curtain(x){const cx=x+46,cy=47;
+  /* round paper window with a blossom branch */
+  disc(cx,cy,38,O);disc(cx,cy,37,'#c98a70');disc(cx,cy,31,'#e0a888');disc(cx,cy,27,'#fff8ee');disc(cx,cy,24,'#d8ecfc');
+  for(let a=-24;a<=24;a+=12){const h=Math.round(Math.sqrt(576-a*a));if(h>2){R('#e8c4ac',cx+a,cy-h,1,h*2);R('#e8c4ac',cx-h,cy+a,h*2,1)}}
+  for(let k=0;k<30;k++)R('#9a6a62',cx+22-k,cy-10+Math.round(k*.35+Math.sin(k/4)*2),2,2);for(let k=0;k<10;k++)R('#9a6a62',cx+8-Math.round(k*.3),cy-4+k,2,1);
+  for(const [a,b] of [[18,-13],[6,-6],[-4,0],[4,9],[-9,3]])flower(cx+a,cy+b);for(const [a,b] of [[13,-2],[1,-12],[-14,8]])mini(cx+a,cy+b,'#ff9fba');
+  /* lantern hung beside it */
+  R(O,x+80,8,1,18);box(x+73,25,15,5,'#8a5a5a');blob(x+72,29,17,18,(i,j)=>el(i,j,8,8.5,8,9)?(j%5===4?'#ffd9a0':'#fff0c8'):null);flower(x+80,37,'#ff9fba','#ffc2d4');box(x+75,46,11,4,'#8a5a5a');R('#e8707c',x+80,50,2,8)},
+ decor(x){const c=x+118,cy=50;
+  /* a pink paper umbrella, open behind the tree rail */
+  R('#9a6a5c',c-1,cy,3,62);box(c-3,108,7,12,'#c98a70','#8a5a4a');
+  disc(c,cy,40,'#a8506a');disc(c,cy,39,'#ff8fab');disc(c,cy,31,'#ffd4e1');disc(c,cy,29,'#ff9fb8');
+  for(let k=0;k<12;k++){const t=k*Math.PI/6;for(let r=7;r<39;r++)R(r<30?'#e87894':'#d86884',Math.round(c+Math.cos(t)*r),Math.round(cy+Math.sin(t)*r),1,1)}
+  disc(c,cy,7,'#a8506a');disc(c,cy,6,'#fff4f6');disc(c,cy,3,'#e87894');
+  for(let k=0;k<6;k++){const t=k*Math.PI/3+.26;flower(Math.round(c+Math.cos(t)*19),Math.round(cy+Math.sin(t)*19),'#ffffff','#fff0f5')}
+  for(const [a,b] of [[-46,30],[44,70],[-40,88],[38,18]])petal(c+a,cy+b-30)},
+ cab(x){R(O,x,135,56,1);R('#e8b89c',x,136,56,4);R('#c98a70',x,140,56,30);R('#a86a58',x,140,1,30);box(x+5,144,46,22,'#f6e2d0','#a86a58');
+  for(let a=13;a<50;a+=9)R('#d8a890',x+a,146,2,18);R('#d8a890',x+7,154,42,2);flower(x+28,155,'#ff9fba','#ffc2d4')},
+ floor(x){const i=((x/20)%2+2)%2;for(let r=0;r<3;r++){R((i+r)%2?'#dcae8c':'#e8c0a0',x,GROUND+r*10,20,10);R('#b8846a',x,GROUND+r*10+9,20,1)}R('#b8846a',x+i*9,GROUND,1,10);petal(x+4+i*9,GROUND+3+i*12);petal(x+13-i*7,GROUND+22,'#ffc2d4')},
+ table(){for(const a of [92,142]){R(O,a-1,166,8,13);R('#a86a58',a,166,6,12)}box(84,147,72,8,'#f6e2d0');blob(86,154,68,17,(i,j)=>j>15?null:(j>12?'#fff4f6':(i%14<2?'#ff9fba':'#ff7f9c')));for(let a=93;a<150;a+=14)mini(a,161,'#fff0f5');
+  /* hanami bento, dango and tea */
+  box(89,130,28,17,'#5a3a42');box(91,132,24,6,'#fff6ea');for(const [a,c] of [[94,'#ffb3c6'],[101,'#ffe09a'],[108,'#b9dba0']]){disc(a,135,2,c)}for(const [a,c] of [[95,'#ff9a70'],[103,'#fff'],[110,'#e8707c']])disc(a,142,3,c);
+  R('#d8a060',130,128,1,19);for(const [b,c] of [[130,'#ffb3c6'],[136,'#fff'],[142,'#b9dba0']]){disc(130,b,4,O);disc(130,b,3,c)}
+  box(139,135,11,12,'#9ccca0');R('#e4f4e0',141,137,7,2);mini(147,128,'#ff9fba')}};
+/* ---- 치즈 나라에 퐁당 빠진 초코 퐁듀 (5★) ---- */
+const Y='#fdeec4',P='#b38e84',B='#644d47',Y2='#f8dea4',Y3='#efc980',Y4='#dcad66',P2='#d4b7ae',P3='#967269',B2='#86675d',W='#fffcf0';
+const hole=(x,y,r)=>{disc(x,y,r,Y4);if(r>1)disc(x,y+1,r-1,Y3)};
+const HB=['.pp.pp.','ppppppp','.ppppp.','..ppp..','...p...'];
+const cube=(x,y,w,c=B,t=B2)=>{box(x,y,w,w,c,B);R(t,x+2,y+2,w-4,3);R(t,x+2,y+2,3,w-6);const m=x+(w>>1),e=y+(w>>1);R(W,m-5,e,2,3);R(W,m+3,e,2,3);R(W,m-1,e+4,3,1);R(P,m-8,e+4,2,1);R(P,m+6,e+4,2,1)};
+const house=(x,y,w,h,roof)=>{box(x,y,w,h,Y3,B2);for(let j=0;j<9;j++){const v=Math.round(j*(w/2+3)/9);R(B2,x+(w>>1)-v-1,y-9+j,v*2+3,1);R(roof,x+(w>>1)-v,y-9+j,v*2+1,1)}box(x+(w>>1)-3,y+h-9,7,9,B2,B);hole(x+3,y+4,1);hole(x+w-4,y+5,2)};
+THEMES.fondue={name:'치즈 나라에 퐁당 빠진 초코 퐁듀',
+ wall(){R(Y,0,0,240,200);
+  /* tiny cheese wedges and chocolate hearts, all the way down to the drawers */
+  grid(8,6,30,22,(x,y,i,j)=>{if((i+j)%2)spr(['.....aa','...aaaa','.aaaaaa','aaaaaaa','aabaaba','aaaaaaa'],x+5,y+8,{a:Y3,b:Y4});else spr(['aa.aa','aaaaa','.aaa.','..a..'],x+6,y+9,{a:P2})})},
+ curtain(x){const cx=x+46,HB=['.pp.pp.','ppppppp','.ppppp.','..ppp..','...p...'];
+  /* an arched window framed in chocolate squares and cheese */
+  blob(x+10,12,72,66,(i,j)=>el(i,Math.min(j,35),35.5,35,36,35)?B2:null,B);
+  for(let t=0;t<=12;t++){const a=Math.PI+t*Math.PI/12,px=Math.round(cx+Math.cos(a)*31.5),py=Math.round(47+Math.sin(a)*31.5);box(px-3,py-3,7,7,t%2?B:P3,B);R(P2,px-1,py-1,2,1)}
+  for(let j=54;j<74;j+=9)for(const px of [x+11,x+74]){box(px,j,7,7,(j/9)%2?B:P3,B);R(P2,px+2,j+2,2,1)}
+  blob(x+18,18,56,56,(i,j)=>el(i,Math.min(j,27),27.5,27,28,27)?Y3:null,B);
+  blob(x+21,21,50,53,(i,j)=>el(i,Math.min(j,24),24.5,24,25,24)?(j<18?'#eeddd8':j<32?'#f6e6dc':j<43?'#fbeedc':Y):null,B);
+  for(const [a,b,w] of [[29,40,13],[32,37,6],[49,51,14],[53,48,7]])R(W,x+a,b,w,4);
+  for(const [a,b] of [[34,30],[59,33],[39,56],[61,61]]){R(W,x+a-1,b,3,1);R(W,x+a,b-1,1,3)}
+  R(W,cx-1,21,2,50);R(W,x+22,47,48,2);
+  /* sill with a little pot of cheese and two chocolates */
+  box(x+10,70,72,6,W,B);R(Y3,x+12,73,68,2);
+  blob(x+38,61,17,10,(i,j)=>i>=j*.4&&i<=16-j*.4?(i<4?P2:P):null,B);R(Y3,x+39,60,15,3);disc(x+43,60,2,W);R(Y3,x+44,62,2,4);
+  for(const [a,c] of [[27,B],[58,B2]]){spr(['.kk.kk.','kccckck','kcwcccc','kcccccc','.kcccc.','..kcc..','...k...'].map(r=>r),x+a,63,{k:B,c,w:P2})}
+  /* long drapes, edged in cream lace */
+  for(const d of [1,-1])for(let j=12;j<90;j++){const w=j<53?Math.round(13-(j-12)*.2):j<59?5:Math.round(5+(j-59)*.27),px=d>0?x+4:x+88-w;
+   R(B,px-1,j,w+2,1);R(P,px,j,w,1);for(let k=2;k<w-1;k+=6){R(P3,px+k,j,1,1);R(P2,px+k+2,j,2,1)}R(Y,d>0?px+w-2:px,j,2,1);if(j%4<2)R(Y,d>0?px+w:px-1,j,1,1)}
+  for(let k=0;k<12;k+=4){disc(x+6+k,90,2,Y);disc(x+75+k,90,2,Y)}
+  for(const a of [3,78]){box(x+a,53,11,6,Y3,B);spr(HB,x+a+2,54,{p:P3})}
+  /* chocolate dripping along the rail, a big ribbon on top */
+  box(x+1,4,90,7,B,B);R(B2,x+3,6,86,2);for(let k=0;k<88;k+=9){const h=[2,4,3,5,2][(k/9)%5];R(B,x+3+k,10,6,h);disc(x+6+k,10+h,3,B)}
+  spr(['bbb.....bbb','bwbbb.bbbbb','bbbbbkbbbbb','bbbbkkkbbbb','bbbb.k.bbbb','...bb.bb...','..bb...bb..','..b.....b..'],x+35,2,{b:P,k:P3,w:P2},2)},
+ decor(x){const c=x+118;
+  /* 퐁당: chocolates taking a bath in the cheese pot */
+  for(const [a,b,r] of [[-30,46,4],[-22,32,2],[29,40,3],[35,56,2],[20,24,3],[-36,62,2]]){disc(c+a,b,r+1,Y4);disc(c+a,b,r,Y2);R(W,c+a-1,b-1,1,1)}
+  cube(c-10,30,23);for(const [a,b] of [[-15,30],[16,27]]){R(B2,c+a,b,2,6)}
+  cube(c-29,49,18,B2,P3);spr(['.p.','pyp','.p.'],c-22,46,{p:P2,y:W},2);
+  cube(c+13,51,17,W,Y2);R(B,c+17,59,2,3);R(B,c+24,59,2,3);R(B,c+20,63,3,1);
+  blob(c-34,66,69,15,(i,j)=>{const top=5-Math.abs(Math.sin(i/68*Math.PI*7))*4;return j>=top&&el(i,Math.min(j,7),34,7,35,9)?(j<top+3?W:Y3):null},Y4);
+  box(c-38,74,77,9,P2,B);
+  blob(c-34,82,69,24,(i,j)=>i>=j*.55&&i<=68-j*.55?(j>19?P3:i<10+j*.4?P2:P):null,B);
+  for(const d of [-1,1]){box(c+d*42-5,75,11,7,B2,B)}
+  for(const [a,h] of [[-28,9],[-19,4],[21,7],[29,3]]){R(Y3,c+a,74,6,h);disc(c+a+3,74+h,3,Y3);R(W,c+a+1,75,1,h-1)}
+  spr(HB,c-7,88,{p:Y},2);for(const a of [-24,21]){R(B,c+a,106,5,6);R(B2,c+a+1,106,3,5)}},
+ cab(x){R(B,x,135,56,1);R(W,x,136,56,4);R(P,x,140,56,30);R(B,x,140,1,30);box(x+5,144,46,23,P2,P3);
+  blob(x+14,147,29,17,(i,j)=>j>=(1-i/28)*9?(j<(1-i/28)*9+3?W:Y3):null,B);for(const [a,b,r] of [[34,156,3],[24,159,2],[38,149,1]])hole(x+a,b,r)},
+ floor(x){const i=((x/20)%2+2)%2;for(let r=0;r<3;r++)R((i+r)%2?B:B2,x,GROUND+r*10,20,10);R(Y3,x,GROUND,20,2);spr(HB,x+7,GROUND+((i)?14:22),{p:P})},
+ table(){for(const a of [92,142]){R(O,a-1,166,8,13);R(B2,a,166,6,12)}box(84,147,72,8,W);blob(86,154,68,18,(i,j)=>{const h=13+Math.round(Math.abs(Math.sin(i/68*Math.PI*6))*4);return j>h?null:j>=h-2?W:(i%12<2?P3:P)},B);
+  /* a little pot and things to dip */
+  R('#c99a6b',117,128,2,10);box(113,126,10,9,Y,B);box(103,135,30,4,P2,B);blob(105,138,26,10,(i,j)=>i>=j*.5&&i<=25-j*.5?P:null,B);R(Y3,106,133,24,2);
+  for(const [a,c] of [[91,P2],[143,B2]]){R('#c99a6b',a+4,128,1,19);box(a,129,10,10,c,B)}}};
+/* ---- 딸기 농장 (4★): drawn like the club members' themes ---- */
+const berry=(x,y)=>spr(['..k.k.k..','.kgggggk.','krrrgrrrk','krwrrryrk','krrryrrrk','.kyrrryk.','..krrrk..','...krk...','....k....'],x,y,{k:O,g:'#7fc86a',r:'#ff5f74',w:'#ffd0d8',y:'#ffe09a'});
+const bloom=(x,y)=>spr(['.w.w.','wwwww','.wyw.','wwwww','.w.w.'],x,y,{w:'#fff',y:'#ffd34f'});
+THEMES.berry={name:'딸기 농장',
+ wall(){R('#fff0ee',0,0,240,200);for(let x=0;x<240;x+=16)R('#ffe4e2',x,0,8,140);grid(6,4,40,32,(x,y,i,j)=>{berry(x+4,y+8);bloom(x+24,y+22)})},
+ curtain(x){curtainShape(x,'#a8d88c','#86c070','#cfeeb8','#ff5f74');rod(x,'#8fce78');for(let i=0;i<7;i++)disc(x+17+i*10,27,4,'#fff');for(const a of [15,65])berry(x+a+2,46)},
+ decor(x){
+  /* shelf of strawberry goods under a bunting */
+  for(let i=0;i<6;i++){const a=x+84+i*12,b=6+[0,3,5,5,3,0][i];for(let j=0;j<9;j++){const w=10-j;R(i%2?'#ff5f74':'#8fce78',a+(j>>1),b+j,w,1)}R(O,a,b-1,11,1)}
+  box(x+86,66,66,6,'#e8bc80');for(const a of [94,140]){R(O,x+a,72,6,10);R('#c99460',x+a+1,72,4,9)}
+  /* jam jar, basket, milk */
+  box(x+91,50,16,16,'#ff7f90');box(x+90,45,18,6,'#fff');R('#ff5f74',x+92,47,14,1);box(x+94,55,10,8,'#fff');berry(x+95,55);
+  for(const [a,b] of [[111,45],[119,42],[127,45],[115,50],[123,50]])berry(x+a,b);box(x+109,55,30,4,'#e8b060');R(O,x+111,59,26,7);R('#dca45c',x+112,59,24,6);for(let a=113;a<136;a+=5)R('#c98a48',x+a,59,2,6);
+  box(x+141,48,11,18,'#ffd0d8');R('#fff',x+143,50,2,13);box(x+142,44,9,5,'#8fce78')},
+ cab(x){R('#e8bc80',x,136,56,4);R(O,x,135,56,1);R('#c99460',x,140,56,30);R(O,x,140,1,30);box(x+6,144,44,22,'#e8bc80','#8a5a3a');for(let a=17;a<48;a+=11)R('#c08a54',x+a,146,1,18);berry(x+24,150)},
+ floor(x){for(let r=0;r<3;r++){const p=((x/20+r)%2+2)%2;R(p?'#c4e8a4':'#a8d88c',x,GROUND+r*10,20,10);if(p)bloom(x+7,GROUND+r*10+2)}},
+ table(){table('#fff','#ff8a9a','#f4e0e6',()=>{for(let i=0;i<9;i++)disc(90+i*8,167,4,'#fff');berry(115,155);box(96,130,20,15,'#fff0f4');R('#ff5f74',96,137,21,3);for(const a of [97,106])berry(a,123);box(126,132,12,13,'#ffd0d8');box(128,128,8,5,'#8fce78')})}};
+}
 {const cache=new Map(),PAD=60,isO=(d,q)=>d[q]===74&&d[q+1]===46&&d[q+2]===38;
 const soften=(key,draw)=>{let c=cache.get(key);if(c)return c;
  c=document.createElement('canvas');c.width=240+PAD*2;c.height=200;const q=c.getContext('2d'),plain=g.fillRect;
@@ -509,7 +638,7 @@ const soften=(key,draw)=>{let c=cache.get(key);if(c)return c;
     const a=src[n],b=src[n+1],e=src[n+2],s=Math.max(a,b,e)-Math.min(a,b,e)+(255-(a*.3+b*.59+e*.11))*.35;if(s>score){score=s;best=[a,b,e]}}
   if(best){d[p]=best[0]*.74;d[p+1]=best[1]*.66;d[p+2]=best[2]*.7}}
  q.putImageData(img,0,0);cache.set(key,c);return c};
-for(const t of ['shrine','chiri','kira','val']){const T=THEMES[t],{wall,curtain,decor,cab,floor,table}=T;
+for(const t of ['shrine','chiri','kira','val','sakura','fondue']){const T=THEMES[t],{wall,curtain,decor,cab,floor,table}=T;
  T.wall=()=>g.drawImage(soften(t+'w',wall),-PAD,0);
  for(const [k,f] of [['curtain',curtain],['decor',decor],['cab',cab]])T[k]=x=>g.drawImage(soften(t+k,()=>f(0)),Math.round(x)-PAD,0);
  T.floor=x=>{const n=((x/20)%12+12)%12;g.drawImage(soften(t+'f'+n,()=>floor(n*20)),x-n*20-PAD,0)};
